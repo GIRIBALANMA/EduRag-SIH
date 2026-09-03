@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fbf9f3;
+  --foreground: #1b1c18;
+  --dot-color: #E4E1D6;
+}
+
+html.dark {
+  --background: #080c43;
+  --foreground: #fbf9f3;
+  --dot-color: #1f2358;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Material Symbols Icon FOUT Protection */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'liga';
+  /* Hide raw text ligature overflow during font loading */
+  overflow: hidden;
+  max-width: 1.5em;
+  max-height: 1.5em;
+  vertical-align: middle;
+}
+
+.dot-grid {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.citation-chip {
+  border-bottom: 2px solid #C9832A;
+  transition: all 0.2s ease;
+}
+
+.citation-chip:hover, .citation-chip-active {
+  background-color: #feb64e !important;
+  color: #080c43 !important;
+  transform: translateY(-1px);
+}
+
+/* Custom Scrollbar for Scholarly Librarian feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E4E1D6;
+  border-radius: 4px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #1f2358;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C9832A;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(201, 131, 42, 0.55); }
+  50% { box-shadow: 0 0 0 4px rgba(201, 131, 42, 0.85); }
+}
+
+.active-tab-glow {
+  animation: pulseGlow 3s infinite ease-in-out;
+}

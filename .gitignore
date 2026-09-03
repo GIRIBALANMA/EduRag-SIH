@@ -11,6 +11,7 @@ build/
 .vite/
 .eslintcache
 graphify-out/cache/
+graphify-out/[0-9]*/
 
 # Logs
 npm-debug.log*

@@ -1,1 +1,16 @@
-{"0": "App.jsx", "1": "queryParser.js", "2": "package.json", "3": "devDependencies", "4": "ragRetriever.js", "5": "KnowledgeExtractorPage.jsx", "6": "vite.config.js", "7": "start.sh", "8": "postcss.config.js", "9": "tailwind.config.js"}
+{
+  "0": "App.jsx",
+  "1": "ragRetriever.js",
+  "2": "package.json",
+  "3": "devDependencies",
+  "4": "queryVectorStore",
+  "5": "KnowledgeExtractorPage.jsx",
+  "6": "mockData.js",
+  "7": "start.sh",
+  "8": "postcss.config.js",
+  "9": "tailwind.config.js",
+  "10": "EduRAG Frontend — AI Educational Study Assistant",
+  "11": "1. Graphify Mandatory Graph-First Policy",
+  "12": "Graphify Mandatory Graph-First Investigation Rule",
+  "13": "workflows/graphify.md"
+}

@@ -6,9 +6,20 @@ import { parseQuery, parseQuery as debugParseQuery, PHRASES } from "../services/
 export { debugParseQuery };
 import { scoreChunk, extractAnswerSpan } from "../services/rag/retrievalScorer.js";
 import { verifyAnswer, deriveConfidence } from "../services/rag/verificationGate.js";
+import { SEED_CHUNKS } from "./seedDataset.js";
 
-let DYNAMIC_EXTRACTED_STORE = [];
+let DYNAMIC_EXTRACTED_STORE = [...SEED_CHUNKS];
 let LOCAL_VOCABULARY = new Set();
+
+SEED_CHUNKS.forEach((chunk) => {
+  if (Array.isArray(chunk.keywords)) {
+    chunk.keywords.forEach((kw) => {
+      kw.toLowerCase().split(/\s+/).forEach((w) => LOCAL_VOCABULARY.add(w));
+    });
+  }
+  if (chunk.section) chunk.section.toLowerCase().split(/\s+/).forEach((w) => LOCAL_VOCABULARY.add(w));
+  if (chunk.subsection) chunk.subsection.toLowerCase().split(/\s+/).forEach((w) => LOCAL_VOCABULARY.add(w));
+});
 
 export function registerExtractedChunks(chunks = []) {
   if (!Array.isArray(chunks)) return;

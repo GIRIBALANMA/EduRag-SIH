@@ -1,7 +1,5 @@
-// Real Government Textbook Dataset Catalog & Active Course Setup (mockData.js)
-// Replaced all legacy mock/demo data with real Class 12 Tamil Nadu State Board Textbooks.
-// courseId / unitId fields added per New_DatasetStructure.md §5 ID scheme —
-// used by ragRetriever.js Stage 1 pre-filter (§3.1).
+import { SEED_MESSAGES, SEED_SOURCES, SEED_CHUNKS } from "./seedDataset.js";
+export { SEED_MESSAGES, SEED_SOURCES, SEED_CHUNKS };
 
 export const INITIAL_COURSES = [
   {
@@ -14,14 +12,17 @@ export const INITIAL_COURSES = [
     topic: "Core Python & Algorithmic Strategies",
     icon: "terminal",
     textbook: "Computer Science 12th Std — Govt. of Tamil Nadu",
-    pdfPath: "edurag-dataset/raw/computer_science/Class_12_Computer_Science.pdf",
+    pdfPath: "textbooks/Class_12_Computer_Science.pdf",
     pagesIndexed: 360,
-    chunkCount: 0,
+    chunkCount: SEED_CHUNKS.length,
     chapters: [
+      { title: "Unit 1 - Lesson 1: Function & Subroutines", startPage: 7, endPage: 16 },
+      { title: "Unit 1 - Lesson 2: Data Abstraction", startPage: 17, endPage: 30 },
+      { title: "Unit 1 - Lesson 4: Algorithmic Strategies", startPage: 31, endPage: 52 },
       { title: "Unit 2 - Lesson 5: Python Variables, Operators & Functions", startPage: 53, endPage: 70 }
     ],
-    messages: [],
-    sources: []
+    messages: SEED_MESSAGES,
+    sources: SEED_SOURCES
   },
   {
     id: "chem-12-v1",

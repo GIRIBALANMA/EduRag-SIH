@@ -1,11 +1,12 @@
 // Vite Dev Plugin — Frontend-Safe Knowledge Extractor API (Mock & Dev Mode)
 // Provides clean simulated and proxy endpoints for frontend development without requiring Python or backend pipelines.
 import http from "http";
+import { SEED_CHUNKS } from "../../src/data/seedDataset.js";
 
 export function extractorApiPlugin() {
   let sseClients = [];
   let logHistory = [];
-  let mockRecords = [];
+  let mockRecords = [...SEED_CHUNKS];
   let simulationTimer = null;
 
   const broadcastSSE = (data) => {

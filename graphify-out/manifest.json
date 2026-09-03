@@ -1,0 +1,172 @@
+{
+  "package.json": {
+    "mtime": 1788449611.4210966,
+    "ast_hash": "4a6fd583092d2128f69da423234fcdaa",
+    "semantic_hash": "4a6fd583092d2128f69da423234fcdaa"
+  },
+  "postcss.config.js": {
+    "mtime": 1788449611.4213185,
+    "ast_hash": "c735540bb63936a123bc867d950c9f69",
+    "semantic_hash": "c735540bb63936a123bc867d950c9f69"
+  },
+  "src/App.jsx": {
+    "mtime": 1788449611.418029,
+    "ast_hash": "ad9770b2ed4a3fd053ae53f77126ea8e",
+    "semantic_hash": "ad9770b2ed4a3fd053ae53f77126ea8e"
+  },
+  "src/components/Chat/ChatCanvas.jsx": {
+    "mtime": 1788449611.4185288,
+    "ast_hash": "eeff27058a17a34e4a6afc3e909fad64",
+    "semantic_hash": "eeff27058a17a34e4a6afc3e909fad64"
+  },
+  "src/components/Chat/RagQueryTester.jsx": {
+    "mtime": 1788449611.4185786,
+    "ast_hash": "e91bb0ef2ea9f231575dfb60addc200b",
+    "semantic_hash": "e91bb0ef2ea9f231575dfb60addc200b"
+  },
+  "src/components/Library/ArchivePage.jsx": {
+    "mtime": 1788449611.4190607,
+    "ast_hash": "c52f7cc2ddc9d0399ceb1960f07882be",
+    "semantic_hash": "c52f7cc2ddc9d0399ceb1960f07882be"
+  },
+  "src/components/Library/Extractor/ExtractedRecordsTable.jsx": {
+    "mtime": 1788449611.4189303,
+    "ast_hash": "2378be0b91d1f7cfa8b322aa5ca8ad1b",
+    "semantic_hash": "2378be0b91d1f7cfa8b322aa5ca8ad1b"
+  },
+  "src/components/Library/Extractor/ExtractionLogConsole.jsx": {
+    "mtime": 1788449611.418899,
+    "ast_hash": "7bb99afde56214fc64059313d0a73c8e",
+    "semantic_hash": "7bb99afde56214fc64059313d0a73c8e"
+  },
+  "src/components/Library/Extractor/ExtractorHeader.jsx": {
+    "mtime": 1788449611.4188015,
+    "ast_hash": "2c838025eff4b1d050cb281fd5f7e592",
+    "semantic_hash": "2c838025eff4b1d050cb281fd5f7e592"
+  },
+  "src/components/Library/Extractor/ModelSelectorStep.jsx": {
+    "mtime": 1788449611.4188676,
+    "ast_hash": "4c39d580f406f31bd3fcf30489cbb040",
+    "semantic_hash": "4c39d580f406f31bd3fcf30489cbb040"
+  },
+  "src/components/Library/Extractor/PdfPageViewer.jsx": {
+    "mtime": 1788449611.4188335,
+    "ast_hash": "cad46f9d4380d6caa776e5bf3aa0eebb",
+    "semantic_hash": "cad46f9d4380d6caa776e5bf3aa0eebb"
+  },
+  "src/components/Library/KnowledgeExtractorPage.jsx": {
+    "mtime": 1788449611.418968,
+    "ast_hash": "0a2fbe8f66b9e24bc1711e692d641243",
+    "semantic_hash": "0a2fbe8f66b9e24bc1711e692d641243"
+  },
+  "src/components/Library/LibraryPage.jsx": {
+    "mtime": 1788449611.4190226,
+    "ast_hash": "b6bf0f144e4d2b18231d1ef8c31b8efd",
+    "semantic_hash": "b6bf0f144e4d2b18231d1ef8c31b8efd"
+  },
+  "src/components/Navigation/SideNav.jsx": {
+    "mtime": 1788449611.418406,
+    "ast_hash": "7db8ce246aca9fea0bb793af01ec78a8",
+    "semantic_hash": "7db8ce246aca9fea0bb793af01ec78a8"
+  },
+  "src/components/Navigation/SupportModal.jsx": {
+    "mtime": 1788449611.4183714,
+    "ast_hash": "8653d5e034f10cc029d749b396a7fea9",
+    "semantic_hash": "8653d5e034f10cc029d749b396a7fea9"
+  },
+  "src/components/Navigation/TopHeader.jsx": {
+    "mtime": 1788449611.4184551,
+    "ast_hash": "7764bb05361e17ae34ce0693c0a0af66",
+    "semantic_hash": "7764bb05361e17ae34ce0693c0a0af66"
+  },
+  "src/components/Settings/SettingsModal.jsx": {
+    "mtime": 1788449611.419203,
+    "ast_hash": "a4343d197222828782f9a9e635b545a6",
+    "semantic_hash": "a4343d197222828782f9a9e635b545a6"
+  },
+  "src/components/Sources/SourceRail.jsx": {
+    "mtime": 1788449611.418666,
+    "ast_hash": "43c866000ca7ac1aa295ebf3f69e5f74",
+    "semantic_hash": "43c866000ca7ac1aa295ebf3f69e5f74"
+  },
+  "src/components/Subject/AddSubjectModal.jsx": {
+    "mtime": 1788449611.4191256,
+    "ast_hash": "51b6b08ba334e262a9e87f6dfe3f9439",
+    "semantic_hash": "51b6b08ba334e262a9e87f6dfe3f9439"
+  },
+  "src/data/goldenTestSuite.js": {
+    "mtime": 1788449611.4182339,
+    "ast_hash": "486a588094adbedaee912782e1cf8191",
+    "semantic_hash": "486a588094adbedaee912782e1cf8191"
+  },
+  "src/data/mockData.js": {
+    "mtime": 1788449611.4181943,
+    "ast_hash": "ec7dba6c4443cae082cb7c748351af88",
+    "semantic_hash": "ec7dba6c4443cae082cb7c748351af88"
+  },
+  "src/data/ragRetriever.js": {
+    "mtime": 1788449611.418139,
+    "ast_hash": "ff1e1cf2b8528730fc2ab32526bf5475",
+    "semantic_hash": "ff1e1cf2b8528730fc2ab32526bf5475"
+  },
+  "src/hooks/useCourseState.js": {
+    "mtime": 1788449611.4195101,
+    "ast_hash": "43adea6a0b2562178d0e1af6c7d3d623",
+    "semantic_hash": "43adea6a0b2562178d0e1af6c7d3d623"
+  },
+  "src/main.jsx": {
+    "mtime": 1788449611.4179642,
+    "ast_hash": "253d4db42a0b217629b29497cec5becb",
+    "semantic_hash": "253d4db42a0b217629b29497cec5becb"
+  },
+  "src/services/rag/queryParser.js": {
+    "mtime": 1788449611.419392,
+    "ast_hash": "0c961e053ef52b4a677404d86750ce3b",
+    "semantic_hash": "0c961e053ef52b4a677404d86750ce3b"
+  },
+  "src/services/rag/retrievalScorer.js": {
+    "mtime": 1788449611.4194245,
+    "ast_hash": "3822144faeac35173c34c20d4627ab07",
+    "semantic_hash": "3822144faeac35173c34c20d4627ab07"
+  },
+  "src/services/rag/verificationGate.js": {
+    "mtime": 1788449611.419455,
+    "ast_hash": "e29c727feeaa2da6c7e0918a78cf8909",
+    "semantic_hash": "e29c727feeaa2da6c7e0918a78cf8909"
+  },
+  "src/utils/textFormatter.js": {
+    "mtime": 1788449611.4192796,
+    "ast_hash": "a4d674485be03c2da1525c5ee03e2d3f",
+    "semantic_hash": "a4d674485be03c2da1525c5ee03e2d3f"
+  },
+  "start.sh": {
+    "mtime": 1788449744.5684264,
+    "ast_hash": "ba17a8875a931313d8de6c543044c565",
+    "semantic_hash": "ba17a8875a931313d8de6c543044c565"
+  },
+  "tailwind.config.js": {
+    "mtime": 1788449611.4213047,
+    "ast_hash": "1db9f7ef581a161dd856f4e5f29becbf",
+    "semantic_hash": "1db9f7ef581a161dd856f4e5f29becbf"
+  },
+  "vite.config.js": {
+    "mtime": 1788449640.2493148,
+    "ast_hash": "7215f1c169f679b0433de46f0824e5ce",
+    "semantic_hash": "7215f1c169f679b0433de46f0824e5ce"
+  },
+  "vite/plugins/extractorApiPlugin.js": {
+    "mtime": 1788449626.324301,
+    "ast_hash": "39cf9a570d4121ff476e99616d68bffb",
+    "semantic_hash": "39cf9a570d4121ff476e99616d68bffb"
+  },
+  "vite/plugins/pdfRendererPlugin.js": {
+    "mtime": 1788449634.5663092,
+    "ast_hash": "2de83cffbb86b468c83f8226f0027ea5",
+    "semantic_hash": "2de83cffbb86b468c83f8226f0027ea5"
+  },
+  "vite/plugins/ragGeneratePlugin.js": {
+    "mtime": 1788449615.391952,
+    "ast_hash": "e0aeb2d7e550bb7e5591e4409f6a4124",
+    "semantic_hash": "e0aeb2d7e550bb7e5591e4409f6a4124"
+  }
+}

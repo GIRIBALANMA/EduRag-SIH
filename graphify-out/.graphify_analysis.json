@@ -1,0 +1,293 @@
+{
+  "communities": {
+    "0": [
+      "src_app",
+      "src_app_app",
+      "src_components_library_archivepage",
+      "src_components_library_archivepage_archivepage",
+      "src_components_library_librarypage",
+      "src_components_library_librarypage_librarypage",
+      "src_components_navigation_sidenav",
+      "src_components_navigation_sidenav_sidenav",
+      "src_components_navigation_supportmodal",
+      "src_components_navigation_supportmodal_supportmodal",
+      "src_components_navigation_topheader",
+      "src_components_navigation_topheader_topheader",
+      "src_components_settings_settingsmodal",
+      "src_components_settings_settingsmodal_settingsmodal",
+      "src_components_sources_sourcerail",
+      "src_components_sources_sourcerail_confidence_config",
+      "src_components_sources_sourcerail_sourcerail",
+      "src_components_subject_addsubjectmodal",
+      "src_components_subject_addsubjectmodal_addsubjectmodal",
+      "src_data_mockdata",
+      "src_data_mockdata_initial_courses",
+      "src_data_mockdata_user_profile",
+      "src_hooks_usecoursestate",
+      "src_hooks_usecoursestate_usecoursestate",
+      "src_main",
+      "src_utils_textformatter",
+      "src_utils_textformatter_beautifyragtext"
+    ],
+    "1": [
+      "src_services_rag_queryparser",
+      "src_services_rag_queryparser_bigo_regex",
+      "src_services_rag_queryparser_cachedstem",
+      "src_services_rag_queryparser_cs_preserve",
+      "src_services_rag_queryparser_levenshtein",
+      "src_services_rag_queryparser_normalizebigo",
+      "src_services_rag_queryparser_parsequery",
+      "src_services_rag_queryparser_spellcorrect",
+      "src_services_rag_queryparser_stem",
+      "src_services_rag_queryparser_stemcache",
+      "src_services_rag_queryparser_stopwords",
+      "src_services_rag_queryparser_synonyms",
+      "src_services_rag_retrievalscorer",
+      "src_services_rag_retrievalscorer_countoccurrences",
+      "src_services_rag_retrievalscorer_extractanswerspan",
+      "src_services_rag_retrievalscorer_intent_content_type_map",
+      "src_services_rag_retrievalscorer_protected_abbrevs",
+      "src_services_rag_retrievalscorer_scorechunk",
+      "src_services_rag_retrievalscorer_scoresentences",
+      "src_services_rag_retrievalscorer_splitintosentences",
+      "src_services_rag_verificationgate",
+      "src_services_rag_verificationgate_normalizeforverify",
+      "src_services_rag_verificationgate_similarity",
+      "src_services_rag_verificationgate_verifyanswer"
+    ],
+    "2": [
+      "lucide_react",
+      "package",
+      "package_dependencies",
+      "package_dependencies_lucide_react",
+      "package_dependencies_react",
+      "package_dependencies_react_dom",
+      "package_name",
+      "package_private",
+      "package_scripts",
+      "package_scripts_build",
+      "package_scripts_dev",
+      "package_scripts_preview",
+      "package_type",
+      "package_version",
+      "react",
+      "react_dom",
+      "src_components_chat_chatcanvas",
+      "src_components_chat_chatcanvas_chatcanvas"
+    ],
+    "3": [
+      "autoprefixer",
+      "package_devdependencies",
+      "package_devdependencies_autoprefixer",
+      "package_devdependencies_postcss",
+      "package_devdependencies_tailwindcss",
+      "package_devdependencies_types_react",
+      "package_devdependencies_types_react_dom",
+      "package_devdependencies_vite",
+      "package_devdependencies_vitejs_plugin_react",
+      "postcss",
+      "tailwindcss",
+      "types_react",
+      "types_react_dom",
+      "vite",
+      "vitejs_plugin_react"
+    ],
+    "4": [
+      "src_components_chat_ragquerytester",
+      "src_components_chat_ragquerytester_conf_class",
+      "src_components_chat_ragquerytester_ragquerytester",
+      "src_data_goldentestsuite",
+      "src_data_goldentestsuite_golden_cases",
+      "src_data_goldentestsuite_rungoldensuite",
+      "src_data_ragretriever",
+      "src_data_ragretriever_dynamic_extracted_store",
+      "src_data_ragretriever_local_vocabulary",
+      "src_data_ragretriever_queryvectorstore",
+      "src_data_ragretriever_registerextractedchunks",
+      "src_services_rag_queryparser_phrases",
+      "src_services_rag_verificationgate_deriveconfidence"
+    ],
+    "5": [
+      "src_components_library_extractor_extractedrecordstable",
+      "src_components_library_extractor_extractedrecordstable_extractedrecordstable",
+      "src_components_library_extractor_extractionlogconsole",
+      "src_components_library_extractor_extractionlogconsole_extractionlogconsole",
+      "src_components_library_extractor_extractorheader",
+      "src_components_library_extractor_extractorheader_extractorheader",
+      "src_components_library_extractor_modelselectorstep",
+      "src_components_library_extractor_modelselectorstep_modelselectorstep",
+      "src_components_library_extractor_pdfpageviewer",
+      "src_components_library_extractor_pdfpageviewer_pdfpageviewer",
+      "src_components_library_knowledgeextractorpage",
+      "src_components_library_knowledgeextractorpage_knowledgeextractorpage"
+    ],
+    "6": [
+      "vite_config",
+      "vite_plugins_extractorapiplugin",
+      "vite_plugins_extractorapiplugin_extractorapiplugin",
+      "vite_plugins_pdfrendererplugin",
+      "vite_plugins_pdfrendererplugin_pdfrendererplugin",
+      "vite_plugins_raggenerateplugin",
+      "vite_plugins_raggenerateplugin_generatesentencedesignerfallback",
+      "vite_plugins_raggenerateplugin_raggenerateplugin"
+    ],
+    "7": [
+      "start",
+      "start_sh__entry"
+    ],
+    "8": [
+      "postcss_config"
+    ],
+    "9": [
+      "tailwind_config"
+    ]
+  },
+  "cohesion": {
+    "0": 0.11965811965811966,
+    "1": 0.17753623188405798,
+    "2": 0.1111111111111111,
+    "3": 0.13333333333333333,
+    "4": 0.2692307692307692,
+    "5": 0.24242424242424243,
+    "6": 0.35714285714285715,
+    "7": 1.0,
+    "8": 1.0,
+    "9": 1.0
+  },
+  "gods": [
+    {
+      "id": "src_data_ragretriever_queryvectorstore",
+      "label": "queryVectorStore()",
+      "degree": 11
+    },
+    {
+      "id": "src_services_rag_queryparser_parsequery",
+      "label": "parseQuery()",
+      "degree": 10
+    },
+    {
+      "id": "src_services_rag_queryparser_normalizebigo",
+      "label": "normalizeBigO()",
+      "degree": 6
+    },
+    {
+      "id": "src_services_rag_retrievalscorer_scorechunk",
+      "label": "scoreChunk()",
+      "degree": 6
+    },
+    {
+      "id": "src_app_app",
+      "label": "App()",
+      "degree": 5
+    },
+    {
+      "id": "src_services_rag_queryparser_cachedstem",
+      "label": "cachedStem()",
+      "degree": 5
+    },
+    {
+      "id": "src_services_rag_retrievalscorer_splitintosentences",
+      "label": "splitIntoSentences()",
+      "degree": 5
+    },
+    {
+      "id": "src_services_rag_retrievalscorer_extractanswerspan",
+      "label": "extractAnswerSpan()",
+      "degree": 5
+    },
+    {
+      "id": "src_services_rag_verificationgate_verifyanswer",
+      "label": "verifyAnswer()",
+      "degree": 5
+    },
+    {
+      "id": "package_scripts",
+      "label": "scripts",
+      "degree": 4
+    }
+  ],
+  "surprises": [
+    {
+      "source": "ChatCanvas()",
+      "target": "react",
+      "source_files": [
+        "src/components/Chat/ChatCanvas.jsx",
+        "package.json"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "connects across different repos/directories"
+    },
+    {
+      "source": "App()",
+      "target": "queryVectorStore()",
+      "source_files": [
+        "src/App.jsx",
+        "src/data/ragRetriever.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "RagQueryTester()",
+      "target": "queryVectorStore()",
+      "source_files": [
+        "src/components/Chat/RagQueryTester.jsx",
+        "src/data/ragRetriever.js"
+      ],
+      "confidence": "INFERRED",
+      "relation": "indirect_call",
+      "why": "inferred connection - not explicitly stated in source"
+    },
+    {
+      "source": "queryVectorStore()",
+      "target": "parseQuery()",
+      "source_files": [
+        "src/data/ragRetriever.js",
+        "src/services/rag/queryParser.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "queryVectorStore()",
+      "target": "extractAnswerSpan()",
+      "source_files": [
+        "src/data/ragRetriever.js",
+        "src/services/rag/retrievalScorer.js"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `ChatCanvas()` connect `package.json` to `App.jsx`?",
+      "why": "High betweenness centrality (0.334) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `name`, `version`, `private` to the rest of the system?",
+      "why": "24 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `App.jsx` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.11965811965811966 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `package.json` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `devDependencies` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected."
+    }
+  ]
+}

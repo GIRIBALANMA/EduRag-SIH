@@ -12,6 +12,7 @@ build/
 .eslintcache
 graphify-out/cache/
 graphify-out/[0-9]*/
+initial-site-preview/
 
 # Logs
 npm-debug.log*

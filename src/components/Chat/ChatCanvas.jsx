@@ -5,7 +5,9 @@ export default function ChatCanvas({
   activeCitationId,
   onSelectCitation,
   onSendMessage,
-  isLoading
+  isLoading,
+  onToggleSourceRail,
+  isSourceRailOpen
 }) {
   const [inputText, setInputText] = useState("");
   const [copiedMessageId, setCopiedMessageId] = useState(null);
@@ -128,9 +130,26 @@ export default function ChatCanvas({
           </div>
         </div>
 
-        <div className="hidden sm:flex items-center gap-2">
-          <span className="font-mono text-xs text-[var(--muted)]">
-            {course?.chunkCount || 3842} Chunks Available
+        <div className="flex items-center gap-2">
+          {onToggleSourceRail && (
+            <button
+              onClick={onToggleSourceRail}
+              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg border text-xs font-semibold transition-all cursor-pointer shadow-2xs ${
+                isSourceRailOpen
+                  ? "bg-[var(--surface)] text-[var(--verified)] border-[var(--verified)]"
+                  : "bg-[var(--surface-soft)] text-[var(--ink-soft)] hover:text-[var(--ink)] border-[var(--border)]"
+              }`}
+              title="Toggle Grounded Sources Sidebar"
+            >
+              <span className="material-symbols-outlined text-sm text-[var(--verified)]">
+                article
+              </span>
+              <span>Grounded Sources ({course?.sources?.length || 0})</span>
+            </button>
+          )}
+
+          <span className="hidden sm:inline font-mono text-xs text-[var(--muted)]">
+            {course?.chunkCount || 3842} Chunks
           </span>
         </div>
       </div>

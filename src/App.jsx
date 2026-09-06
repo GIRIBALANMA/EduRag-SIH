@@ -21,7 +21,8 @@ export default function App() {
   const [isGraphViewOpen, setIsGraphViewOpen] = useState(false);
   const [isLoadingAi, setIsLoadingAi] = useState(false);
 
-  // Responsive Drawers
+  // Responsive Drawers & Grounded Sources Sidebar
+  const [isSourceRailOpen, setIsSourceRailOpen] = useState(true);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [isMobileSourceRailOpen, setIsMobileSourceRailOpen] = useState(false);
 
@@ -179,6 +180,9 @@ export default function App() {
           isSentenceDesignerEnabled={isSentenceDesignerEnabled}
           onToggleSentenceDesigner={setIsSentenceDesignerEnabled}
           onToggleMobileNav={() => setIsMobileNavOpen(!isMobileNavOpen)}
+          onToggleSourceRail={() => setIsSourceRailOpen(!isSourceRailOpen)}
+          isSourceRailOpen={isSourceRailOpen}
+          sourceCount={currentCourse?.sources?.length || 0}
         />
 
         {/* 2. Main Content Stage (Offset by 64px header) */}
@@ -191,16 +195,21 @@ export default function App() {
                 activeCitationId={activeCitationId}
                 onSelectCitation={(id) => {
                   setActiveCitationId(id);
+                  setIsSourceRailOpen(true);
                   setIsMobileSourceRailOpen(true);
                 }}
                 onSendMessage={handleSendMessage}
                 isLoading={isLoadingAi}
+                onToggleSourceRail={() => setIsSourceRailOpen(!isSourceRailOpen)}
+                isSourceRailOpen={isSourceRailOpen}
               />
 
               <SourceRail
                 sources={currentCourse?.sources}
                 activeCitationId={activeCitationId}
                 onSelectCitation={(id) => setActiveCitationId(id)}
+                isOpen={isSourceRailOpen}
+                onToggleOpen={() => setIsSourceRailOpen(!isSourceRailOpen)}
                 isMobileOpen={isMobileSourceRailOpen}
                 onCloseMobile={() => setIsMobileSourceRailOpen(false)}
               />

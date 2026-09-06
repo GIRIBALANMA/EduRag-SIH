@@ -11,7 +11,10 @@ export default function TopHeader({
   onSelectRagModel,
   isSentenceDesignerEnabled = true,
   onToggleSentenceDesigner,
-  onToggleMobileNav
+  onToggleMobileNav,
+  onToggleSourceRail,
+  isSourceRailOpen = true,
+  sourceCount = 0
 }) {
   const [showVerificationPopover, setShowVerificationPopover] = useState(false);
   const popoverRef = useRef(null);
@@ -146,6 +149,28 @@ export default function TopHeader({
         >
           <span className="material-symbols-outlined text-lg">account_tree</span>
         </button>
+
+        {/* Grounded Sources Sidebar Toggle Button */}
+        {onToggleSourceRail && (
+          <button
+            onClick={onToggleSourceRail}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all cursor-pointer shadow-2xs ${
+              isSourceRailOpen
+                ? "bg-[var(--surface-soft)] text-[var(--ink)] border-[var(--verified)] ring-1 ring-[var(--verified-soft)]"
+                : "bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)] border-[var(--border)]"
+            }`}
+            title={isSourceRailOpen ? "Collapse Grounded Sources Sidebar" : "Open Grounded Sources Sidebar"}
+            aria-label="Toggle Grounded Sources Sidebar"
+          >
+            <span className="material-symbols-outlined text-base text-[var(--verified)]">
+              article
+            </span>
+            <span className="hidden sm:inline">Grounded Sources</span>
+            <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-[var(--verified-soft)] text-[var(--verified)] font-bold">
+              {sourceCount}
+            </span>
+          </button>
+        )}
 
         {/* Grounding Verification Status Pill */}
         <div className="relative" ref={popoverRef}>

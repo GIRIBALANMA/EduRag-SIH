@@ -144,7 +144,7 @@ export default function SupportModal({ isOpen, onClose }) {
         <div className="pt-4 border-t border-[var(--border)] flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-lg bg-[var(--surface-soft)] hover:bg-[var(--border)] text-[var(--ink)] font-medium text-xs transition-colors cursor-pointer"
+            className="btn-secondary px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer"
           >
             Close
           </button>

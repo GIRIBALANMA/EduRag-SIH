@@ -156,7 +156,7 @@ export default function SourceRail({
               onClick={() => setFilterConfidence("all")}
               className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
                 filterConfidence === "all"
-                  ? "bg-[var(--ink)] text-white font-semibold"
+                  ? "pill-active shadow-xs font-semibold"
                   : "bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)]"
               }`}
             >
@@ -166,7 +166,7 @@ export default function SourceRail({
               onClick={() => setFilterConfidence("high")}
               className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
                 filterConfidence === "high"
-                  ? "bg-[var(--verified)] text-white font-semibold"
+                  ? "bg-[var(--verified)] text-white dark:text-neutral-950 font-bold"
                   : "bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)]"
               }`}
             >
@@ -176,7 +176,7 @@ export default function SourceRail({
               onClick={() => setFilterConfidence("partial")}
               className={`px-2 py-0.5 rounded-md transition-colors cursor-pointer ${
                 filterConfidence === "partial"
-                  ? "bg-[var(--partial)] text-white font-semibold"
+                  ? "bg-[var(--partial)] text-white dark:text-neutral-950 font-bold"
                   : "bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)]"
               }`}
             >
@@ -224,7 +224,7 @@ export default function SourceRail({
                     <span
                       className={`font-mono font-bold text-xs px-2 py-0.5 rounded ${
                         isFocused
-                          ? "bg-[var(--verified)] text-white"
+                          ? "bg-[var(--verified)] text-white dark:text-neutral-950"
                           : "bg-[var(--surface-soft)] text-[var(--accent)] border border-[var(--border)]"
                       }`}
                     >

@@ -27,7 +27,7 @@ export default function PdfPageViewer({
             <button
               onClick={() => setCurrentPage((p) => Math.max(startPage, p - 1))}
               disabled={currentPage <= startPage}
-              className="p-1 rounded bg-[var(--surface)] border border-[var(--border)] disabled:opacity-30 hover:bg-[var(--surface-soft)] cursor-pointer"
+              className="p-1 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)] disabled:opacity-30 hover:bg-[var(--surface-soft)] cursor-pointer"
               title="Previous Page"
             >
               <span className="material-symbols-outlined text-sm">navigate_before</span>
@@ -40,7 +40,7 @@ export default function PdfPageViewer({
             <button
               onClick={() => setCurrentPage((p) => Math.min(endPage, p + 1))}
               disabled={currentPage >= endPage}
-              className="p-1 rounded bg-[var(--surface)] border border-[var(--border)] disabled:opacity-30 hover:bg-[var(--surface-soft)] cursor-pointer"
+              className="p-1 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)] disabled:opacity-30 hover:bg-[var(--surface-soft)] cursor-pointer"
               title="Next Page"
             >
               <span className="material-symbols-outlined text-sm">navigate_next</span>
@@ -50,7 +50,7 @@ export default function PdfPageViewer({
           <div className="flex items-center gap-2">
             <button
               onClick={() => setZoomLevel((z) => Math.max(75, z - 10))}
-              className="p-1 rounded bg-[var(--surface)] border border-[var(--border)] hover:bg-[var(--surface-soft)] cursor-pointer"
+              className="p-1 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)] hover:bg-[var(--surface-soft)] cursor-pointer"
               title="Zoom Out"
             >
               <span className="material-symbols-outlined text-sm">zoom_out</span>
@@ -58,14 +58,14 @@ export default function PdfPageViewer({
             <span className="text-[var(--muted)]">{zoomLevel}%</span>
             <button
               onClick={() => setZoomLevel((z) => Math.min(150, z + 10))}
-              className="p-1 rounded bg-[var(--surface)] border border-[var(--border)] hover:bg-[var(--surface-soft)] cursor-pointer"
+              className="p-1 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)] hover:bg-[var(--surface-soft)] cursor-pointer"
               title="Zoom In"
             >
               <span className="material-symbols-outlined text-sm">zoom_in</span>
             </button>
             <button
               onClick={() => setZoomLevel(100)}
-              className="p-1 px-2 rounded bg-[var(--surface)] border border-[var(--border)] hover:bg-[var(--surface-soft)] cursor-pointer font-sans text-[11px]"
+              className="p-1 px-2 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)] hover:bg-[var(--surface-soft)] cursor-pointer font-sans text-[11px]"
               title="Fit to Page"
             >
               Fit

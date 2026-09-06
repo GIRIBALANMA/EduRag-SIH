@@ -54,7 +54,7 @@ export default function ModelSelectorStep({ selectedModel, onSelectModel }) {
                   <span
                     className={`font-mono text-[10px] font-bold px-2 py-0.5 rounded-full ${
                       isSelected
-                        ? "bg-[var(--verified)] text-white"
+                        ? "bg-[var(--verified)] text-white dark:text-neutral-950"
                         : "bg-[var(--surface-soft)] text-[var(--muted)] border border-[var(--border)]"
                     }`}
                   >
@@ -82,8 +82,8 @@ export default function ModelSelectorStep({ selectedModel, onSelectModel }) {
                 type="button"
                 className={`w-full py-2 rounded-lg font-mono text-xs font-semibold transition-colors cursor-pointer ${
                   isSelected
-                    ? "bg-[var(--verified)] text-white"
-                    : "bg-[var(--surface)] text-[var(--ink)] border border-[var(--border)] hover:bg-[var(--border)]"
+                    ? "btn-accent shadow-xs"
+                    : "btn-secondary"
                 }`}
               >
                 {isSelected ? "Selected Engine" : "Select Model"}

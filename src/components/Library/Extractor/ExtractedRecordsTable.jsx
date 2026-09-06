@@ -48,7 +48,7 @@ export default function ExtractedRecordsTable({
           <button
             onClick={handleImport}
             disabled={selectedIds.length === 0}
-            className="px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent)]/90 text-white font-semibold text-xs transition-colors cursor-pointer disabled:opacity-40 flex items-center gap-1.5 shadow-xs"
+            className="btn-accent px-4 py-2 rounded-lg font-semibold text-xs transition-colors cursor-pointer disabled:opacity-40 flex items-center gap-1.5 shadow-xs"
           >
             <span className="material-symbols-outlined text-sm">cloud_download</span>
             Import Selected to Course ({selectedIds.length})
@@ -125,7 +125,7 @@ export default function ExtractedRecordsTable({
                           onClick={() => {
                             if (onImportSelected) onImportSelected([rec]);
                           }}
-                          className="px-2.5 py-1 rounded bg-[var(--surface-soft)] hover:bg-[var(--border)] text-[var(--ink)] font-semibold transition-colors cursor-pointer"
+                          className="btn-secondary px-2.5 py-1 rounded font-semibold transition-colors cursor-pointer"
                         >
                           Import
                         </button>

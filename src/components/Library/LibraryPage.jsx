@@ -75,7 +75,7 @@ export default function LibraryPage({
 
           <button
             onClick={onOpenAddSubject}
-            className="px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent)]/90 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
+            className="btn-accent px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs cursor-pointer"
           >
             <span className="material-symbols-outlined text-sm">add</span>
             Add Subject
@@ -107,7 +107,7 @@ export default function LibraryPage({
               onClick={() => setSelectedFilter(f.id)}
               className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                 selectedFilter === f.id
-                  ? "bg-[var(--ink)] text-white"
+                  ? "pill-active shadow-xs"
                   : "bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--border)]"
               }`}
             >
@@ -130,7 +130,7 @@ export default function LibraryPage({
             </p>
             <button
               onClick={onOpenAddSubject}
-              className="px-4 py-2 rounded-lg bg-[var(--accent)] text-white text-xs font-semibold cursor-pointer"
+              className="btn-accent px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer shadow-xs"
             >
               Add Subject
             </button>
@@ -212,7 +212,7 @@ export default function LibraryPage({
                       <button
                         onClick={() => handleReindex(c.id)}
                         disabled={isReindexing}
-                        className="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--surface-soft)] font-mono text-[11px] text-[var(--ink)] font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                        className="btn-secondary px-3 py-1.5 rounded-lg font-mono text-[11px] font-semibold transition-colors cursor-pointer disabled:opacity-50"
                       >
                         Re-Index
                       </button>
@@ -222,7 +222,7 @@ export default function LibraryPage({
                           onSelectCourse(c);
                           onNavigateToCourse();
                         }}
-                        className="px-4 py-1.5 rounded-lg bg-[var(--ink)] hover:bg-[var(--ink-soft)] text-white text-xs font-semibold transition-colors cursor-pointer"
+                        className="btn-primary px-4 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer shadow-xs"
                       >
                         Open
                       </button>

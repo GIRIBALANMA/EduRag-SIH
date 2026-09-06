@@ -49,7 +49,7 @@ export default function ArchivePage({ onNavigateToCourse }) {
 
         <button
           onClick={onNavigateToCourse}
-          className="px-4 py-2 rounded-lg bg-[var(--surface)] hover:bg-[var(--surface-soft)] border border-[var(--border)] text-xs font-semibold text-[var(--ink)] transition-colors cursor-pointer"
+          className="btn-secondary px-4 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
         >
           Return to Active Course
         </button>
@@ -94,7 +94,7 @@ export default function ArchivePage({ onNavigateToCourse }) {
                 </span>
                 <button
                   onClick={() => alert(`Restoring ${item.term} snapshot into active workspace...`)}
-                  className="px-3 py-1.5 rounded-lg bg-[var(--surface-soft)] hover:bg-[var(--border)] text-xs font-semibold text-[var(--ink)] transition-colors cursor-pointer"
+                  className="btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
                 >
                   Restore
                 </button>

@@ -162,13 +162,13 @@ export default function SettingsModal({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 rounded-lg border border-[var(--border)] hover:bg-[var(--surface-soft)] text-xs font-semibold text-[var(--ink)] transition-colors cursor-pointer"
+                className="btn-secondary px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent)]/90 text-white text-xs font-semibold transition-colors cursor-pointer shadow-xs"
+                className="btn-accent px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer shadow-xs"
               >
                 Save Changes
               </button>

@@ -331,7 +331,7 @@ export default function ChatCanvas({
               <button
                 type="submit"
                 disabled={!inputText.trim() || isLoading}
-                className="w-10 h-10 rounded-xl bg-[var(--ink)] text-white hover:bg-[var(--ink-soft)] disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center transition-all cursor-pointer shadow-xs"
+                className="btn-primary w-10 h-10 rounded-xl disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center transition-all cursor-pointer shadow-xs"
                 title="Send Message"
                 aria-label="Send Message"
               >

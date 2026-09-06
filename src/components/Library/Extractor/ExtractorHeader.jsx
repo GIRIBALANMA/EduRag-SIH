@@ -32,7 +32,7 @@ export default function ExtractorHeader({ currentStep, onStepChange, isRunning }
                 <span
                   className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${
                     isActive
-                      ? "bg-[var(--verified)] text-white"
+                      ? "bg-[var(--verified)] text-white dark:text-neutral-950 font-bold"
                       : isDone
                       ? "bg-[var(--verified-soft)] text-[var(--verified)]"
                       : "bg-[var(--border)] text-[var(--muted)]"

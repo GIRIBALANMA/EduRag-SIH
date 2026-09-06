@@ -122,7 +122,7 @@ export default function KnowledgeExtractorPage({
 
         <button
           onClick={onNavigateToCourse}
-          className="px-4 py-2 rounded-lg bg-[var(--surface)] hover:bg-[var(--surface-soft)] border border-[var(--border)] text-xs font-semibold text-[var(--ink)] transition-colors cursor-pointer"
+          className="btn-secondary px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer"
         >
           Return to Course
         </button>
@@ -152,7 +152,7 @@ export default function KnowledgeExtractorPage({
             <div className="flex justify-end pt-4 border-t border-[var(--border)]">
               <button
                 onClick={() => setStep(2)}
-                className="px-5 py-2.5 rounded-xl bg-[var(--ink)] hover:bg-[var(--ink-soft)] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
               >
                 <span>Continue to Model Configuration</span>
                 <span className="material-symbols-outlined text-sm">arrow_forward</span>
@@ -172,13 +172,13 @@ export default function KnowledgeExtractorPage({
             <div className="flex justify-between items-center pt-4 border-t border-[var(--border)]">
               <button
                 onClick={() => setStep(1)}
-                className="px-4 py-2 rounded-lg border border-[var(--border)] hover:bg-[var(--surface-soft)] text-xs font-semibold text-[var(--ink)] cursor-pointer"
+                className="btn-secondary px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer"
               >
                 Back to Pages
               </button>
               <button
                 onClick={() => setStep(3)}
-                className="px-5 py-2.5 rounded-xl bg-[var(--ink)] hover:bg-[var(--ink-soft)] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
               >
                 <span>Proceed to Extraction</span>
                 <span className="material-symbols-outlined text-sm">arrow_forward</span>
@@ -205,7 +205,7 @@ export default function KnowledgeExtractorPage({
               <button
                 onClick={() => setStep(2)}
                 disabled={isRunning}
-                className="px-4 py-2 rounded-lg border border-[var(--border)] hover:bg-[var(--surface-soft)] text-xs font-semibold text-[var(--ink)] cursor-pointer disabled:opacity-50"
+                className="btn-secondary px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer disabled:opacity-50"
               >
                 Back to Models
               </button>
@@ -213,7 +213,7 @@ export default function KnowledgeExtractorPage({
               <button
                 onClick={handleStartExtraction}
                 disabled={isRunning}
-                className="px-6 py-2.5 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent)]/90 text-white text-xs font-semibold flex items-center gap-2 transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                className="btn-accent px-6 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all shadow-sm cursor-pointer disabled:opacity-50"
               >
                 <span className={`material-symbols-outlined text-base ${isRunning ? "animate-spin" : ""}`}>
                   {isRunning ? "sync" : "play_arrow"}
@@ -239,7 +239,7 @@ export default function KnowledgeExtractorPage({
 
               <button
                 onClick={() => setStep(1)}
-                className="px-3 py-1.5 rounded-lg border border-[var(--border)] hover:bg-[var(--surface-soft)] text-xs font-medium text-[var(--ink)] cursor-pointer"
+                className="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
               >
                 Extract Another Range
               </button>

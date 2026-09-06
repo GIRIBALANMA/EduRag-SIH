@@ -127,7 +127,7 @@ export default function RagQueryTester({ isOpen, onClose }) {
                   />
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-xl bg-[var(--ink)] hover:bg-[var(--ink-soft)] text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                   >
                     <span className="material-symbols-outlined text-sm">search</span>
                     Run Test
@@ -221,7 +221,7 @@ export default function RagQueryTester({ isOpen, onClose }) {
                 <button
                   onClick={handleRunGoldenSuite}
                   disabled={suiteRunning}
-                  className="px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent)]/90 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                  className="btn-accent px-4 py-2 rounded-lg font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shadow-xs"
                 >
                   <span className={`material-symbols-outlined text-sm ${suiteRunning ? "animate-spin" : ""}`}>
                     {suiteRunning ? "sync" : "play_arrow"}
@@ -306,7 +306,7 @@ export default function RagQueryTester({ isOpen, onClose }) {
         <div className="p-4 border-t border-[var(--border)] bg-[var(--surface-soft)]/50 flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-lg bg-[var(--surface)] hover:bg-[var(--border)] border border-[var(--border)] text-[var(--ink)] font-medium text-xs transition-colors cursor-pointer"
+            className="btn-secondary px-4 py-2 rounded-lg font-semibold text-xs transition-colors cursor-pointer"
           >
             Done
           </button>

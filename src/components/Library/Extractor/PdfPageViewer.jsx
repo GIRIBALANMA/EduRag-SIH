@@ -1,141 +1,194 @@
 import React, { useState } from "react";
 
 export default function PdfPageViewer({
-  currentSubject,
-  previewPage,
-  setPreviewPage,
-  previewMode,
-  setPreviewMode,
-  pageTextSnippet,
-  isLoadingPageText
+  startPage = 42,
+  endPage = 48,
+  onStartPageChange,
+  onEndPageChange,
+  extractionMode = "concepts_definitions_questions",
+  onModeChange
 }) {
-  const [imageError, setImageError] = useState(false);
-  const pdfPath = currentSubject?.pdf || currentSubject?.pdfPath || "edurag-dataset/raw/computer_science/Class_12_Computer_Science.pdf";
+  const [currentPage, setCurrentPage] = useState(47);
+  const [zoomLevel, setZoomLevel] = useState(100);
 
-  const handleJumpToPage = (newPage) => {
-    const clamped = Math.max(1, Math.min(parseInt(newPage) || 1, currentSubject?.totalPages || 1));
-    setPreviewPage(clamped);
-    setImageError(false);
+  const samplePageText = {
+    42: "Unit 2: Algorithmic Problem Solving. Algorithms are step-by-step procedures to accomplish specific computing tasks...",
+    47: "Chapter 3: Searching Algorithms — Binary Search.\nBinary search is a search algorithm that finds the position of a target value within a sorted array. Binary search compares the target value to the middle element of the array. If they are not equal, the half in which the target cannot lie is eliminated and the search continues on the remaining half...",
+    48: "Complexity Analysis of Binary Search:\nLet n be the number of elements. At each step, the search interval size is halved: n, n/2, n/4, ..., 1. The maximum number of comparisons required is ⌊log₂ n⌋ + 1. Therefore, the worst-case and average-case time complexity is O(log n)..."
   };
 
   return (
-    <div className="bg-surface-high-contrast dark:bg-tertiary-container border border-line-border dark:border-outline-variant rounded-2xl p-5 shadow-xs flex flex-col h-full min-h-[550px]">
-      <div className="flex items-center justify-between pb-3 border-b border-line-border dark:border-outline-variant mb-4 flex-wrap gap-2">
-        <div className="flex items-center gap-2 font-mono text-xs text-primary dark:text-on-primary font-bold">
-          <span className="material-symbols-outlined text-amber-deep text-base">picture_in_picture</span>
-          <span>{currentSubject?.name || "Textbook Document Viewer"}</span>
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 font-sans">
+      {/* Left Column: PDF Page Viewer (2 cols on lg) */}
+      <div className="lg:col-span-2 bg-[var(--surface)] border border-[var(--border)] rounded-2xl overflow-hidden flex flex-col shadow-2xs">
+        {/* PDF Controls Toolbar */}
+        <div className="p-3 border-b border-[var(--border)] bg-[var(--surface-soft)] flex items-center justify-between text-xs font-mono">
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setCurrentPage((p) => Math.max(startPage, p - 1))}
+              disabled={currentPage <= startPage}
+              className="p-1 rounded bg-[var(--surface)] border border-[var(--border)] disabled:opacity-30 hover:bg-[var(--surface-soft)] cursor-pointer"
+              title="Previous Page"
+            >
+              <span className="material-symbols-outlined text-sm">navigate_before</span>
+            </button>
+
+            <span className="font-semibold text-[var(--ink)]">
+              Page {currentPage} of 360
+            </span>
+
+            <button
+              onClick={() => setCurrentPage((p) => Math.min(endPage, p + 1))}
+              disabled={currentPage >= endPage}
+              className="p-1 rounded bg-[var(--surface)] border border-[var(--border)] disabled:opacity-30 hover:bg-[var(--surface-soft)] cursor-pointer"
+              title="Next Page"
+            >
+              <span className="material-symbols-outlined text-sm">navigate_next</span>
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setZoomLevel((z) => Math.max(75, z - 10))}
+              className="p-1 rounded bg-[var(--surface)] border border-[var(--border)] hover:bg-[var(--surface-soft)] cursor-pointer"
+              title="Zoom Out"
+            >
+              <span className="material-symbols-outlined text-sm">zoom_out</span>
+            </button>
+            <span className="text-[var(--muted)]">{zoomLevel}%</span>
+            <button
+              onClick={() => setZoomLevel((z) => Math.min(150, z + 10))}
+              className="p-1 rounded bg-[var(--surface)] border border-[var(--border)] hover:bg-[var(--surface-soft)] cursor-pointer"
+              title="Zoom In"
+            >
+              <span className="material-symbols-outlined text-sm">zoom_in</span>
+            </button>
+            <button
+              onClick={() => setZoomLevel(100)}
+              className="p-1 px-2 rounded bg-[var(--surface)] border border-[var(--border)] hover:bg-[var(--surface-soft)] cursor-pointer font-sans text-[11px]"
+              title="Fit to Page"
+            >
+              Fit
+            </button>
+          </div>
         </div>
 
-        {/* Mode Toggle Controls */}
-        <div className="flex items-center gap-2">
-          <div className="flex items-center bg-surface-container-high dark:bg-tertiary p-1 rounded-xl font-mono text-[11px]">
-            <button
-              onClick={() => setPreviewMode("rendered")}
-              className={`px-3 py-1 rounded-lg transition-all ${
-                previewMode === "rendered"
-                  ? "bg-amber-deep text-white font-bold"
-                  : "text-slate hover:text-primary dark:hover:text-white"
-              }`}
-            >
-              Page Canvas
-            </button>
-            <button
-              onClick={() => setPreviewMode("embed")}
-              className={`px-3 py-1 rounded-lg transition-all ${
-                previewMode === "embed"
-                  ? "bg-amber-deep text-white font-bold"
-                  : "text-slate hover:text-primary dark:hover:text-white"
-              }`}
-            >
-              Native PDF
-            </button>
-            <button
-              onClick={() => setPreviewMode("text")}
-              className={`px-3 py-1 rounded-lg transition-all ${
-                previewMode === "text"
-                  ? "bg-amber-deep text-white font-bold"
-                  : "text-slate hover:text-primary dark:hover:text-white"
-              }`}
-            >
-              OCR Text
-            </button>
+        {/* PDF Page Rendering Canvas */}
+        <div className="p-8 bg-[#525659]/10 dark:bg-black/40 min-h-[360px] flex items-center justify-center overflow-auto">
+          <div
+            className="bg-white text-black p-8 rounded-lg shadow-md max-w-xl w-full border border-gray-200 transition-all font-serif"
+            style={{ transform: `scale(${zoomLevel / 100})`, transformOrigin: "top center" }}
+          >
+            <div className="text-[10px] font-mono text-gray-500 uppercase tracking-widest border-b pb-1 mb-4 flex justify-between">
+              <span>Class 12 Computer Science — Unit 2</span>
+              <span>Page {currentPage}</span>
+            </div>
+
+            <h3 className="font-bold text-lg text-gray-900 mb-3 font-sans">
+              {currentPage === 47 ? "3.2 Binary Search Technique" : currentPage === 48 ? "3.3 Complexity Analysis" : "Algorithmic Problem Solving"}
+            </h3>
+
+            <p className="text-sm leading-relaxed text-gray-800 whitespace-pre-line font-sans">
+              {samplePageText[currentPage] || samplePageText[47]}
+            </p>
+
+            <div className="mt-6 pt-3 border-t text-[11px] font-sans text-gray-500 flex items-center justify-between">
+              <span>Govt. of Tamil Nadu State Board</span>
+              <span className="font-mono text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded">
+                Indexed in Vector Store
+              </span>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Page Navigation Counter Bar */}
-      <div className="flex items-center justify-between bg-surface-container-low/60 dark:bg-tertiary/60 px-4 py-2 rounded-xl mb-4 font-mono text-xs text-slate dark:text-slate-light border border-line-border/40">
-        <div className="flex items-center gap-2">
-          <span>Page:</span>
-          <button
-            onClick={() => handleJumpToPage(previewPage - 1)}
-            disabled={previewPage <= 1}
-            className="p-1 hover:bg-surface-container rounded disabled:opacity-40"
-          >
-            <span className="material-symbols-outlined text-base">chevron_left</span>
-          </button>
-          <input
-            type="number"
-            value={previewPage}
-            onChange={(e) => handleJumpToPage(e.target.value)}
-            className="w-14 bg-surface-high-contrast dark:bg-tertiary border border-line-border dark:border-outline-variant text-center font-bold rounded py-0.5 text-xs text-primary dark:text-on-primary focus:outline-none"
-          />
-          <span>/ {currentSubject?.totalPages || 1}</span>
-          <button
-            onClick={() => handleJumpToPage(previewPage + 1)}
-            disabled={previewPage >= (currentSubject?.totalPages || 1)}
-            className="p-1 hover:bg-surface-container rounded disabled:opacity-40"
-          >
-            <span className="material-symbols-outlined text-base">chevron_right</span>
-          </button>
+      {/* Right Column: Extraction Context & Page Controls */}
+      <div className="space-y-4">
+        {/* Selected Pages Card */}
+        <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-3">
+          <div className="flex items-center gap-2 font-semibold text-xs text-[var(--ink)]">
+            <span className="material-symbols-outlined text-base text-[var(--accent)]">
+              date_range
+            </span>
+            <span>Target Page Range</span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 font-mono text-xs">
+            <div>
+              <label className="block text-[11px] text-[var(--muted)] mb-1">Start Page</label>
+              <input
+                type="number"
+                value={startPage}
+                onChange={(e) => onStartPageChange && onStartPageChange(Number(e.target.value))}
+                className="w-full bg-[var(--surface-soft)] border border-[var(--border)] rounded-lg p-2 text-[var(--ink)] font-bold focus:ring-1 focus:ring-[var(--verified)] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] text-[var(--muted)] mb-1">End Page</label>
+              <input
+                type="number"
+                value={endPage}
+                onChange={(e) => onEndPageChange && onEndPageChange(Number(e.target.value))}
+                className="w-full bg-[var(--surface-soft)] border border-[var(--border)] rounded-lg p-2 text-[var(--ink)] font-bold focus:ring-1 focus:ring-[var(--verified)] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className="p-2.5 rounded-lg bg-[var(--surface-soft)] text-xs text-[var(--ink-soft)] font-mono flex justify-between">
+            <span>Pages selected:</span>
+            <span className="font-bold text-[var(--accent)]">
+              Pages {startPage}–{endPage} ({endPage - startPage + 1} pages)
+            </span>
+          </div>
         </div>
 
-        <span className="text-[10px] text-amber-deep font-semibold">
-          PDF Page Synced
-        </span>
-      </div>
-
-      {/* Main View Area */}
-      <div className="flex-grow rounded-xl overflow-hidden border border-line-border dark:border-outline-variant bg-slate-900/5 min-h-[450px] relative flex items-center justify-center p-2">
-        {previewMode === "rendered" ? (
-          imageError ? (
-            <iframe
-              src={`/api/pdf/raw?path=${encodeURIComponent(pdfPath)}#page=${previewPage}`}
-              title="PDF View"
-              className="w-full h-full border-none min-h-[450px]"
-            />
-          ) : (
-            <img
-              key={`${pdfPath}-${previewPage}`}
-              src={`/api/pdf/render?path=${encodeURIComponent(pdfPath)}&page=${previewPage}`}
-              alt={`Textbook Page ${previewPage}`}
-              onError={() => setImageError(true)}
-              className="max-h-[500px] w-auto object-contain rounded shadow-lg border border-line-border/40 mx-auto"
-            />
-          )
-        ) : previewMode === "embed" ? (
-          <iframe
-            src={`/api/pdf/raw?path=${encodeURIComponent(pdfPath)}#page=${previewPage}`}
-            title="Native PDF Viewer"
-            className="w-full h-full border-none min-h-[450px]"
-          />
-        ) : (
-          <div className="w-full h-full p-6 overflow-y-auto font-mono text-xs text-slate dark:text-slate-light leading-relaxed bg-surface-high-contrast dark:bg-tertiary">
-            {isLoadingPageText ? (
-              <div className="flex items-center justify-center h-full gap-2 text-amber-deep py-12">
-                <span className="material-symbols-outlined animate-spin text-2xl">sync</span>
-                <span>Reading page text...</span>
-              </div>
-            ) : pageTextSnippet ? (
-              <pre className="whitespace-pre-wrap font-mono">{pageTextSnippet}</pre>
-            ) : (
-              <div className="flex flex-col items-center justify-center h-full text-slate-400 py-12">
-                <span className="material-symbols-outlined text-3xl mb-2">article</span>
-                <p>Select a page range to inspect raw OCR / PDF text extraction.</p>
-              </div>
-            )}
+        {/* Extraction Mode Card */}
+        <div className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-3">
+          <div className="flex items-center gap-2 font-semibold text-xs text-[var(--ink)]">
+            <span className="material-symbols-outlined text-base text-[var(--accent)]">
+              tune
+            </span>
+            <span>Extraction Mode</span>
           </div>
-        )}
+
+          <div className="space-y-2 text-xs">
+            <label className="flex items-start gap-2.5 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] cursor-pointer hover:border-[var(--verified)] transition-colors">
+              <input
+                type="radio"
+                name="extractionMode"
+                checked={extractionMode === "concepts_definitions_questions"}
+                onChange={() => onModeChange && onModeChange("concepts_definitions_questions")}
+                className="mt-0.5 text-[var(--verified)] focus:ring-[var(--verified)]"
+              />
+              <div>
+                <span className="font-semibold text-[var(--ink)] block">
+                  Concepts + Definitions + Questions
+                </span>
+                <span className="text-[11px] text-[var(--muted)]">
+                  Extracts core terms, Bloom's level ratings, definitions, and practice Q&As.
+                </span>
+              </div>
+            </label>
+
+            <label className="flex items-start gap-2.5 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] cursor-pointer hover:border-[var(--verified)] transition-colors">
+              <input
+                type="radio"
+                name="extractionMode"
+                checked={extractionMode === "chunks_only"}
+                onChange={() => onModeChange && onModeChange("chunks_only")}
+                className="mt-0.5 text-[var(--verified)] focus:ring-[var(--verified)]"
+              />
+              <div>
+                <span className="font-semibold text-[var(--ink)] block">
+                  Raw Vector Chunks Only
+                </span>
+                <span className="text-[11px] text-[var(--muted)]">
+                  Direct structural paragraph chunking without LLM schema enrichment.
+                </span>
+              </div>
+            </label>
+          </div>
+        </div>
       </div>
     </div>
   );

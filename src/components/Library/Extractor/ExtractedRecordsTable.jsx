@@ -1,142 +1,141 @@
-import React from "react";
+import React, { useState } from "react";
 
 export default function ExtractedRecordsTable({
-  results,
-  activeResultRecord,
-  setActiveResultRecord,
-  onImportToCourse,
-  onUndoLastImport
+  records = [],
+  onImportSelected,
+  onNavigateToCourse
 }) {
-  if (!results || results.length === 0) {
-    return (
-      <div className="p-8 text-center bg-surface-high-contrast dark:bg-tertiary-container rounded-2xl border border-line-border dark:border-outline-variant text-slate dark:text-slate-light">
-        <span className="material-symbols-outlined text-4xl text-slate-400 mb-2">dataset</span>
-        <p className="font-mono text-xs">No extracted records dataset found in memory. Run pipeline above.</p>
-      </div>
+  const [selectedIds, setSelectedIds] = useState(() => records.map((r) => r.id));
+
+  const toggleSelectAll = () => {
+    if (selectedIds.length === records.length) {
+      setSelectedIds([]);
+    } else {
+      setSelectedIds(records.map((r) => r.id));
+    }
+  };
+
+  const toggleRecord = (id) => {
+    setSelectedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
-  }
+  };
+
+  const handleImport = () => {
+    const selected = records.filter((r) => selectedIds.includes(r.id));
+    if (onImportSelected) {
+      onImportSelected(selected);
+    }
+  };
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-surface-container-low/60 dark:bg-tertiary-container/60 p-5 rounded-2xl border border-line-border dark:border-outline-variant">
-        <div>
-          <h3 className="font-fraunces text-xl font-bold text-primary dark:text-on-primary flex items-center gap-2">
-            <span className="material-symbols-outlined text-amber-deep">task_alt</span>
-            Extracted Knowledge Base Dataset ({results.length} Records)
-          </h3>
-          <p className="font-mono text-xs text-slate dark:text-slate-light mt-1">
-            Structured textbook chunks, summary synthesis & generated Q&A benchmarks.
-          </p>
+    <div className="space-y-4 font-sans">
+      {/* Table Actions Header */}
+      <div className="flex items-center justify-between flex-wrap gap-3 pb-2 border-b border-[var(--border)]">
+        <div className="flex items-center gap-3">
+          <label className="flex items-center gap-2 text-xs font-semibold text-[var(--ink)] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={selectedIds.length === records.length && records.length > 0}
+              onChange={toggleSelectAll}
+              className="rounded text-[var(--verified)] focus:ring-[var(--verified)] cursor-pointer"
+            />
+            <span>Select All ({selectedIds.length} / {records.length})</span>
+          </label>
         </div>
 
         <div className="flex items-center gap-2">
-          {onUndoLastImport && (
-            <button
-              onClick={() => onUndoLastImport(results.map(r => r.id))}
-              className="px-3.5 py-2 bg-surface-container-high dark:bg-tertiary hover:bg-slate-700 text-slate-300 rounded-xl font-mono text-xs font-bold transition-all border border-line-border/40"
-            >
-              Undo Import
-            </button>
-          )}
-
-          {onImportToCourse && (
-            <button
-              onClick={() => onImportToCourse(results)}
-              className="px-4 py-2 bg-amber-deep hover:bg-amber-600 text-white rounded-xl font-mono text-xs font-bold transition-all shadow-md flex items-center gap-2"
-            >
-              <span className="material-symbols-outlined text-base">download_for_offline</span>
-              Import All Records to Active Course RAG
-            </button>
-          )}
+          <button
+            onClick={handleImport}
+            disabled={selectedIds.length === 0}
+            className="px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent)]/90 text-white font-semibold text-xs transition-colors cursor-pointer disabled:opacity-40 flex items-center gap-1.5 shadow-xs"
+          >
+            <span className="material-symbols-outlined text-sm">cloud_download</span>
+            Import Selected to Course ({selectedIds.length})
+          </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Records List Table */}
-        <div className="lg:col-span-1 bg-surface-high-contrast dark:bg-tertiary-container border border-line-border dark:border-outline-variant rounded-2xl overflow-hidden shadow-xs max-h-[600px] flex flex-col">
-          <div className="p-4 border-b border-line-border dark:border-outline-variant font-mono text-xs font-bold text-slate uppercase bg-surface-container-low/40">
-            Records Index
-          </div>
-          <div className="overflow-y-auto divide-y divide-line-border/40 dark:divide-outline-variant/40 flex-grow">
-            {results.map((rec, idx) => {
-              const isSelected = activeResultRecord?.id === rec.id;
-              return (
-                <button
-                  key={rec.id || idx}
-                  onClick={() => setActiveResultRecord(rec)}
-                  className={`w-full text-left p-4 transition-all flex flex-col gap-1 cursor-pointer ${
-                    isSelected
-                      ? "bg-amber-deep/15 border-l-4 border-amber-deep font-semibold"
-                      : "hover:bg-surface-container-low/40 dark:hover:bg-tertiary/40"
-                  }`}
-                >
-                  <div className="flex justify-between items-center text-xs font-mono">
-                    <span className="text-amber-deep font-bold">Record #{idx + 1}</span>
-                    <span className="text-slate">Page {rec.page_start || 1}</span>
-                  </div>
-                  <h4 className="font-fraunces text-sm font-bold text-primary dark:text-on-primary line-clamp-1">
-                    {rec.unit_name || rec.context_header || "Extracted Section"}
-                  </h4>
-                  <p className="font-inter text-xs text-slate dark:text-slate-light line-clamp-2 mt-0.5">
-                    {rec.summary || rec.text}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Selected Record Detailed Viewer */}
-        <div className="lg:col-span-2 bg-surface-high-contrast dark:bg-tertiary-container border border-line-border dark:border-outline-variant rounded-2xl p-6 shadow-xs space-y-5 overflow-y-auto max-h-[600px]">
-          {activeResultRecord ? (
-            <>
-              <div className="flex items-center justify-between pb-4 border-b border-line-border dark:border-outline-variant">
-                <div>
-                  <span className="font-mono text-xs text-amber-deep font-bold uppercase tracking-wider">
-                    {activeResultRecord.unit_name || "Unit Section Detail"}
-                  </span>
-                  <h3 className="font-fraunces text-xl font-bold text-primary dark:text-on-primary mt-1">
-                    {activeResultRecord.context_header || "Section Extract"}
-                  </h3>
-                </div>
-                <span className="bg-primary/10 dark:bg-primary-container text-primary dark:text-on-primary font-mono text-xs font-bold px-3 py-1 rounded-full">
-                  Page {activeResultRecord.page_start || 1}
-                </span>
-              </div>
-
-              <div>
-                <h4 className="font-mono text-xs font-bold text-slate dark:text-slate-light uppercase tracking-wider mb-2">
-                  Extracted Summary
-                </h4>
-                <p className="font-inter text-sm text-primary dark:text-on-primary leading-relaxed bg-surface-container-low/40 p-4 rounded-xl border border-line-border/40">
-                  {activeResultRecord.summary || activeResultRecord.text}
-                </p>
-              </div>
-
-              {activeResultRecord.qna_pairs && activeResultRecord.qna_pairs.length > 0 && (
-                <div>
-                  <h4 className="font-mono text-xs font-bold text-slate dark:text-slate-light uppercase tracking-wider mb-2">
-                    Synthesized Q&A Benchmarks
-                  </h4>
-                  <div className="space-y-3">
-                    {activeResultRecord.qna_pairs.map((qa, i) => (
-                      <div key={i} className="p-4 bg-surface-container-low/40 rounded-xl border border-line-border/40 space-y-1.5">
-                        <div className="font-inter font-bold text-xs text-primary dark:text-on-primary flex items-start gap-2">
-                          <span className="text-amber-deep font-mono">Q:</span>
-                          <span>{qa.question}</span>
-                        </div>
-                        <div className="font-inter text-xs text-slate dark:text-slate-light pl-5 border-l-2 border-amber-deep">
-                          {qa.answer}
-                        </div>
+      {/* 18. Structured Records Table */}
+      <div className="border border-[var(--border)] rounded-2xl overflow-hidden bg-[var(--surface)] shadow-2xs">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="bg-[var(--surface-soft)] font-mono text-[11px] text-[var(--muted)] border-b border-[var(--border)]">
+              <tr>
+                <th className="p-3.5 w-10"></th>
+                <th className="p-3.5 font-semibold">Concept</th>
+                <th className="p-3.5 font-semibold">Definition / Excerpt</th>
+                <th className="p-3.5 font-semibold">Page</th>
+                <th className="p-3.5 font-semibold">Type</th>
+                <th className="p-3.5 font-semibold">Bloom Level</th>
+                <th className="p-3.5 font-semibold">Confidence</th>
+                <th className="p-3.5 font-semibold text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[var(--border)] font-sans">
+              {records.map((rec) => {
+                const isChecked = selectedIds.includes(rec.id);
+                return (
+                  <tr
+                    key={rec.id}
+                    className={`hover:bg-[var(--surface-soft)]/60 transition-colors ${
+                      isChecked ? "bg-[var(--verified-soft)]/20" : ""
+                    }`}
+                  >
+                    <td className="p-3.5">
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={() => toggleRecord(rec.id)}
+                        className="rounded text-[var(--verified)] focus:ring-[var(--verified)] cursor-pointer"
+                      />
+                    </td>
+                    <td className="p-3.5 font-semibold text-[var(--ink)] whitespace-nowrap">
+                      {rec.concept || rec.title || "Binary Search"}
+                    </td>
+                    <td className="p-3.5 text-[var(--ink-soft)] max-w-sm leading-relaxed">
+                      {rec.definition || rec.summary || rec.text}
+                    </td>
+                    <td className="p-3.5 font-mono text-[var(--muted)] whitespace-nowrap">
+                      {rec.page || `Page ${rec.page_start || 47}`}
+                    </td>
+                    <td className="p-3.5 whitespace-nowrap">
+                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[var(--surface-soft)] border border-[var(--border)] text-[var(--ink)]">
+                        {rec.type || "Concept"}
+                      </span>
+                    </td>
+                    <td className="p-3.5 whitespace-nowrap font-mono text-[11px] text-[var(--accent)] font-semibold">
+                      {rec.bloom_level || "Understand"}
+                    </td>
+                    <td className="p-3.5 whitespace-nowrap">
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--verified)] font-bold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--verified)]" />
+                        {rec.confidenceScore ? `${Math.round(rec.confidenceScore * 100)}%` : "94%"}
+                      </span>
+                    </td>
+                    <td className="p-3.5 text-right whitespace-nowrap">
+                      <div className="flex items-center justify-end gap-1 font-mono text-[11px]">
+                        <button
+                          onClick={() => alert(`Reviewing concept schema for ${rec.concept || "Record"}`)}
+                          className="px-2 py-1 rounded hover:bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+                        >
+                          Review
+                        </button>
+                        <button
+                          onClick={() => {
+                            if (onImportSelected) onImportSelected([rec]);
+                          }}
+                          className="px-2.5 py-1 rounded bg-[var(--surface-soft)] hover:bg-[var(--border)] text-[var(--ink)] font-semibold transition-colors cursor-pointer"
+                        >
+                          Import
+                        </button>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="text-center py-12 text-slate font-inter">Select a record from the list to view detailed properties.</div>
-          )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

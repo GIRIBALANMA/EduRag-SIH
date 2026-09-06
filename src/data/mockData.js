@@ -1,116 +1,142 @@
-import { SEED_MESSAGES, SEED_SOURCES, SEED_CHUNKS } from "./seedDataset.js";
-export { SEED_MESSAGES, SEED_SOURCES, SEED_CHUNKS };
+import { SEED_CHUNKS } from "./seedDataset.js";
+export { SEED_CHUNKS };
+
+export const USER_PROFILE = {
+  name: "Gokul",
+  role: "CS Student",
+  institution: "College of Engineering",
+  avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80",
+};
 
 export const INITIAL_COURSES = [
   {
-    id: "cs-12",
-    // § Stage 1 / §3.1 scoping identifiers
-    courseId: "tnboard.class12.cs",
-    unitId: "tnboard.class12.cs.reema_ed2.u1",
-    title: "Computer Science (Class 12)",
-    code: "CS-12th",
-    topic: "Core Python & Algorithmic Strategies",
+    id: "cs101",
+    courseId: "cs101.algorithms",
+    unitId: "u2-algorithms",
+    title: "Computer Science",
+    code: "CS101",
+    topic: "Algorithms & Data Structures",
     icon: "terminal",
-    textbook: "Computer Science 12th Std — Govt. of Tamil Nadu",
-    pdfPath: "textbooks/Class_12_Computer_Science.pdf",
-    pagesIndexed: 360,
-    chunkCount: SEED_CHUNKS.length,
+    textbook: "Introduction to Computer Science",
+    pdfPath: "textbooks/Introduction_to_Computer_Science.pdf",
+    pagesIndexed: 428,
+    chunkCount: 3842,
+    status: "Indexed",
+    lastIndexed: "2 hours ago",
     chapters: [
-      { title: "Unit 1 - Lesson 1: Function & Subroutines", startPage: 7, endPage: 16 },
-      { title: "Unit 1 - Lesson 2: Data Abstraction", startPage: 17, endPage: 30 },
-      { title: "Unit 1 - Lesson 4: Algorithmic Strategies", startPage: 31, endPage: 52 },
-      { title: "Unit 2 - Lesson 5: Python Variables, Operators & Functions", startPage: 53, endPage: 70 }
+      { title: "Unit 1 — Introduction to Computing", startPage: 1, endPage: 40 },
+      { title: "Unit 2 — Algorithms & Complexity", startPage: 41, endPage: 90 },
+      { title: "Unit 3 — Data Structures (Arrays & Lists)", startPage: 91, endPage: 160 },
+      { title: "Unit 4 — Operating Systems & Concurrency", startPage: 161, endPage: 230 }
     ],
-    messages: SEED_MESSAGES,
-    sources: SEED_SOURCES
+    messages: [
+      {
+        id: "m-user-demo",
+        sender: "user",
+        timestamp: "10:14 AM",
+        text: "What is binary search and what is its time complexity?"
+      },
+      {
+        id: "m-ai-demo",
+        sender: "assistant",
+        timestamp: "10:14 AM",
+        grounded: true,
+        confidence: "high",
+        model: "qwen2.5:3b",
+        text: "Binary search is a searching technique that repeatedly divides a sorted search space into two halves. At each step, the middle element is compared with the target, allowing half of the remaining elements to be eliminated. [1]\n\nBecause the search space is divided by two at every step, the time complexity is O(log n). [2]",
+        citations: [
+          { id: 1, sourceId: "src-1", page: "47" },
+          { id: 2, sourceId: "src-2", page: "48" }
+        ]
+      }
+    ],
+    sources: [
+      {
+        id: "src-1",
+        citationNum: 1,
+        page: "Page 47",
+        book: "Introduction to Computer Science",
+        chapter: "Chapter 3 — Divide & Conquer",
+        author: "Academic Faculty Press",
+        confidence: "high",
+        verified: true,
+        similarityScore: 0.94,
+        excerpt: "Binary search repeatedly divides the search interval in half. If the value of the search key is less than the item in the middle of the interval, narrow the interval to the lower half. Otherwise, narrow it to the upper half.",
+        fullText: "Binary search repeatedly divides the search interval in half. If the value of the search key is less than the item in the middle of the interval, narrow the interval to the lower half. Otherwise, narrow it to the upper half. Repeatedly check until the value is found or the interval is empty.",
+        contextHeader: "Unit 2 — Algorithms > Chapter 3: Searching Algorithms > §3.2 Binary Search"
+      },
+      {
+        id: "src-2",
+        citationNum: 2,
+        page: "Page 48",
+        book: "Introduction to Computer Science",
+        chapter: "Chapter 3 — Algorithmic Efficiency",
+        author: "Academic Faculty Press",
+        confidence: "high",
+        verified: true,
+        similarityScore: 0.91,
+        excerpt: "Because the search space is halved at each step, the maximum number of comparisons required to find a target in an array of size n is ⌊log₂ n⌋ + 1, resulting in a logarithmic time complexity of O(log n).",
+        fullText: "Worst-case analysis: Each comparison reduces the search space by half. For an array of length n, the loop runs at most ⌊log₂ n⌋ + 1 times. Hence, binary search exhibits logarithmic worst-case time complexity O(log n), making it vastly superior to linear search O(n) on large sorted datasets.",
+        contextHeader: "Unit 2 — Algorithms > Chapter 3: Searching Algorithms > §3.3 Complexity Analysis"
+      },
+      {
+        id: "src-3",
+        citationNum: 3,
+        page: "Page 52",
+        book: "Introduction to Computer Science",
+        chapter: "Chapter 3 — Linear vs Binary Comparison",
+        author: "Academic Faculty Press",
+        confidence: "partial",
+        verified: true,
+        similarityScore: 0.82,
+        excerpt: "Binary search requires that the array or collection be pre-sorted. When elements are unordered, the cost of sorting O(n log n) must be considered prior to repeated searches.",
+        fullText: "Pre-condition requirement: An essential prerequisite of binary search is that the underlying sequence is sorted in ascending or descending order. If the sequence is unsorted, linear search O(n) is employed unless multiple queries amortize the sorting overhead.",
+        contextHeader: "Unit 2 — Algorithms > Chapter 3: Search Prerequisites"
+      }
+    ]
   },
   {
-    id: "chem-12-v1",
-    courseId: "tnboard.class12.chem",
-    unitId: null,
-    title: "Chemistry (Class 12) - Volume 1",
-    code: "CHEM-12-V1",
-    topic: "Solid State & Electrochemistry",
+    id: "math201",
+    courseId: "math201.discrete",
+    unitId: "u1-discrete",
+    title: "Discrete Mathematics",
+    code: "MATH201",
+    topic: "Graph Theory & Combinatorics",
+    icon: "functions",
+    textbook: "Discrete Mathematics and Its Applications",
+    pdfPath: "textbooks/Discrete_Mathematics.pdf",
+    pagesIndexed: 380,
+    chunkCount: 2910,
+    status: "Indexed",
+    lastIndexed: "1 day ago",
+    chapters: [
+      { title: "Unit 1 — Propositional Logic", startPage: 1, endPage: 50 },
+      { title: "Unit 2 — Set Theory and Relations", startPage: 51, endPage: 110 },
+      { title: "Unit 3 — Graph Theory and Trees", startPage: 111, endPage: 190 }
+    ],
+    messages: [],
+    sources: []
+  },
+  {
+    id: "phy101",
+    courseId: "phy101.mechanics",
+    unitId: "u1-mechanics",
+    title: "Applied Physics",
+    code: "PHY101",
+    topic: "Classical Mechanics & Thermodynamics",
     icon: "science",
-    textbook: "Chemistry 12th Std Vol 1 — Govt. of Tamil Nadu",
-    pdfPath: "edurag-dataset/raw/chemistry/Class_12_Chemistry_Vol_1.pdf",
-    pagesIndexed: 296,
-    chunkCount: 0,
+    textbook: "Fundamentals of Physics",
+    pdfPath: "textbooks/Physics_Fundamentals.pdf",
+    pagesIndexed: 512,
+    chunkCount: 4120,
+    status: "Indexed",
+    lastIndexed: "3 days ago",
     chapters: [
-      { title: "Unit 1 - Solid State", startPage: 1, endPage: 28 },
-      { title: "Unit 2 - Solutions", startPage: 29, endPage: 60 },
-      { title: "Unit 3 - Electrochemistry", startPage: 61, endPage: 98 },
-      { title: "Unit 4 - Chemical Kinetics", startPage: 99, endPage: 135 }
-    ],
-    messages: [],
-    sources: []
-  },
-  {
-    id: "chem-12-v2",
-    courseId: "tnboard.class12.chem",
-    unitId: null,
-    title: "Chemistry (Class 12) - Volume 2",
-    code: "CHEM-12-V2",
-    topic: "Organic Compounds & Polymers",
-    icon: "biotech",
-    textbook: "Chemistry 12th Std Vol 2 — Govt. of Tamil Nadu",
-    pdfPath: "edurag-dataset/raw/chemistry/Class_12_Chemistry_Vol_2.pdf",
-    pagesIndexed: 328,
-    chunkCount: 0,
-    chapters: [
-      { title: "Unit 8 - d and f Block Elements", startPage: 1, endPage: 38 },
-      { title: "Unit 9 - Coordination Chemistry", startPage: 39, endPage: 82 },
-      { title: "Unit 10 - Haloalkanes & Haloarenes", startPage: 83, endPage: 125 }
-    ],
-    messages: [],
-    sources: []
-  },
-  {
-    id: "phy-12-v1",
-    courseId: "tnboard.class12.phy",
-    unitId: null,
-    title: "Physics (Class 12) - Volume 1",
-    code: "PHY-12-V1",
-    topic: "Electrostatics & Magnetism",
-    icon: "bolt",
-    textbook: "Physics 12th Std Vol 1 — Govt. of Tamil Nadu",
-    pdfPath: "edurag-dataset/raw/physics/Class_12_Physics_Vol_1.pdf",
-    pagesIndexed: 352,
-    chunkCount: 0,
-    chapters: [
-      { title: "Unit 1 - Electrostatics", startPage: 1, endPage: 50 },
-      { title: "Unit 2 - Current Electricity", startPage: 51, endPage: 95 },
-      { title: "Unit 3 - Magnetism & Magnetic Effects", startPage: 96, endPage: 150 }
-    ],
-    messages: [],
-    sources: []
-  },
-  {
-    id: "phy-12-v2",
-    courseId: "tnboard.class12.phy",
-    unitId: null,
-    title: "Physics (Class 12) - Volume 2",
-    code: "PHY-12-V2",
-    topic: "Optics, Dual Nature & Quantum Physics",
-    icon: "lightbulb",
-    textbook: "Physics 12th Std Vol 2 — Govt. of Tamil Nadu",
-    pdfPath: "edurag-dataset/raw/physics/Class_12_Physics_Vol_2.pdf",
-    pagesIndexed: 296,
-    chunkCount: 0,
-    chapters: [
-      { title: "Unit 6 - Optics", startPage: 1, endPage: 65 },
-      { title: "Unit 7 - Dual Nature of Radiation & Matter", startPage: 66, endPage: 105 },
-      { title: "Unit 8 - Atomic & Nuclear Physics", startPage: 106, endPage: 160 }
+      { title: "Unit 1 — Kinematics and Dynamics", startPage: 1, endPage: 85 },
+      { title: "Unit 2 — Work, Energy and Power", startPage: 86, endPage: 140 },
+      { title: "Unit 3 — Thermodynamics", startPage: 141, endPage: 210 }
     ],
     messages: [],
     sources: []
   }
 ];
-
-export const USER_PROFILE = {
-  name: "Academic Researcher",
-  role: "EduRAG Learning Administrator",
-  institution: "State Board Education Department",
-  avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
-  avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80"
-};

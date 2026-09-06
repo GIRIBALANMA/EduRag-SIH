@@ -1,60 +1,59 @@
 import React from "react";
 
-export default function ExtractorHeader({ step, setStep, isRunning, onNavigateToCourse }) {
+export default function ExtractorHeader({ currentStep, onStepChange, isRunning }) {
   const steps = [
-    { num: 1, label: "Textbook & Range", icon: "menu_book" },
-    { num: 2, label: "LLM Model", icon: "psychology" },
-    { num: 3, label: "Review & Ingest", icon: "checklist" },
-    { num: 4, label: "Pipeline & Results", icon: "analytics" }
+    { num: 1, label: "01 Select Pages", title: "Choose textbook page range" },
+    { num: 2, label: "02 Configure Models", title: "Select local LLM engine" },
+    { num: 3, label: "03 Extract & Enrich", title: "Run extraction and schema enrichment" },
+    { num: 4, label: "04 Review & Import", title: "Review extracted concepts and import to course" },
   ];
 
   return (
-    <div className="flex flex-col md:flex-row md:items-center justify-between px-8 py-5 border-b border-line-border dark:border-outline-variant bg-surface-container-low/50 dark:bg-tertiary-container/30 shrink-0 gap-4">
-      <div>
-        <h1 className="font-fraunces text-2xl font-bold tracking-tight text-primary dark:text-on-primary flex items-center gap-2.5">
-          <span className="material-symbols-outlined text-amber-deep text-2xl">auto_awesome</span>
-          Knowledge Base Extractor Workstation
-        </h1>
-        <p className="font-mono text-xs text-slate dark:text-slate-light mt-0.5">
-          Extract, Structure & Vectorize State Board Textbooks via Local Ollama LLM Pipelines
-        </p>
-      </div>
-
-      {/* Pipeline Wizard Steps Indicator */}
-      <div className="flex items-center gap-2 bg-surface-high-contrast dark:bg-tertiary p-1.5 rounded-2xl border border-line-border dark:border-outline-variant shadow-2xs">
-        {steps.map((s) => {
-          const isActive = step === s.num;
-          const isDone = step > s.num;
+    <div className="w-full bg-[var(--surface-soft)]/50 border-b border-[var(--border)] px-8 py-3.5">
+      <div className="flex items-center justify-between max-w-4xl mx-auto">
+        {steps.map((step, idx) => {
+          const isActive = currentStep === step.num;
+          const isDone = currentStep > step.num;
 
           return (
-            <button
-              key={s.num}
-              disabled={isRunning}
-              onClick={() => setStep(s.num)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono text-xs transition-all cursor-pointer ${
-                isActive
-                  ? "bg-amber-deep text-white font-bold shadow-sm"
-                  : isDone
-                  ? "text-primary dark:text-on-primary hover:bg-surface-container"
-                  : "text-slate/60 dark:text-slate-light/60 hover:bg-surface-container"
-              }`}
-            >
-              <span className="material-symbols-outlined text-sm">{s.icon}</span>
-              <span className="hidden lg:inline">{s.label}</span>
-            </button>
+            <React.Fragment key={step.num}>
+              <button
+                onClick={() => !isRunning && onStepChange(step.num)}
+                disabled={isRunning}
+                className={`flex items-center gap-2 text-xs font-mono font-semibold py-1 px-3 rounded-lg transition-all cursor-pointer disabled:cursor-not-allowed ${
+                  isActive
+                    ? "bg-[var(--surface)] text-[var(--verified)] border border-[var(--verified)] shadow-xs"
+                    : isDone
+                    ? "text-[var(--ink)] hover:bg-[var(--surface)]"
+                    : "text-[var(--muted)] hover:text-[var(--ink)]"
+                }`}
+                title={step.title}
+              >
+                <span
+                  className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${
+                    isActive
+                      ? "bg-[var(--verified)] text-white"
+                      : isDone
+                      ? "bg-[var(--verified-soft)] text-[var(--verified)]"
+                      : "bg-[var(--border)] text-[var(--muted)]"
+                  }`}
+                >
+                  {isDone ? "✓" : step.num}
+                </span>
+                <span>{step.label}</span>
+              </button>
+
+              {idx < steps.length - 1 && (
+                <div
+                  className={`flex-1 h-[1px] mx-2 transition-colors ${
+                    isDone ? "bg-[var(--verified)]" : "bg-[var(--border)]"
+                  }`}
+                />
+              )}
+            </React.Fragment>
           );
         })}
       </div>
-
-      {onNavigateToCourse && (
-        <button
-          onClick={onNavigateToCourse}
-          className="px-4 py-2 bg-primary text-on-primary hover:bg-primary-container rounded-xl font-mono text-xs font-bold transition-all flex items-center gap-2 shadow-xs"
-        >
-          <span className="material-symbols-outlined text-base">school</span>
-          Active Workspace
-        </button>
-      )}
     </div>
   );
 }

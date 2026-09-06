@@ -1,46 +1,55 @@
-import React from "react";
+import React, { useRef, useEffect } from "react";
 
-export default function ExtractionLogConsole({ isRunning, progress, logs, consoleEndRef }) {
+export default function ExtractionLogConsole({ logs = [], isRunning }) {
+  const consoleEndRef = useRef(null);
+
+  useEffect(() => {
+    consoleEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [logs]);
+
   return (
-    <div className="bg-slate-950 border border-slate-800 rounded-2xl p-6 font-mono text-xs text-slate-200 shadow-2xl flex flex-col h-full min-h-[450px]">
-      <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-4">
+    <div className="bg-[#0f172a] text-[#f8fafc] border border-[#334155] rounded-2xl overflow-hidden font-mono text-xs shadow-lg max-w-3xl mx-auto">
+      {/* 17. Terminal Header */}
+      <div className="px-4 py-2.5 bg-[#1e293b] border-b border-[#334155] flex items-center justify-between text-xs">
         <div className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-full bg-red-500" />
-          <span className="w-3 h-3 rounded-full bg-amber-500" />
-          <span className="w-3 h-3 rounded-full bg-emerald-500" />
-          <span className="ml-2 text-slate-400 font-bold">EduRAG Extraction Pipeline Terminal</span>
+          <span className="w-2.5 h-2.5 rounded-full bg-[#ef4444]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#f59e0b]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#10b981]" />
+          <span className="ml-2 font-bold text-slate-300">Extraction Console</span>
         </div>
 
-        {isRunning && (
-          <div className="flex items-center gap-2 text-amber-deep animate-pulse font-bold">
-            <span className="material-symbols-outlined text-sm">sync</span>
-            <span>Pipeline Executing ({progress}%)</span>
+        <div className="flex items-center gap-1.5 text-[11px]">
+          <span
+            className={`w-2 h-2 rounded-full ${
+              isRunning ? "bg-[var(--verified)] animate-pulse" : "bg-slate-500"
+            }`}
+          />
+          <span className={isRunning ? "text-[var(--verified)] font-bold" : "text-slate-400"}>
+            {isRunning ? "● Running" : "● Idle"}
+          </span>
+        </div>
+      </div>
+
+      {/* Terminal Log Output */}
+      <div className="p-4 space-y-1.5 min-h-[220px] max-h-[320px] overflow-y-auto font-mono text-[11.5px] leading-relaxed">
+        {logs.map((log, index) => (
+          <div key={index} className="flex gap-2 text-slate-300">
+            <span className="text-slate-500 select-none">
+              [{log.time || "14:32:08"}]
+            </span>
+            <span
+              className={
+                log.type === "success"
+                  ? "text-emerald-400"
+                  : log.type === "highlight"
+                  ? "text-amber-300"
+                  : "text-slate-200"
+              }
+            >
+              {log.message}
+            </span>
           </div>
-        )}
-      </div>
-
-      {/* Progress Bar */}
-      <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden mb-4 border border-slate-800">
-        <div
-          className="bg-amber-deep h-full transition-all duration-300 shadow-[0_0_12px_rgba(201,131,42,0.8)]"
-          style={{ width: `${progress}%` }}
-        />
-      </div>
-
-      {/* Terminal Log Output Stream */}
-      <div className="flex-grow overflow-y-auto space-y-1.5 p-2 font-mono text-[11px] leading-relaxed text-slate-300">
-        {logs.length === 0 ? (
-          <div className="text-slate-600 italic">Console output stream idle. Launch extraction to inspect live logs.</div>
-        ) : (
-          logs.map((log, idx) => (
-            <div key={idx} className="flex items-start gap-2">
-              <span className="text-slate-600 shrink-0">[{new Date().toLocaleTimeString()}]</span>
-              <span className={log.includes("ERROR") ? "text-red-400 font-bold" : log.includes("SUCCESS") || log.includes("Completed") ? "text-emerald-400 font-bold" : "text-slate-200"}>
-                {log}
-              </span>
-            </div>
-          ))
-        )}
+        ))}
         <div ref={consoleEndRef} />
       </div>
     </div>

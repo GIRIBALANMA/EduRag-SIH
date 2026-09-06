@@ -1,47 +1,108 @@
 import React from "react";
 
 export default function ArchivePage({ onNavigateToCourse }) {
+  const archives = [
+    {
+      term: "2025–26 Semester 2",
+      status: "Archived Recently",
+      courseCount: 6,
+      textbookCount: 14,
+      archivedDate: "January 15, 2026",
+      size: "1.4 GB",
+      description: "Class 12 Advanced Electives, Physics Practical Knowledge Store & Discrete Structures."
+    },
+    {
+      term: "2025–26 Semester 1",
+      status: "Cold Storage",
+      courseCount: 5,
+      textbookCount: 12,
+      archivedDate: "August 20, 2025",
+      size: "1.1 GB",
+      description: "Introduction to Python Programming, Algorithmic Foundations & Calculus."
+    },
+    {
+      term: "2024–25 Semester 2",
+      status: "Cold Storage",
+      courseCount: 6,
+      textbookCount: 16,
+      archivedDate: "January 10, 2025",
+      size: "1.8 GB",
+      description: "Class 11 Computer Science Fundamentals, Basic Logic Gates & Tamil Nadu Board Archive."
+    }
+  ];
+
   return (
-    <div className="w-full h-full bg-surface-high-contrast flex flex-col overflow-hidden text-slate-800 dark:text-slate-100">
-      
-      {/* Page Header */}
-      <div className="flex items-center justify-between px-8 py-5 border-b border-line-border/40 bg-surface-container-low/50 shrink-0">
+    <div className="flex-1 flex flex-col h-full bg-[var(--surface)] overflow-y-auto font-sans">
+      {/* 23. Archive Header */}
+      <div className="px-8 py-6 border-b border-[var(--border)] bg-[var(--surface-soft)]/50 flex items-center justify-between flex-wrap gap-4 shrink-0">
         <div>
-          <h1 className="font-fraunces text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2.5">
-            <span className="material-symbols-outlined text-amber-deep text-2xl">inventory_2</span>
-            Archived Semesters & Historical Knowledge Bases
+          <h1 className="font-sans font-bold text-2xl text-[var(--ink)] tracking-tight flex items-center gap-2.5">
+            <span className="material-symbols-outlined text-2xl text-[var(--accent)]">
+              inventory_2
+            </span>
+            Archive
           </h1>
-          <p className="font-mono text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Read-only Archives, Past Academic Semesters & Historical Benchmark Datasets
+          <p className="text-xs text-[var(--muted)] mt-1">
+            Past semesters, exams, and archived pedagogical knowledge bases.
           </p>
         </div>
 
-        {onNavigateToCourse && (
-          <button
-            onClick={onNavigateToCourse}
-            className="px-4 py-2 bg-surface-container-high hover:bg-slate-700 rounded-xl border border-line-border/40 font-mono text-xs font-bold transition-all flex items-center gap-2 text-slate-200"
-          >
-            <span className="material-symbols-outlined text-base">school</span>
-            Active Workspace
-          </button>
-        )}
+        <button
+          onClick={onNavigateToCourse}
+          className="px-4 py-2 rounded-lg bg-[var(--surface)] hover:bg-[var(--surface-soft)] border border-[var(--border)] text-xs font-semibold text-[var(--ink)] transition-colors cursor-pointer"
+        >
+          Return to Active Course
+        </button>
       </div>
 
-      {/* Content */}
-      <div className="flex-grow p-8 flex items-center justify-center">
-        <div className="max-w-md text-center space-y-3 p-8 bg-surface-container-lowest/40 rounded-2xl border border-line-border/50">
-          <div className="w-12 h-12 bg-amber-deep/15 text-amber-deep rounded-2xl flex items-center justify-center mx-auto mb-2">
-            <span className="material-symbols-outlined text-3xl">inventory</span>
-          </div>
-          <h3 className="font-fraunces text-lg font-bold text-slate-900 dark:text-white">
-            Semester Archives (Spring 2025 - Fall 2025)
-          </h3>
-          <p className="font-mono text-xs text-slate-400">
-            All current active courses (Computer Science Class 12, Chemistry, Physics) are active in your primary RAG store.
-          </p>
+      {/* Archive Cards Grid */}
+      <div className="p-8 max-w-5xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {archives.map((item, idx) => (
+            <div
+              key={idx}
+              className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--muted)] transition-all shadow-2xs space-y-4 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-2 font-mono text-[11px]">
+                  <span className="font-semibold text-[var(--accent)]">{item.status}</span>
+                  <span className="text-[var(--muted)]">{item.size}</span>
+                </div>
+
+                <h3 className="font-semibold text-base text-[var(--ink)] mb-1">
+                  {item.term}
+                </h3>
+                <p className="text-xs text-[var(--muted)] leading-relaxed">
+                  {item.description}
+                </p>
+
+                <div className="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-[var(--border)] text-xs font-mono">
+                  <div className="p-2 rounded-lg bg-[var(--surface-soft)] text-center">
+                    <div className="font-bold text-[var(--ink)]">{item.courseCount}</div>
+                    <div className="text-[10px] text-[var(--muted)]">Courses</div>
+                  </div>
+                  <div className="p-2 rounded-lg bg-[var(--surface-soft)] text-center">
+                    <div className="font-bold text-[var(--ink)]">{item.textbookCount}</div>
+                    <div className="text-[10px] text-[var(--muted)]">Textbooks</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between">
+                <span className="text-[11px] font-mono text-[var(--muted)]">
+                  {item.archivedDate}
+                </span>
+                <button
+                  onClick={() => alert(`Restoring ${item.term} snapshot into active workspace...`)}
+                  className="px-3 py-1.5 rounded-lg bg-[var(--surface-soft)] hover:bg-[var(--border)] text-xs font-semibold text-[var(--ink)] transition-colors cursor-pointer"
+                >
+                  Restore
+                </button>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
-
     </div>
   );
 }

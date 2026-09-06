@@ -10,155 +10,117 @@ export default function SideNav({
   onToggleDarkMode,
   userProfile
 }) {
+  const navItems = [
+    { id: "active-course", label: "Course", icon: "school", title: "Active Course Workspace" },
+    { id: "library", label: "Library", icon: "menu_book", title: "Knowledge Library" },
+    { id: "extractor", label: "KB Extractor", icon: "auto_awesome", title: "Knowledge Base Extractor" },
+    { id: "archive", label: "Archive", icon: "inventory_2", title: "Archived Terms & Knowledge" },
+  ];
+
   return (
-    <nav className="fixed left-0 top-0 h-screen w-sidebar-w bg-ivory-dim dark:bg-tertiary border-r border-line-border dark:border-outline-variant flex flex-col gap-3 py-xl items-center z-50 transition-all duration-300">
-      {/* Brand Monogram */}
-      <div className="mb-4 flex flex-col items-center">
-        <span className="font-fraunces text-2xl font-semibold text-primary dark:text-on-primary tracking-tight">
+    <nav
+      className="fixed left-0 top-0 h-screen w-[var(--sidebar-width)] bg-[#111827] dark:bg-[#0d1210] border-r border-[#1f2937] dark:border-[#26302b] flex flex-col justify-between py-5 items-center z-50 transition-colors duration-200"
+      aria-label="Application Navigation Rail"
+    >
+      {/* Top Brand Monogram */}
+      <div className="flex flex-col items-center">
+        <div className="flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-[#1f2937] to-[#111827] border border-[#374151] shadow-inner text-white font-bold text-lg tracking-tight select-none">
           ER
-        </span>
-        <span className="font-mono text-[9px] text-amber-deep font-semibold tracking-wider mt-0.5">
+        </div>
+        <span className="font-mono text-[10px] text-[var(--verified)] font-medium mt-1 select-none">
           v2.4
         </span>
       </div>
 
       {/* Primary Navigation Tabs */}
-      <div className="flex flex-col gap-3 flex-grow w-full px-3">
-        {/* Active Course Tab */}
-        <button
-          onClick={() => setActiveTab("active-course")}
-          className={`w-full aspect-square flex flex-col items-center justify-center gap-1 rounded-xl scale-95 active:scale-90 transition-all ${
-            activeTab === "active-course"
-              ? "bg-surface-container-high dark:bg-tertiary-container text-primary dark:text-on-primary shadow-[0_0_0_2px_rgba(201,131,42,0.55)] font-semibold"
-              : "text-slate dark:text-slate-light hover:bg-surface-container-high dark:hover:bg-tertiary-container"
-          }`}
-          title="Active Course Workspace"
-        >
-          <span
-            className="material-symbols-outlined text-xl"
-            style={{ fontVariationSettings: activeTab === "active-course" ? "'FILL' 1" : "'FILL' 0" }}
-          >
-            school
-          </span>
-          <span className="font-mono text-[10px] tracking-tight">Course</span>
-        </button>
-
-        {/* Library Tab */}
-        <button
-          onClick={() => setActiveTab("library")}
-          className={`w-full aspect-square flex flex-col items-center justify-center gap-1 rounded-xl scale-95 active:scale-90 transition-all ${
-            activeTab === "library"
-              ? "bg-surface-container-high dark:bg-tertiary-container text-primary dark:text-on-primary shadow-[0_0_0_2px_rgba(201,131,42,0.55)] font-semibold"
-              : "text-slate dark:text-slate-light hover:bg-surface-container-high dark:hover:bg-tertiary-container"
-          }`}
-          title="Course Library & Indexed Documents"
-        >
-          <span
-            className="material-symbols-outlined text-xl"
-            style={{ fontVariationSettings: activeTab === "library" ? "'FILL' 1" : "'FILL' 0" }}
-          >
-            book
-          </span>
-          <span className="font-mono text-[10px] tracking-tight">Library</span>
-        </button>
-
-        {/* Knowledge Extractor Tab */}
-        <button
-          onClick={() => setActiveTab("extractor")}
-          className={`w-full aspect-square flex flex-col items-center justify-center gap-1 rounded-xl scale-95 active:scale-90 transition-all ${
-            activeTab === "extractor"
-              ? "bg-surface-container-high dark:bg-tertiary-container text-amber-deep shadow-[0_0_0_2px_rgba(201,131,42,0.55)] font-semibold"
-              : "text-slate dark:text-slate-light hover:bg-surface-container-high dark:hover:bg-tertiary-container"
-          }`}
-          title="Knowledge Base Extractor & LLM Enricher"
-        >
-          <span
-            className="material-symbols-outlined text-xl text-amber-deep"
-            style={{ fontVariationSettings: activeTab === "extractor" ? "'FILL' 1" : "'FILL' 0" }}
-          >
-            auto_awesome
-          </span>
-          <span className="font-mono text-[10px] tracking-tight text-center leading-tight">KB Extractor</span>
-        </button>
-
-        {/* Archive Tab */}
-        <button
-          onClick={() => setActiveTab("archive")}
-          className={`w-full aspect-square flex flex-col items-center justify-center gap-1 rounded-xl scale-95 active:scale-90 transition-all ${
-            activeTab === "archive"
-              ? "bg-surface-container-high dark:bg-tertiary-container text-primary dark:text-on-primary shadow-[0_0_0_2px_rgba(201,131,42,0.55)] font-semibold"
-              : "text-slate dark:text-slate-light hover:bg-surface-container-high dark:hover:bg-tertiary-container"
-          }`}
-          title="Archived Semesters"
-        >
-          <span
-            className="material-symbols-outlined text-xl"
-            style={{ fontVariationSettings: activeTab === "archive" ? "'FILL' 1" : "'FILL' 0" }}
-          >
-            inventory_2
-          </span>
-          <span className="font-mono text-[10px] tracking-tight">Archive</span>
-        </button>
+      <div className="flex flex-col gap-2.5 w-full px-2.5">
+        {navItems.map((item) => {
+          const isActive = activeTab === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => setActiveTab(item.id)}
+              className={`group relative w-full h-[62px] flex flex-col items-center justify-center gap-1 rounded-xl transition-all duration-200 cursor-pointer ${
+                isActive
+                  ? "bg-[#1f2937] text-white shadow-[inset_0_0_0_1.5px_var(--verified),0_0_12px_rgba(21,128,61,0.25)] font-semibold"
+                  : "text-[#9ca3af] hover:text-white hover:bg-[#1f2937]/60"
+              }`}
+              title={item.title}
+              aria-label={item.label}
+              aria-current={isActive ? "page" : undefined}
+            >
+              {isActive && (
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-5 bg-[var(--verified)] rounded-r-full" />
+              )}
+              <span
+                className="material-symbols-outlined text-[22px] transition-transform duration-200 group-hover:scale-105"
+                style={{ fontVariationSettings: isActive ? "'FILL' 1" : "'FILL' 0" }}
+              >
+                {item.icon}
+              </span>
+              <span className="font-sans text-[11px] tracking-tight leading-none text-center">
+                {item.label}
+              </span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Bottom Action Controls */}
-      <div className="flex flex-col gap-2.5 w-full px-3 mt-auto">
-        {/* Dark / Light Mode Toggle Button */}
+      {/* Bottom Utility Controls */}
+      <div className="flex flex-col items-center gap-2.5 w-full px-2.5 pt-3 border-t border-[#1f2937] dark:border-[#26302b]">
+        {/* Dark / Light Mode Toggle */}
         <button
           onClick={onToggleDarkMode}
-          className="w-full aspect-square flex flex-col items-center justify-center gap-1 text-slate dark:text-slate-light hover:bg-surface-container-high dark:hover:bg-tertiary-container transition-colors rounded-xl scale-95 active:scale-90"
+          className="w-10 h-10 rounded-lg flex items-center justify-center text-[#9ca3af] hover:text-white hover:bg-[#1f2937] transition-colors cursor-pointer"
           title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          aria-label="Toggle theme"
         >
           <span className="material-symbols-outlined text-xl">
             {isDarkMode ? "light_mode" : "dark_mode"}
           </span>
-          <span className="font-mono text-[9px]">{isDarkMode ? "Light" : "Dark"}</span>
         </button>
 
-        {/* Add Subject Button */}
+        {/* Add Subject */}
         <button
           onClick={onOpenAddSubject}
-          className="w-full aspect-square flex flex-col items-center justify-center gap-1 text-slate dark:text-slate-light border border-dashed border-slate-light/60 rounded-xl scale-95 active:scale-90 transition-all hover:bg-amber-deep/10 hover:border-amber-deep hover:text-amber-deep"
-          title="Enroll / Upload New Subject"
+          className="w-10 h-10 rounded-lg flex items-center justify-center text-[#9ca3af] hover:text-[var(--verified)] hover:bg-[#1f2937] transition-colors cursor-pointer"
+          title="Add New Subject"
+          aria-label="Add Subject"
         >
-          <span className="material-symbols-outlined text-xl">add</span>
-          <span className="font-mono text-[9px] text-center font-semibold leading-tight">
-            Add Subject
-          </span>
+          <span className="material-symbols-outlined text-xl">add_circle</span>
         </button>
 
-        {/* Settings Button */}
+        {/* Settings */}
         <button
           onClick={onOpenSettings}
-          className="w-full aspect-square flex flex-col items-center justify-center gap-1 text-slate dark:text-slate-light hover:bg-surface-container-high dark:hover:bg-tertiary-container transition-colors rounded-xl scale-95 active:scale-90"
-          title="Workspace Settings"
+          className="w-10 h-10 rounded-lg flex items-center justify-center text-[#9ca3af] hover:text-white hover:bg-[#1f2937] transition-colors cursor-pointer"
+          title="EduRAG Settings"
+          aria-label="Settings"
         >
           <span className="material-symbols-outlined text-xl">settings</span>
-          <span className="font-mono text-[10px]">Settings</span>
         </button>
 
-        {/* Support Button */}
+        {/* Support */}
         <button
           onClick={onOpenSupport}
-          className="w-full aspect-square flex flex-col items-center justify-center gap-1 text-slate dark:text-slate-light hover:bg-surface-container-high dark:hover:bg-tertiary-container transition-colors rounded-xl scale-95 active:scale-90"
-          title="Support & Manual"
+          className="w-10 h-10 rounded-lg flex items-center justify-center text-[#9ca3af] hover:text-white hover:bg-[#1f2937] transition-colors cursor-pointer"
+          title="Support & Diagnostics"
+          aria-label="Support"
         >
-          <span className="material-symbols-outlined text-xl">help</span>
-          <span className="font-mono text-[10px]">Support</span>
+          <span className="material-symbols-outlined text-xl">help_outline</span>
         </button>
 
         {/* User Profile Avatar */}
-        <button
-          onClick={onOpenSettings}
-          className="w-10 h-10 rounded-full overflow-hidden border-2 border-line-border dark:border-outline-variant hover:border-amber-deep transition-colors mx-auto mt-1 relative group shadow-sm shrink-0"
-          title={`${userProfile?.name || 'User'} - ${userProfile?.role || 'Admin'}`}
+        <div
+          className="w-9 h-9 rounded-full overflow-hidden border border-[#374151] mt-1 cursor-pointer hover:border-[var(--verified)] transition-colors"
+          title={`${userProfile?.name || "Student"} (${userProfile?.role || "User"})`}
         >
           <img
-            src={userProfile?.avatar || userProfile?.avatarUrl}
-            alt={userProfile?.name || "User Avatar"}
+            src={userProfile?.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80"}
+            alt={userProfile?.name || "User profile"}
             className="w-full h-full object-cover"
           />
-        </button>
+        </div>
       </div>
     </nav>
   );

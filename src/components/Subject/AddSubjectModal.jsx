@@ -1,10 +1,20 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 export default function AddSubjectModal({ isOpen, onClose, onAddCourse }) {
   const [title, setTitle] = useState("");
   const [code, setCode] = useState("");
   const [topic, setTopic] = useState("");
   const [textbook, setTextbook] = useState("");
+
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === "Escape" && isOpen) {
+        onClose();
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -14,34 +24,44 @@ export default function AddSubjectModal({ isOpen, onClose, onAddCourse }) {
 
     const newCourse = {
       id: `course-${Date.now()}`,
+      courseId: `course.${code.toLowerCase()}`,
+      unitId: `u1-${code.toLowerCase()}`,
       title: title.trim(),
       code: code.trim().toUpperCase(),
-      topic: topic.trim() || "General Introduction & Foundational Concepts",
+      topic: topic.trim() || "Foundational Concepts & Principles",
       icon: "school",
-      textbook: textbook.trim() || "Course Reading Materials & Notes",
-      pagesIndexed: Math.floor(Math.random() * 300) + 150,
-      chunkCount: Math.floor(Math.random() * 1000) + 500,
+      textbook: textbook.trim() || "Course Textbook & Primary Syllabus",
+      pagesIndexed: Math.floor(Math.random() * 250) + 150,
+      chunkCount: Math.floor(Math.random() * 1500) + 800,
+      status: "Indexed",
+      lastIndexed: "Just now",
+      chapters: [
+        { title: "Unit 1 — Course Introduction & Fundamentals", startPage: 1, endPage: 50 },
+        { title: "Unit 2 — Core Theoretical Principles", startPage: 51, endPage: 120 }
+      ],
       messages: [
         {
           id: `m-init-${Date.now()}`,
           sender: "assistant",
           timestamp: "Just now",
           grounded: true,
-          text: `Welcome to ${title} (${code})! I have indexed the course syllabus and reading materials [1]. How can I assist your study session today?`,
-          citations: [
-            { id: 1, sourceId: "s-init", page: 1 }
-          ]
+          model: "qwen2.5:3b",
+          text: `Welcome to **${title} (${code.toUpperCase()})**! I have indexed the course syllabus and reading materials for "${textbook || "Course Materials"}" [1]. How can I assist your study session today?`,
+          citations: [{ id: 1, sourceId: "s-init", page: "1" }]
         }
       ],
       sources: [
         {
           id: "s-init",
           citationNum: 1,
-          page: "pg. 1",
+          page: "Page 1",
           book: textbook.trim() || "Course Primary Syllabus",
-          author: "Faculty Instructors",
-          excerpt: `Primary overview and core concepts for ${title} (${code}). Grounded RAG index ready for queries.`,
-          relevanceScore: 0.99
+          chapter: "Chapter 1 — Syllabus Overview",
+          confidence: "high",
+          verified: true,
+          similarityScore: 0.99,
+          excerpt: `Primary overview and core curriculum for ${title} (${code.toUpperCase()}). Grounded RAG index prepared for queries.`,
+          fullText: `Primary overview and core curriculum for ${title} (${code.toUpperCase()}). Grounded RAG index prepared for queries.`
         }
       ]
     };
@@ -55,102 +75,100 @@ export default function AddSubjectModal({ isOpen, onClose, onAddCourse }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-primary/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-      <div className="bg-surface-high-contrast border border-line-border rounded-xl shadow-xl max-w-lg w-full p-6 animate-in fade-in zoom-in-95 duration-200">
-        <div className="flex justify-between items-center pb-4 border-b border-line-border">
-          <h3 className="font-fraunces text-xl font-semibold text-primary flex items-center gap-2">
-            <span className="material-symbols-outlined text-amber-deep">post_add</span>
-            Enroll New Subject
-          </h3>
+    <div
+      className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 animate-entrance"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="add-subject-title"
+    >
+      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl max-w-lg w-full p-6 shadow-2xl overflow-hidden font-sans">
+        <div className="flex justify-between items-center pb-4 border-b border-[var(--border)]">
+          <div className="flex items-center gap-2">
+            <span className="material-symbols-outlined text-xl text-[var(--accent)]">
+              add_circle
+            </span>
+            <h3 id="add-subject-title" className="font-semibold text-base text-[var(--ink)]">
+              Add New Subject & Course
+            </h3>
+          </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-slate hover:text-primary hover:bg-surface-container rounded-lg transition-colors"
+            className="p-1 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition-colors cursor-pointer"
+            aria-label="Close dialog"
           >
             <span className="material-symbols-outlined text-xl">close</span>
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="py-5 flex flex-col gap-4">
+        <form onSubmit={handleSubmit} className="py-5 space-y-4 text-xs">
           <div>
-            <label className="block font-mono text-xs font-semibold text-primary mb-1">
-              Course Title *
+            <label className="block text-[var(--ink-soft)] font-medium mb-1.5">
+              Subject Title <span className="text-[var(--missing)]">*</span>
             </label>
             <input
               type="text"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Distributed Systems & Consensus"
-              className="w-full px-3 py-2 bg-ivory-dim/40 border border-line-border rounded-lg text-sm text-primary font-inter focus:outline-none focus:border-amber-deep"
+              placeholder="e.g. Computer Science"
+              className="w-full bg-[var(--surface-soft)] border border-[var(--border)] rounded-lg p-2.5 text-xs text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[var(--verified)]"
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-mono text-xs font-semibold text-primary mb-1">
-                Course Code *
+              <label className="block text-[var(--ink-soft)] font-medium mb-1.5">
+                Course Code <span className="text-[var(--missing)]">*</span>
               </label>
               <input
                 type="text"
                 required
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                placeholder="e.g. CS-504"
-                className="w-full px-3 py-2 bg-ivory-dim/40 border border-line-border rounded-lg text-sm text-primary font-inter focus:outline-none focus:border-amber-deep"
+                placeholder="e.g. CS101"
+                className="w-full bg-[var(--surface-soft)] border border-[var(--border)] rounded-lg p-2.5 text-xs font-mono font-bold text-[var(--ink)] uppercase focus:outline-none focus:ring-1 focus:ring-[var(--verified)]"
               />
             </div>
             <div>
-              <label className="block font-mono text-xs font-semibold text-primary mb-1">
-                Initial Topic
+              <label className="block text-[var(--ink-soft)] font-medium mb-1.5">
+                Primary Topic
               </label>
               <input
                 type="text"
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
-                placeholder="e.g. Raft Protocol"
-                className="w-full px-3 py-2 bg-ivory-dim/40 border border-line-border rounded-lg text-sm text-primary font-inter focus:outline-none focus:border-amber-deep"
+                placeholder="e.g. Data Structures"
+                className="w-full bg-[var(--surface-soft)] border border-[var(--border)] rounded-lg p-2.5 text-xs text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[var(--verified)]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block font-mono text-xs font-semibold text-primary mb-1">
-              Primary Textbook / PDF Source Name
+            <label className="block text-[var(--ink-soft)] font-medium mb-1.5">
+              Textbook Name
             </label>
             <input
               type="text"
               value={textbook}
               onChange={(e) => setTextbook(e.target.value)}
-              placeholder="e.g. Principles of Computer System Design"
-              className="w-full px-3 py-2 bg-ivory-dim/40 border border-line-border rounded-lg text-sm text-primary font-inter focus:outline-none focus:border-amber-deep"
+              placeholder="e.g. Introduction to Computer Science"
+              className="w-full bg-[var(--surface-soft)] border border-[var(--border)] rounded-lg p-2.5 text-xs text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[var(--verified)]"
             />
           </div>
 
-          <div className="border border-dashed border-slate-light/60 rounded-lg p-4 bg-ivory-dim/30 flex flex-col items-center justify-center text-center cursor-pointer hover:border-amber-deep transition-colors">
-            <span className="material-symbols-outlined text-3xl text-amber-deep mb-1">
-              cloud_upload
-            </span>
-            <p className="font-mono text-xs text-primary font-semibold">
-              Drop Course Syllabus or PDF Textbook here
-            </p>
-            <p className="font-inter text-[11px] text-slate mt-0.5">
-              Supports PDF, EPUB, LaTeX, Markdown (Max 100MB)
-            </p>
-          </div>
-
-          <div className="pt-3 border-t border-line-border flex justify-end gap-3 mt-2">
+          <div className="pt-4 border-t border-[var(--border)] flex justify-end gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 font-mono text-xs font-semibold text-slate hover:bg-surface-container rounded-lg transition-colors"
+              className="px-4 py-2 rounded-lg border border-[var(--border)] hover:bg-[var(--surface-soft)] text-xs font-semibold text-[var(--ink)] transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 font-mono text-xs font-semibold bg-primary text-on-primary hover:bg-primary-container rounded-lg transition-colors shadow-xs"
+              className="px-4 py-2 rounded-lg bg-[var(--accent)] hover:bg-[var(--accent)]/90 text-white text-xs font-semibold transition-colors cursor-pointer shadow-xs"
             >
-              Enroll & Index Course
+              Create Subject
             </button>
           </div>
         </form>

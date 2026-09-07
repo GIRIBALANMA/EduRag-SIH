@@ -10,7 +10,6 @@ import KnowledgeExtractorPage from "./components/Library/KnowledgeExtractorPage.
 import AddSubjectModal from "./components/Subject/AddSubjectModal.jsx";
 import SettingsModal from "./components/Settings/SettingsModal.jsx";
 import RagQueryTester from "./components/Chat/RagQueryTester.jsx";
-import FormulaModal from "./components/Chat/FormulaModal.jsx";
 import PyqModal from "./components/Chat/PyqModal.jsx";
 import QuizModal from "./components/Chat/QuizModal.jsx";
 import { USER_PROFILE } from "./data/mockData";
@@ -34,7 +33,6 @@ export default function App() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isSupportOpen, setIsSupportOpen] = useState(false);
   const [isRagTesterOpen, setIsRagTesterOpen] = useState(false);
-  const [isFormulasOpen, setIsFormulasOpen] = useState(false);
   const [isPyqsOpen, setIsPyqsOpen] = useState(false);
   const [isQuizOpen, setIsQuizOpen] = useState(false);
 
@@ -116,8 +114,60 @@ export default function App() {
       let aiText = "";
       const queryLower = text.toLowerCase();
 
+      // Case 0: Student requested "High-Yield Formulas & Equations Sheet"
+      if (
+        queryLower.includes("formula") ||
+        queryLower.includes("formulas") ||
+        queryLower.includes("equation") ||
+        queryLower.includes("cheat-sheet") ||
+        queryLower.includes("cheat sheet") ||
+        queryLower.includes("laws")
+      ) {
+        if (currentCourse.code.includes("PHY") || queryLower.includes("physics")) {
+          aiText = `### 📐 High-Yield NCERT Formulas & Equations: Physics (Class 12th)\nHere is the curated formula cheat-sheet grounded in your **NCERT Physics Class XII** syllabus: [1]\n\n1. **Coulomb's Electrostatic Force**:\n$$F = (1 / 4πε₀) · (|q₁ · q₂| / r²)$$\nForce between two stationary point charges in vacuum ($k = 1/(4πε₀) = 8.99 × 10⁹\\text{ N·m²/C²}$). [1]\n\n2. **Gauss's Law for Infinitely Long Charged Wire**:\n$$E = \\frac{λ}{2πε₀r}$$\nElectric field $E$ at distance $r$ from an infinite wire with linear charge density $λ$. [2]\n\n3. **Faraday-Lenz Law of EMI**:\n$$ℰ = -N · \\frac{dΦ_B}{dt} = -N · \\frac{d(B · A · \\cos θ)}{dt}$$\nInduced electromotive force opposing the rate of change of magnetic flux through $N$ turns. [3]\n\n4. **Lens Maker's Formula (Ray Optics)**:\n$$\\frac{1}{f} = (μ - 1) \\left( \\frac{1}{R₁} - \\frac{1}{R₂} \\right)$$\nRelates focal length $f$ with refractive index $μ$ and radii of curvature $R₁, R₂$. [1]\n\n5. **Transformer Turns & Voltage Ratio**:\n$$\\frac{V_s}{V_p} = \\frac{N_s}{N_p} = \\frac{I_p}{I_s} = k$$\nVoltage, turn count, and current relation in ideal step-up/step-down transformer. [2]\n\n💡 Board Exam Tip: In CBSE numericals, always convert all quantities to standard SI units ($r$ in meters, $q$ in Coulombs) and follow Cartesian sign convention strictly for focal length and radii!`;
+          citations = [
+            { id: 1, sourceId: "phy-src-1", page: "10" },
+            { id: 2, sourceId: "phy-src-2", page: "35" },
+            { id: 3, sourceId: "phy-src-3", page: "208" }
+          ];
+        } else if (currentCourse.code.includes("CHEM") || queryLower.includes("chem")) {
+          aiText = `### 🧪 High-Yield NCERT Formulas & Equations: Chemistry (Class 12th)\nHere is the curated formula cheat-sheet grounded in **NCERT Chemistry Class XII**: [1]\n\n1. **Nernst Equation (at 298 K)**:\n$$E_{\\text{cell}} = E°_{\\text{cell}} - \\frac{0.0591}{n} \\log_{10}\\left( \\frac{[\\text{Anode}]}{[\\text{Cathode}]} \\right)$$\nCalculates cell potential at $298\\text{ K}$ under non-standard conditions. [1]\n\n2. **Arrhenius Rate Equation (Chemical Kinetics)**:\n$$\\log_{10}\\left(\\frac{k₂}{k₁}\\right) = \\frac{E_a}{2.303R} \\left( \\frac{T₂ - T₁}{T₁ · T₂} \\right)$$\nTemperature dependence of reaction rate constant $k$ and activation energy $E_a$. [2]\n\n3. **Raoult's Law (Solutions)**:\n$$P_{\\text{total}} = P°_A · x_A + P°_B · x_B$$\nTotal vapor pressure of a binary ideal solution of volatile liquids. [1]\n\n4. **Kohlrausch's Law of Independent Migration**:\n$$Λ°_m = ν₊ · λ°₊ + ν₋ · λ°₋$$\nLimiting molar conductivity of an electrolyte at infinite dilution. [2]\n\n5. **Depression in Freezing Point (Colligative Property)**:\n$$ΔT_f = i · K_f · m = i · K_f · \\frac{w_B \\times 1000}{M_B \\times w_A}$$\nCalculates molecular mass of solute using cryoscopic constant $K_f$ and Van 't Hoff factor $i$. [3]\n\n💡 Board Exam Tip: Always express temperature $T$ in Kelvin ($\\text{K} = °\\text{C} + 273.15$) and remember that pure solid electrodes $[M(s)] = 1$ in reaction quotients!`;
+          citations = [
+            { id: 1, sourceId: "chem-src-1", page: "70" },
+            { id: 2, sourceId: "chem-src-2", page: "112" },
+            { id: 3, sourceId: "chem-src-3", page: "45" }
+          ];
+        } else if (currentCourse.code.includes("MATH") || queryLower.includes("math")) {
+          aiText = `### 📐 High-Yield NCERT Formulas & Theorems: Mathematics (Class 12th)\nHere is the curated formula cheat-sheet grounded in **NCERT Mathematics Class XII**: [1]\n\n1. **Integration by Parts (ILATE Rule)**:\n$$\\int u · v \\, dx = u \\int v \\, dx - \\int \\left( \\frac{du}{dx} \\int v \\, dx \\right) dx$$\nPriority: Inverse Trig (I) > Logarithmic (L) > Algebraic (A) > Trigonometric (T) > Exponential (E). [1]\n\n2. **Shortest Distance between 2 Skew Lines (3D Space)**:\n$$d = \\frac{| (\\vec{a}₂ - \\vec{a}₁) · (\\vec{b}₁ \\times \\vec{b}₂) |}{| \\vec{b}₁ \\times \\vec{b}₂ |}$$\nGuaranteed 5-Mark CBSE question for lines $\\vec{r} = \\vec{a}₁ + λ\\vec{b}₁$ and $\\vec{r} = \\vec{a}₂ + μ\\vec{b}₂$. [2]\n\n3. **Bayes' Theorem (Conditional Probability)**:\n$$P(E_i | A) = \\frac{P(E_i) · P(A | E_i)}{\\sum_{j=1}^n P(E_j) · P(A | E_j)}$$\nStandard formula for calculating posterior probability across partition events. [3]\n\n4. **Vector Cross Product & Area of Triangle**:\n$$\\text{Area} = \\frac{1}{2} | \\vec{a} \\times \\vec{b} | \\quad \\text{and} \\quad |\\vec{a} \\times \\vec{b}| = |\\vec{a}||\\vec{b}|\\sin θ$$\nVector product magnitude and geometric area between vectors in 3D. [1]\n\n💡 Board Exam Tip: Never omit the constant of integration $+ C$ in indefinite integrals, and always evaluate the cross product $\\vec{b}₁ \\times \\vec{b}₂$ with a $3\\times3$ matrix determinant!`;
+          citations = [
+            { id: 1, sourceId: "math-src-1", page: "330" },
+            { id: 2, sourceId: "math-src-2", page: "475" },
+            { id: 3, sourceId: "math-src-3", page: "542" }
+          ];
+        } else if (currentCourse.code.includes("BIO") || queryLower.includes("bio")) {
+          aiText = `### 🧬 High-Yield NCERT Formulas & Equations: Biology (Class 12th)\nHere is the curated formula sheet grounded in **NCERT Biology Class XII**: [1]\n\n1. **Hardy-Weinberg Equilibrium Principle**:\n$$p² + 2pq + q² = 1 \\quad \\text{and} \\quad p + q = 1$$\nAllele frequencies ($p, q$) and genotype frequencies ($p², 2pq, q²$) remain constant across generations in absence of evolutionary forces. [1]\n\n2. **Exponential Population Growth Equation**:\n$$\\frac{dN}{dt} = (b - d)N = rN \\quad \\implies \\quad N_t = N₀ · e^{rt}$$\nPopulation growth under unlimited resources with intrinsic rate of natural increase $r$. [2]\n\n3. **Logistic Population Growth (Verhulst-Pearl)**:\n$$\\frac{dN}{dt} = rN \\left( \\frac{K - N}{K} \\right)$$\nRealistic sigmoid growth curve incorporating environmental carrying capacity $K$. [3]\n\n💡 Board Exam Tip: In Genetics numericals, $p$ is dominant allele frequency while $p²$ is homozygous dominant individual frequency—never confuse alleles with individuals!`;
+          citations = [
+            { id: 1, sourceId: "bio-src-1", page: "137" },
+            { id: 2, sourceId: "bio-src-2", page: "230" },
+            { id: 3, sourceId: "bio-src-3", page: "231" }
+          ];
+        } else if (currentCourse.grade === "10" || queryLower.includes("10th")) {
+          aiText = `### 📐 High-Yield NCERT Formulas: Class 10th (Science & Maths)\nHere is the high-yield formula cheat-sheet grounded in **NCERT Class 10**: [1]\n\n1. **Ohm's Law & Resistance**:\n$$V = I · R \\quad \\text{and} \\quad R = ρ · \\left( \\frac{L}{A} \\right)$$\nPotential difference $V$, current $I$, resistance $R$, and resistivity $ρ$. [1]\n\n2. **Mirror & Lens Formulas**:\n$$\\frac{1}{f} = \\frac{1}{v} + \\frac{1}{u} \\text{ (Mirror)} \\quad | \\quad \\frac{1}{f} = \\frac{1}{v} - \\frac{1}{u} \\text{ (Lens)} \\quad | \\quad m = -\\frac{v}{u} = \\frac{h'}{h}$$\nFocal length, object distance, image distance, and magnification. [2]\n\n3. **Quadratic Equation Roots (Sridharacharya Formula)**:\n$$x = \\frac{-b \\pm \\sqrt{b² - 4ac}}{2a} \\quad \\text{where } D = b² - 4ac$$\nNature of roots: $D > 0$ (2 real distinct), $D = 0$ (2 real equal), $D < 0$ (no real roots). [3]\n\n💡 Board Exam Tip: For concave mirrors and convex lenses, always assign correct negative/positive signs to $u$, $v$, and $f$ before calculating!`;
+          citations = [
+            { id: 1, sourceId: "sci-src-1", page: "200" },
+            { id: 2, sourceId: "sci-src-2", page: "165" },
+            { id: 3, sourceId: "math10-src-1", page: "85" }
+          ];
+        } else {
+          aiText = `### 📐 High-Yield NCERT Formulas & Equations: ${currentCourse.title}\nHere is the curated formula cheat-sheet grounded in **${currentCourse.title}** (${currentCourse.textbook}): [1]\n\n1. **Governing Equation & Formula**:\n$$${currentCourse.code.includes("CS") ? "T(n) = \\mathcal{O}(\\log_2 n) \\quad \\text{(Binary Search)}" : "F = m · a"}$$\nStandard syllabus formula for board examinations. [1]\n\n2. **Key Mathematical Relationship**:\n$$${currentCourse.code.includes("CS") ? "\\text{Index} = \\lfloor (low + high) / 2 \\rfloor" : "P = \\frac{W}{t} = V · I"}$$\nDirect application for numerical calculations and board questions. [2]\n\n💡 Board Exam Tip: Write the governing formula first with clear parameter definitions for guaranteed step marks in board exams!`;
+          citations = [
+            { id: 1, sourceId: "gen-src-1", page: "42" },
+            { id: 2, sourceId: "gen-src-2", page: "43" }
+          ];
+        }
+      }
       // Case 1: Student requested "Explain Simpler (ELI10)"
-      if (queryLower.includes("simple terms") || queryLower.includes("real-life analogy") || aiMode === "eli10") {
+      else if (queryLower.includes("simple terms") || queryLower.includes("real-life analogy") || aiMode === "eli10") {
         if (queryLower.includes("lenz") || queryLower.includes("electromagnetic") || currentCourse.code.includes("PHY")) {
           aiText = "### 🐣 Everyday Analogy: The Stubborn Door (Lenz's Law)\nImagine pushing a heavy revolving door. The harder and faster you push, the more resistance and drag you feel pushing back against your hands. [1]\n\n$$\\text{Nature's Rule: Nature hates sudden changes in magnetic flux}$$\n\n### Why it happens in 3 Simple Points:\n1. **Pushing Magnet Towards Coil**: The coil creates a magnetic shield (North pole) that pushes right back to stop your magnet.\n2. **Pulling Magnet Away**: The coil suddenly switches its magnetic face (South pole) to pull the magnet back and stop it from leaving!\n3. **Energy Rule**: The muscle energy you spend pushing against that magnetic resistance gets converted into electricity (current in the wire). [2]\n\n💡 Board Exam Tip: In CBSE 1-Mark reasoning questions, always remember: Lenz's Law acts like inertia for magnetic flux—it resists whatever you are trying to change!";
           citations = [{ id: 1, sourceId: "phy-src-1", page: "210" }, { id: 2, sourceId: "phy-src-2", page: "211" }];
@@ -207,6 +257,12 @@ export default function App() {
     }, 500);
   };
 
+  // Direct In-Stream Formula Sheet Generator in Study Room
+  const handleOpenFormulasInChat = () => {
+    setActiveTab("active-course");
+    handleSendMessage(`Provide all high-yield NCERT formulas, equations, and laws for ${currentCourse?.title || "Physics"}`);
+  };
+
   return (
     <div className="h-screen w-screen flex overflow-hidden relative bg-[var(--background)] text-[var(--ink)] font-sans select-none">
       {/* 6. Persistent Left Navigation Rail */}
@@ -219,7 +275,7 @@ export default function App() {
         onOpenAddSubject={() => setIsAddSubjectOpen(true)}
         onOpenSettings={() => setIsSettingsOpen(true)}
         onOpenSupport={() => setIsSupportOpen(true)}
-        onOpenFormulas={() => setIsFormulasOpen(true)}
+        onOpenFormulas={handleOpenFormulasInChat}
         onOpenPyqs={() => setIsPyqsOpen(true)}
         isDarkMode={isDarkMode}
         onToggleDarkMode={() => setIsDarkMode(!isDarkMode)}
@@ -236,7 +292,7 @@ export default function App() {
           onToggleGraphView={() => setIsGraphViewOpen(!isGraphViewOpen)}
           isGraphViewOpen={isGraphViewOpen}
           onOpenRagTester={() => setIsRagTesterOpen(true)}
-          onOpenFormulas={() => setIsFormulasOpen(true)}
+          onOpenFormulas={handleOpenFormulasInChat}
           onOpenPyqs={() => setIsPyqsOpen(true)}
           onOpenQuiz={() => setIsQuizOpen(true)}
           selectedRagModel={selectedRagModel}
@@ -266,7 +322,7 @@ export default function App() {
                 isLoading={isLoadingAi}
                 onToggleSourceRail={() => setIsSourceRailOpen(!isSourceRailOpen)}
                 isSourceRailOpen={isSourceRailOpen}
-                onOpenFormulas={() => setIsFormulasOpen(true)}
+                onOpenFormulas={handleOpenFormulasInChat}
                 onOpenPyqs={() => setIsPyqsOpen(true)}
                 onOpenQuiz={() => setIsQuizOpen(true)}
               />
@@ -393,12 +449,6 @@ export default function App() {
       )}
 
       {/* High School Tools Modals */}
-      <FormulaModal
-        isOpen={isFormulasOpen}
-        onClose={() => setIsFormulasOpen(false)}
-        currentSubject={currentCourse?.title}
-      />
-
       <PyqModal
         isOpen={isPyqsOpen}
         onClose={() => setIsPyqsOpen(false)}

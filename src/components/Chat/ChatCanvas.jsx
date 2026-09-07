@@ -328,37 +328,37 @@ export default function ChatCanvas({
     const code = (course?.code || "").toLowerCase();
     if (code.includes("phy")) {
       return [
+        { label: "📐 High-Yield Formula Sheet", query: "Provide all high-yield NCERT formulas, equations, and laws for Physics", badge: "Formula Sheet" },
         { label: "⚡ Lenz's Law & Energy", query: "State Lenz's law and explain conservation of energy with NCERT citation.", badge: "3 Marks Board" },
         { label: "📐 Lens Maker's Formula", query: "Derive Lens Maker's formula step-by-step with diagram reference.", badge: "5 Marks Derivation" },
-        { label: "⭐ Gauss's Law Wire", query: "Explain Gauss's law application for an infinite line charge.", badge: "High Yield" },
-        { label: "🎯 Cyclotron Working", query: "What is the principle and working of a Cyclotron?", badge: "CBSE Frequent" }
+        { label: "⭐ Gauss's Law Wire", query: "Explain Gauss's law application for an infinite line charge.", badge: "High Yield" }
       ];
     } else if (code.includes("chem")) {
       return [
-        { label: "🧪 Aldol Condensation", query: "Explain Aldol Condensation with reaction mechanism and conditions.", badge: "Name Reaction" },
+        { label: "🧪 High-Yield Formula Sheet", query: "Provide all high-yield NCERT formulas, equations, and laws for Chemistry", badge: "Formula Sheet" },
         { label: "⚡ Nernst Equation", query: "Derive Nernst equation for a Daniell Cell at 298 K.", badge: "5 Marks Numerical" },
-        { label: "⭐ Raoult's Law", query: "State Raoult's law for volatile solutes and define ideal solutions.", badge: "High Yield" },
-        { label: "🎯 Cannizzaro Reaction", query: "What is Cannizzaro reaction? Give chemical equation.", badge: "Board Frequent" }
+        { label: "🧪 Aldol Condensation", query: "Explain Aldol Condensation with reaction mechanism and conditions.", badge: "Name Reaction" },
+        { label: "⭐ Raoult's Law", query: "State Raoult's law for volatile solutes and define ideal solutions.", badge: "High Yield" }
       ];
     } else if (code.includes("math")) {
       return [
+        { label: "📐 High-Yield Formula Sheet", query: "Provide all high-yield NCERT formulas, equations, and laws for Mathematics", badge: "Formula Sheet" },
         { label: "📐 Integration by Parts", query: "What is Integration by Parts formula, ILATE rule, and solve ∫ x · sin(x) dx?", badge: "4 Marks Calculus" },
         { label: "⭐ Shortest 3D Distance", query: "Find the shortest distance between two skew lines in 3D Space.", badge: "Guaranteed 5M" },
-        { label: "🎯 Bayes' Theorem", query: "Explain Bayes' Theorem with a solved Board problem.", badge: "Section D" },
-        { label: "⚡ Homogeneous Diff Eq", query: "Solve homogeneous differential equation dy/dx = (x+y)/x.", badge: "High Yield" }
+        { label: "🎯 Bayes' Theorem", query: "Explain Bayes' Theorem with a solved Board problem.", badge: "Section D" }
       ];
     } else if (code.includes("bio")) {
       return [
+        { label: "🧬 High-Yield Formula Sheet", query: "Provide all high-yield NCERT formulas, equations, and laws for Biology", badge: "Formula Sheet" },
         { label: "🧬 Mendel's Dihybrid Cross", query: "Explain Mendel's Law of Independent Assortment with Dihybrid Cross.", badge: "5 Marks Genetics" },
         { label: "⭐ Central Dogma", query: "Describe Central Dogma of Molecular Biology with Replication.", badge: "Top NEET" },
-        { label: "⚡ rDNA Technology", query: "What are the steps involved in Recombinant DNA Technology (rDNA)?", badge: "High Yield" },
-        { label: "🎯 Antibody Structure", query: "Draw structure of a typical Human Antibody molecule with labels.", badge: "3 Marks Diagram" }
+        { label: "⚡ rDNA Technology", query: "What are the steps involved in Recombinant DNA Technology (rDNA)?", badge: "High Yield" }
       ];
     } else {
       return [
+        { label: "📐 High-Yield Formula Sheet", query: "Provide all high-yield NCERT formulas, equations, and laws for this course", badge: "Formula Sheet" },
         { label: "💻 Binary Search Algorithm", query: "What is binary search algorithm and what is its time complexity in Python?", badge: "Algorithm" },
         { label: "⭐ SQL Table Joins", query: "Explain SQL Joins with INNER JOIN and LEFT JOIN examples.", badge: "5 Marks SQL" },
-        { label: "⚡ Function Parameters", query: "Difference between Parameters and Arguments in Python functions.", badge: "High Yield" },
         { label: "🎯 Stack PUSH / POP", query: "Explain Stack data structure operations (PUSH and POP).", badge: "Python DS" }
       ];
     }
@@ -698,24 +698,24 @@ export default function ChatCanvas({
           onSubmit={handleSubmit}
           className="flex items-end gap-2 bg-[var(--surface-soft)] border border-[var(--border)] rounded-2xl p-2 focus-within:ring-2 focus-within:ring-indigo-500 focus-within:border-transparent transition-all shadow-inner"
         >
-          {/* Math Symbols Trigger */}
+          {/* Math Symbols Palette Popover Trigger */}
           <button
             type="button"
             onClick={() => setShowMathSymbols(!showMathSymbols)}
-            className="p-2 rounded-xl text-indigo-600 dark:text-indigo-400 hover:bg-[var(--surface)] transition-colors cursor-pointer"
+            className="p-2 rounded-xl text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition-colors cursor-pointer"
             title="Insert Math / Science Symbols (π, θ, ∫, Σ, Δ, λ...)"
           >
-            <span className="material-symbols-outlined text-xl">functions</span>
+            <span className="material-symbols-outlined text-xl">calculate</span>
           </button>
 
-          {/* Formulas Modal Trigger */}
+          {/* Direct In-Stream Formula Sheet Generator Trigger */}
           <button
             type="button"
             onClick={onOpenFormulas}
-            className="hidden sm:block p-2 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-[var(--surface)] transition-colors cursor-pointer"
-            title="Open Formula Cheat Sheet"
+            className="p-2 rounded-xl text-cyan-600 dark:text-cyan-400 hover:bg-cyan-50 dark:hover:bg-cyan-950/60 transition-colors cursor-pointer"
+            title="Post High-Yield Formulas in Study Room Chat"
           >
-            <span className="material-symbols-outlined text-xl">menu_book</span>
+            <span className="material-symbols-outlined text-xl font-bold">functions</span>
           </button>
 
           <textarea

@@ -414,8 +414,8 @@ export const HIGH_SCHOOL_FORMULAS = [
     subject: "Physics",
     grade: "12",
     title: "Coulomb's Law",
-    formula: "F = \\frac{1}{4\\pi\\varepsilon_0} \\frac{|q_1 q_2|}{r^2}",
-    description: "Force between two stationary point charges in vacuum. Constant k = 8.99 × 10⁹ N·m²/C².",
+    formula: "F = (1 / 4πε₀) · (|q₁ · q₂| / r²)",
+    description: "Force between two stationary point charges in vacuum. Constant k = 1/(4πε₀) = 8.99 × 10⁹ N·m²/C².",
     chapter: "Chapter 1: Electric Charges & Fields",
     ncertPage: "Page 10"
   },
@@ -424,8 +424,8 @@ export const HIGH_SCHOOL_FORMULAS = [
     subject: "Physics",
     grade: "12",
     title: "Faraday-Lenz Law of EMI",
-    formula: "\\mathcal{E} = -N \\frac{d\\Phi_B}{dt} = -N \\frac{d(B \\cdot A \\cos\\theta)}{dt}",
-    description: "Magnitude and direction of induced electromotive force in a coil with N turns.",
+    formula: "ℰ = -N · (dΦ_B / dt) = -N · d(B · A · cos θ) / dt",
+    description: "Magnitude and direction of induced electromotive force in a coil with N turns opposing flux change.",
     chapter: "Chapter 6: Electromagnetic Induction",
     ncertPage: "Page 208"
   },
@@ -434,60 +434,90 @@ export const HIGH_SCHOOL_FORMULAS = [
     subject: "Physics",
     grade: "12",
     title: "Lens Maker's Formula",
-    formula: "\\frac{1}{f} = (\\mu - 1) \\left( \\frac{1}{R_1} - \\frac{1}{R_2} \\right)",
+    formula: "1/f = (μ - 1) · (1/R₁ - 1/R₂)",
     description: "Relates focal length f with refractive index μ and radii of curvature R₁ & R₂.",
     chapter: "Chapter 9: Ray Optics",
     ncertPage: "Page 326"
   },
   {
     id: "f4",
-    subject: "Chemistry",
+    subject: "Physics",
     grade: "12",
-    title: "Nernst Equation",
-    formula: "E_{cell} = E^\\circ_{cell} - \\frac{0.0591}{n} \\log_{10} \\left( \\frac{[\\text{Anode}]}{[\\text{Cathode}]} \\right)",
-    description: "Calculates cell potential at 298 K under non-standard concentration conditions.",
-    chapter: "Chapter 2: Electrochemistry",
-    ncertPage: "Page 70"
+    title: "Gauss's Law for Line Charge",
+    formula: "E = λ / (2πε₀r)",
+    description: "Electric field at distance r from an infinitely long straight wire with linear charge density λ.",
+    chapter: "Chapter 1: Electric Charges & Fields",
+    ncertPage: "Page 35"
   },
   {
     id: "f5",
     subject: "Chemistry",
     grade: "12",
-    title: "Arrhenius Rate Equation",
-    formula: "k = A e^{-\\frac{E_a}{RT}} \\implies \\log \\left(\\frac{k_2}{k_1}\\right) = \\frac{E_a}{2.303 R} \\left( \\frac{T_2 - T_1}{T_1 T_2} \\right)",
-    description: "Temperature dependence of reaction rate constant and activation energy Ea.",
-    chapter: "Chapter 3: Chemical Kinetics",
-    ncertPage: "Page 112"
+    title: "Nernst Equation",
+    formula: "E_cell = E°_cell - (0.0591 / n) · log₁₀([Anode] / [Cathode])   (at 298 K)",
+    description: "Calculates cell potential at 298 K under non-standard concentration conditions.",
+    chapter: "Chapter 2: Electrochemistry",
+    ncertPage: "Page 70"
   },
   {
     id: "f6",
-    subject: "Mathematics",
+    subject: "Chemistry",
     grade: "12",
-    title: "Integration by Parts",
-    formula: "\\int u \\cdot v \\, dx = u \\int v \\, dx - \\int \\left( u' \\int v \\, dx \\right) dx",
-    description: "Standard technique for integrating products of two functions using ILATE priority.",
-    chapter: "Chapter 7: Integrals",
-    ncertPage: "Page 330"
+    title: "Arrhenius Rate Equation",
+    formula: "k = A · e^(-Ea / RT)  ⟹  log₁₀(k₂ / k₁) = (Ea / 2.303R) · [(T₂ - T₁) / (T₁ · T₂)]",
+    description: "Temperature dependence of reaction rate constant k and activation energy Ea.",
+    chapter: "Chapter 3: Chemical Kinetics",
+    ncertPage: "Page 112"
   },
   {
     id: "f7",
     subject: "Mathematics",
     grade: "12",
+    title: "Integration by Parts (ILATE)",
+    formula: "∫ u · v dx = u · ∫ v dx - ∫ [ (du/dx) · ∫ v dx ] dx",
+    description: "Standard technique for integrating products of two functions using ILATE priority order.",
+    chapter: "Chapter 7: Integrals",
+    ncertPage: "Page 330"
+  },
+  {
+    id: "f8",
+    subject: "Mathematics",
+    grade: "12",
     title: "Shortest Distance between 2 Skew Lines",
-    formula: "d = \\left| \\frac{(\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)}{|\\vec{b}_1 \\times \\vec{b}_2|} \\right|",
-    description: "Distance between lines r = a₁ + λb₁ and r = a₂ + μb₂ in 3D Space (Guaranteed 5M Question).",
+    formula: "d = | (a₂ - a₁) · (b₁ × b₂) | / | b₁ × b₂ |",
+    description: "Distance between lines r = a₁ + λb₁ and r = a₂ + μb₂ in 3D Space (Guaranteed 5M CBSE Question).",
     chapter: "Chapter 11: 3D Geometry",
     ncertPage: "Page 475"
   },
   {
-    id: "f8",
+    id: "f9",
     subject: "Biology",
     grade: "12",
     title: "Hardy-Weinberg Equilibrium",
-    formula: "p^2 + 2pq + q^2 = 1 \\quad \\text{and} \\quad p + q = 1",
-    description: "Allele and genotype frequencies in a population remain constant in absence of evolutionary forces.",
+    formula: "p² + 2pq + q² = 1   and   p + q = 1",
+    description: "Allele (p, q) and genotype (p², 2pq, q²) frequencies remain constant across generations.",
     chapter: "Chapter 7: Evolution",
     ncertPage: "Page 137"
+  },
+  {
+    id: "f10",
+    subject: "Physics",
+    grade: "10",
+    title: "Ohm's Law & Resistance",
+    formula: "V = I · R   and   R = ρ · (L / A)",
+    description: "Potential difference V, current I, resistance R, and resistivity ρ with length L and area A.",
+    chapter: "Chapter 12: Electricity (Class 10)",
+    ncertPage: "Page 200"
+  },
+  {
+    id: "f11",
+    subject: "Physics",
+    grade: "10",
+    title: "Mirror & Lens Formula (Class 10)",
+    formula: "1/f = 1/v + 1/u (Mirror)   |   1/f = 1/v - 1/u (Lens)   |   m = -v/u = h'/h",
+    description: "Focal length f, object distance u, image distance v, and linear magnification m.",
+    chapter: "Chapter 10: Light — Reflection & Refraction",
+    ncertPage: "Page 165"
   }
 ];
 

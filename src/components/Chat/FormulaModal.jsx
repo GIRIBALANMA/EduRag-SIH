@@ -10,11 +10,45 @@ export default function FormulaModal({ isOpen, onClose, currentSubject }) {
 
   const subjects = ["All", "Physics", "Chemistry", "Mathematics", "Biology"];
 
-  const filteredFormulas = HIGH_SCHOOL_FORMULAS.filter((item) => {
+  // Helper to convert any raw LaTeX into clean, readable math text
+  const cleanMathText = (str) => {
+    if (!str) return "";
+    return str
+      .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "($1 / $2)")
+      .replace(/\\mathcal\{E\}/g, "ℰ")
+      .replace(/\\Phi_B/g, "Φ_B")
+      .replace(/\\varepsilon_0/g, "ε₀")
+      .replace(/\\varepsilon/g, "ε")
+      .replace(/\\pi/g, "π")
+      .replace(/\\theta/g, "θ")
+      .replace(/\\mu/g, "μ")
+      .replace(/\\lambda/g, "λ")
+      .replace(/\\vec\{([^}]+)\}/g, "$1")
+      .replace(/\\cdot/g, "·")
+      .replace(/\\times/g, "×")
+      .replace(/\\implies/g, "⟹")
+      .replace(/\\int/g, "∫")
+      .replace(/\\left\(/g, "(")
+      .replace(/\\right\)/g, ")")
+      .replace(/\\left\|/g, "|")
+      .replace(/\\right\|/g, "|")
+      .replace(/\\text\{([^}]+)\}/g, "$1")
+      .replace(/\\circ/g, "°")
+      .replace(/\\quad/g, " ")
+      .replace(/\\;/g, " ")
+      .replace(/\\,/g, " ")
+      .replace(/\\/g, "");
+  };
+
+  const filteredFormulas = HIGH_SCHOOL_FORMULAS.map((f) => ({
+    ...f,
+    displayFormula: cleanMathText(f.formula)
+  })).filter((item) => {
     const matchSubject = selectedSubject === "All" || item.subject.toLowerCase() === selectedSubject.toLowerCase();
     const matchQuery =
       item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      item.displayFormula.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.chapter.toLowerCase().includes(searchQuery.toLowerCase());
     return matchSubject && matchQuery;
   });
@@ -27,25 +61,25 @@ export default function FormulaModal({ isOpen, onClose, currentSubject }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-entrance">
-      <div className="bg-[var(--surface)] border border-[var(--border)] w-full max-w-3xl max-h-[85vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div className="bg-[var(--surface)] border border-[var(--border)] w-full max-w-3xl max-h-[85vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden">
         {/* Header */}
         <div className="px-6 py-4 border-b border-[var(--border)] flex items-center justify-between bg-[var(--surface-soft)]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-md">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 font-bold">
               <span className="material-symbols-outlined text-2xl">functions</span>
             </div>
             <div>
-              <h2 className="font-heading font-bold text-lg text-[var(--ink)]">
+              <h2 className="font-heading font-extrabold text-lg text-[var(--ink)]">
                 High School Formula & Law Cheat-Sheet
               </h2>
               <p className="text-xs text-[var(--muted)]">
-                Quick revision for Class 10th-12th Boards, JEE & NEET (NCERT Grounded)
+                Clean text equations for Class 10th–12th Boards, JEE & NEET (NCERT Grounded)
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--border)] transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-xl flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--border)] transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-xl">close</span>
           </button>
@@ -58,10 +92,10 @@ export default function FormulaModal({ isOpen, onClose, currentSubject }) {
               <button
                 key={sub}
                 onClick={() => setSelectedSubject(sub)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-heading font-bold transition-all cursor-pointer ${
                   selectedSubject === sub
-                    ? "bg-[var(--accent)] text-white shadow-sm"
-                    : "bg-[var(--surface-soft)] text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                    ? "bg-indigo-600 text-white shadow-sm"
+                    : "bg-[var(--surface-soft)] text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-[var(--border)]"
                 }`}
               >
                 {sub}
@@ -75,7 +109,7 @@ export default function FormulaModal({ isOpen, onClose, currentSubject }) {
               placeholder="Search formula, law, theorem..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]"
+              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-[var(--border)] bg-[var(--surface-soft)] text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-indigo-500"
             />
             <span className="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-sm text-[var(--muted)]">
               search
@@ -88,37 +122,37 @@ export default function FormulaModal({ isOpen, onClose, currentSubject }) {
           {filteredFormulas.map((f) => (
             <div
               key={f.id}
-              className="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface-soft)]/50 hover:bg-[var(--surface-soft)] transition-all glow-card"
+              className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] hover:border-indigo-300 dark:hover:border-indigo-800 transition-all shadow-2xs glow-card"
             >
               <div className="flex items-start justify-between gap-4 mb-2">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                      className={`text-[10px] font-heading font-extrabold px-2.5 py-0.5 rounded-full border ${
                         f.subject === "Physics"
-                          ? "bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300"
+                          ? "bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-800"
                           : f.subject === "Chemistry"
-                          ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
+                          ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800"
                           : f.subject === "Mathematics"
-                          ? "bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300"
-                          : "bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300"
+                          ? "bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800"
+                          : "bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800"
                       }`}
                     >
                       {f.subject} • Class {f.grade}
                     </span>
-                    <span className="text-[11px] text-[var(--muted)] font-mono">
+                    <span className="text-[11px] text-[var(--muted)] font-mono font-medium">
                       {f.ncertPage}
                     </span>
                   </div>
-                  <h3 className="font-heading font-semibold text-base text-[var(--ink)]">
+                  <h3 className="font-heading font-extrabold text-base text-[var(--ink)]">
                     {f.title}
                   </h3>
                 </div>
 
                 <button
-                  onClick={() => handleCopy(f.id, f.formula)}
-                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-mono font-medium border border-[var(--border)] bg-[var(--surface)] text-[var(--ink-soft)] hover:text-[var(--accent)] transition-colors cursor-pointer shrink-0"
-                  title="Copy Formula LaTeX"
+                  onClick={() => handleCopy(f.id, f.displayFormula)}
+                  className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-heading font-bold border border-[var(--border)] bg-[var(--surface-soft)] hover:bg-indigo-600 hover:text-white text-[var(--ink)] transition-all cursor-pointer shrink-0 shadow-2xs"
+                  title="Copy Formula Equation"
                 >
                   <span className="material-symbols-outlined text-sm">
                     {copiedId === f.id ? "check" : "content_copy"}
@@ -127,21 +161,24 @@ export default function FormulaModal({ isOpen, onClose, currentSubject }) {
                 </button>
               </div>
 
-              {/* Formula Display Box */}
-              <div className="p-3 my-2 rounded-lg bg-[var(--surface)] border border-[var(--border)] font-mono text-sm text-[var(--accent)] font-bold tracking-wide shadow-inner overflow-x-auto">
-                {f.formula}
+              {/* Clean Readable Text Formula Display Box */}
+              <div className="p-4 my-3 rounded-2xl bg-indigo-50/50 dark:bg-slate-900 border-2 border-indigo-100 dark:border-slate-800 text-indigo-700 dark:text-indigo-300 font-sans sm:font-mono text-base sm:text-lg font-bold tracking-wide shadow-xs overflow-x-auto select-text flex items-center gap-2">
+                <span className="text-[10px] font-heading font-extrabold px-2 py-0.5 rounded-md bg-indigo-600 text-white uppercase shrink-0">
+                  Equation
+                </span>
+                <span className="leading-relaxed">{f.displayFormula}</span>
               </div>
 
-              <p className="text-xs text-[var(--ink-soft)] leading-relaxed mt-2">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-2 font-normal">
                 {f.description}
               </p>
 
-              <div className="mt-2.5 pt-2 border-t border-[var(--border)]/60 flex items-center justify-between text-[11px] text-[var(--muted)]">
+              <div className="mt-3 pt-2.5 border-t border-[var(--border)] flex items-center justify-between text-[11px] text-[var(--muted)] font-medium">
                 <span className="flex items-center gap-1">
-                  <span className="material-symbols-outlined text-xs">auto_stories</span>
+                  <span className="material-symbols-outlined text-xs text-indigo-500">auto_stories</span>
                   {f.chapter}
                 </span>
-                <span className="text-[var(--verified)] font-medium flex items-center gap-1">
+                <span className="text-emerald-600 font-bold flex items-center gap-1">
                   <span className="material-symbols-outlined text-xs">verified</span>
                   NCERT Verified
                 </span>

@@ -4,17 +4,17 @@ const CONFIDENCE_CONFIG = {
   high: {
     label: "NCERT VERIFIED",
     icon: "verified",
-    badgeClass: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
+    badgeClass: "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
   },
   partial: {
     label: "PARTIAL EXCERPT",
     icon: "check_circle",
-    badgeClass: "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30",
+    badgeClass: "bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800",
   },
   not_found: {
     label: "UNVERIFIED",
     icon: "cancel",
-    badgeClass: "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30",
+    badgeClass: "bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800",
   },
 };
 
@@ -59,7 +59,7 @@ export default function SourceRail({
       >
         <button
           onClick={onToggleOpen}
-          className="p-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface)] transition-colors cursor-pointer"
+          className="p-1.5 rounded-xl text-slate-400 hover:text-[var(--ink)] hover:bg-[var(--surface)] transition-colors cursor-pointer"
           title="Expand Grounded Sources Sidebar"
           aria-label="Expand Grounded Sources Sidebar"
         >
@@ -71,9 +71,9 @@ export default function SourceRail({
           className="flex-1 flex flex-col items-center justify-center cursor-pointer group"
           title="Click to expand NCERT Grounded Sources"
         >
-          <span className="font-heading text-[11px] font-bold text-[var(--muted)] group-hover:text-[var(--ink)] [writing-mode:vertical-rl] tracking-wider uppercase flex items-center gap-2">
-            NCERT Sources
-            <span className="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-[10px] font-mono [writing-mode:horizontal-tb] font-bold">
+          <span className="font-heading text-[11px] font-bold text-slate-400 group-hover:text-indigo-600 [writing-mode:vertical-rl] tracking-wider uppercase flex items-center gap-2 transition-colors">
+            NCERT Passages
+            <span className="w-5 h-5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-[10px] font-mono [writing-mode:horizontal-tb] font-bold border border-indigo-200 dark:border-indigo-800">
               {sources?.length || 0}
             </span>
           </span>
@@ -81,7 +81,7 @@ export default function SourceRail({
 
         <button
           onClick={onToggleOpen}
-          className="w-8 h-8 rounded-xl bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center transition-transform hover:scale-110 cursor-pointer"
+          className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center transition-transform hover:scale-110 cursor-pointer border border-indigo-200/60 dark:border-indigo-800/60"
           title="Open NCERT Sources"
         >
           <span className="material-symbols-outlined text-base">auto_stories</span>
@@ -102,7 +102,7 @@ export default function SourceRail({
 
       {/* Main Grounded Sources Sidebar */}
       <aside
-        className={`w-[var(--source-width)] bg-[var(--surface-soft)]/60 border-l border-[var(--border)] flex flex-col h-full shrink-0 overflow-hidden transition-all duration-200 ${
+        className={`w-[var(--source-width)] bg-[var(--surface)] border-l border-[var(--border)] flex flex-col h-full shrink-0 overflow-hidden transition-all duration-200 ${
           isMobileOpen
             ? "fixed inset-y-0 right-0 z-50 bg-[var(--surface)] shadow-2xl flex"
             : "flex"
@@ -113,13 +113,18 @@ export default function SourceRail({
         <div className="p-4 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-sm sticky top-0 z-10 space-y-2.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-lg text-indigo-600 dark:text-indigo-400">
-                auto_stories
-              </span>
-              <h3 className="font-heading font-bold text-xs text-[var(--ink)] tracking-tight uppercase">
-                NCERT Grounded Passages
-              </h3>
-              <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-bold">
+              <div className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                <span className="material-symbols-outlined text-base">
+                  auto_stories
+                </span>
+              </div>
+              <div>
+                <h3 className="font-heading font-bold text-xs text-[var(--ink)] tracking-tight uppercase">
+                  NCERT Citations
+                </h3>
+                <p className="text-[10px] text-slate-400">Class 10th–12th Textbooks</p>
+              </div>
+              <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-bold border border-indigo-200 dark:border-indigo-800">
                 {sources?.length || 0}
               </span>
             </div>
@@ -129,7 +134,7 @@ export default function SourceRail({
               {onToggleOpen && (
                 <button
                   onClick={onToggleOpen}
-                  className="hidden md:flex p-1 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition-colors cursor-pointer"
+                  className="hidden md:flex p-1.5 rounded-lg text-slate-400 hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition-colors cursor-pointer"
                   title="Collapse Sidebar"
                   aria-label="Collapse Grounded Sources Sidebar"
                 >
@@ -141,7 +146,7 @@ export default function SourceRail({
               {isMobileOpen && (
                 <button
                   onClick={onCloseMobile}
-                  className="p-1 rounded-lg text-[var(--muted)] hover:text-[var(--ink)]"
+                  className="p-1 rounded-lg text-slate-400 hover:text-[var(--ink)]"
                   aria-label="Close Source Drawer"
                 >
                   <span className="material-symbols-outlined text-lg">close</span>
@@ -151,41 +156,41 @@ export default function SourceRail({
           </div>
 
           {/* Quick Confidence Filter Pills */}
-          <div className="flex items-center gap-1 pt-1 text-[10px] font-heading">
+          <div className="flex items-center gap-1.5 pt-1 text-[10px] font-heading">
             <button
               onClick={() => setFilterConfidence("all")}
-              className={`px-2 py-0.5 rounded-lg transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer font-bold ${
                 filterConfidence === "all"
-                  ? "bg-indigo-600 text-white font-bold"
-                  : "bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)]"
+                  ? "bg-indigo-600 text-white shadow-xs"
+                  : "bg-[var(--surface-soft)] text-slate-500 hover:text-[var(--ink)] border border-[var(--border)]"
               }`}
             >
               All ({sources?.length || 0})
             </button>
             <button
               onClick={() => setFilterConfidence("high")}
-              className={`px-2 py-0.5 rounded-lg transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer font-bold ${
                 filterConfidence === "high"
-                  ? "bg-emerald-600 text-white font-bold"
-                  : "bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)]"
+                  ? "bg-emerald-600 text-white shadow-xs"
+                  : "bg-[var(--surface-soft)] text-slate-500 hover:text-[var(--ink)] border border-[var(--border)]"
               }`}
             >
-              NCERT Exact ({sources?.filter((s) => s.confidence === "high").length || 0})
+              Verified ({sources?.filter((s) => s.confidence === "high").length || 0})
             </button>
           </div>
         </div>
 
         {/* Evidence Cards List */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+        <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/50 dark:bg-[#0B1120]">
           {(!filteredSources || filteredSources.length === 0) ? (
-            <div className="text-center py-12 px-4 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)]/40">
-              <span className="material-symbols-outlined text-3xl text-[var(--muted)] mb-2">
+            <div className="text-center py-12 px-4 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)]">
+              <span className="material-symbols-outlined text-3xl text-slate-400 mb-2">
                 menu_book
               </span>
               <h4 className="font-heading font-semibold text-xs text-[var(--ink)]">
                 No supporting passages yet
               </h4>
-              <p className="text-[11px] text-[var(--muted)] mt-1">
+              <p className="text-[11px] text-slate-400 mt-1">
                 Ask a subject doubt to inspect exact NCERT textbook page references and citations.
               </p>
             </div>
@@ -202,7 +207,7 @@ export default function SourceRail({
                   onClick={() => onSelectCitation(src.id)}
                   className={`group p-4 rounded-2xl border transition-all duration-200 cursor-pointer glow-card ${
                     isFocused
-                      ? "source-card-active shadow-lg bg-[var(--surface)] ring-2 ring-indigo-500/40"
+                      ? "source-card-active shadow-lg bg-[var(--surface)] ring-2 ring-indigo-500"
                       : "bg-[var(--surface)] border-[var(--border)] hover:border-indigo-300 shadow-2xs"
                   }`}
                   role="button"
@@ -212,10 +217,10 @@ export default function SourceRail({
                   {/* Top Row: Citation chip + Confidence Badge */}
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <span
-                      className={`font-mono font-bold text-xs px-2.5 py-0.5 rounded-md ${
+                      className={`font-mono font-bold text-xs px-2.5 py-0.5 rounded-lg ${
                         isFocused
-                          ? "bg-indigo-600 text-white"
-                          : "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800"
+                          ? "bg-indigo-600 text-white shadow-xs"
+                          : "bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-800/60"
                       }`}
                     >
                       [{src.citationNum}]
@@ -236,26 +241,26 @@ export default function SourceRail({
                     {src.book || "NCERT Textbook"}
                   </h4>
 
-                  <div className="flex items-center gap-2 font-mono text-[11px] text-[var(--muted)] mb-2">
-                    <span className="truncate">{src.chapter || "Chapter 1"}</span>
+                  <div className="flex items-center gap-2 font-sans text-[11px] text-slate-500 mb-2">
+                    <span className="truncate font-medium">{src.chapter || "Chapter 1"}</span>
                     <span>•</span>
-                    <span className="font-bold text-indigo-600 dark:text-indigo-400 shrink-0">
+                    <span className="font-bold text-indigo-600 dark:text-indigo-400 shrink-0 font-mono">
                       {src.page?.startsWith("pg") || src.page?.startsWith("Page") ? src.page : `Page ${src.page}`}
                     </span>
                   </div>
 
                   {/* Verbatim Excerpt Quote */}
-                  <blockquote className="text-xs text-[var(--ink-soft)] leading-relaxed italic border-l-2 border-indigo-400 pl-2.5 py-1 my-2 bg-[var(--surface-soft)]/50 rounded-r-lg font-sans">
+                  <blockquote className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed italic border-l-2 border-indigo-500 pl-2.5 py-1 my-2 bg-indigo-50/30 dark:bg-indigo-950/30 rounded-r-lg font-sans">
                     "{src.excerpt}"
                   </blockquote>
 
                   {/* Similarity Score & Context Header */}
-                  <div className="flex items-center justify-between pt-2 mt-2 border-t border-[var(--border)] text-[11px] font-mono text-[var(--muted)]">
-                    <span className="flex items-center gap-1">
-                      <span className="material-symbols-outlined text-xs text-emerald-500">check_circle</span>
-                      Relevance:
+                  <div className="flex items-center justify-between pt-2 mt-2 border-t border-[var(--border)] text-[11px] font-sans text-slate-500">
+                    <span className="flex items-center gap-1 font-medium">
+                      <span className="material-symbols-outlined text-xs text-emerald-500">verified</span>
+                      NCERT Match:
                     </span>
-                    <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                    <span className="font-bold font-mono text-emerald-600 dark:text-emerald-400">
                       {src.similarityScore ? `${Math.round(src.similarityScore * 100)}%` : "95%"}
                     </span>
                   </div>

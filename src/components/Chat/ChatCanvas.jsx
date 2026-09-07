@@ -205,38 +205,38 @@ export default function ChatCanvas({
     const code = (course?.code || "").toLowerCase();
     if (code.includes("phy")) {
       return [
-        { text: "State Lenz's law and explain conservation of energy with NCERT citation.", badge: "⭐ 3 Marks Board Question" },
-        { text: "Derive Lens Maker's formula step-by-step with diagram reference.", badge: "📐 5 Marks Derivation" },
-        { text: "Explain Gauss's law application for an infinite line charge.", badge: "⚡ High Yield" },
-        { text: "What is the principle and working of a Cyclotron?", badge: "🎯 CBSE Favorite" }
+        { label: "⚡ Lenz's Law & Energy", query: "State Lenz's law and explain conservation of energy with NCERT citation.", badge: "3 Marks Board" },
+        { label: "📐 Lens Maker's Formula", query: "Derive Lens Maker's formula step-by-step with diagram reference.", badge: "5 Marks Derivation" },
+        { label: "⭐ Gauss's Law Wire", query: "Explain Gauss's law application for an infinite line charge.", badge: "High Yield" },
+        { label: "🎯 Cyclotron Working", query: "What is the principle and working of a Cyclotron?", badge: "CBSE Frequent" }
       ];
     } else if (code.includes("chem")) {
       return [
-        { text: "Explain Aldol Condensation with reaction mechanism and conditions.", badge: "🧪 3 Marks Name Reaction" },
-        { text: "Derive Nernst equation for a Daniell Cell at 298 K.", badge: "⚡ 5 Marks Numerical" },
-        { text: "State Raoult's law for volatile solutes and define ideal solutions.", badge: "⭐ High Yield" },
-        { text: "What is Cannizzaro reaction? Give chemical equation.", badge: "🎯 Board Frequent" }
+        { label: "🧪 Aldol Condensation", query: "Explain Aldol Condensation with reaction mechanism and conditions.", badge: "Name Reaction" },
+        { label: "⚡ Nernst Equation", query: "Derive Nernst equation for a Daniell Cell at 298 K.", badge: "5 Marks Numerical" },
+        { label: "⭐ Raoult's Law", query: "State Raoult's law for volatile solutes and define ideal solutions.", badge: "High Yield" },
+        { label: "🎯 Cannizzaro Reaction", query: "What is Cannizzaro reaction? Give chemical equation.", badge: "Board Frequent" }
       ];
     } else if (code.includes("math")) {
       return [
-        { text: "What is Integration by Parts formula, ILATE rule, and solve ∫ x · sin(x) dx?", badge: "📐 4 Marks Calculus" },
-        { text: "Find the shortest distance between two skew lines in 3D Space.", badge: "⭐ Guaranteed 5 Marks" },
-        { text: "Explain Bayes' Theorem with a solved Board problem.", badge: "🎯 Section D Question" },
-        { text: "Solve homogeneous differential equation dy/dx = (x+y)/x.", badge: "⚡ High Yield" }
+        { label: "📐 Integration by Parts", query: "What is Integration by Parts formula, ILATE rule, and solve ∫ x · sin(x) dx?", badge: "4 Marks Calculus" },
+        { label: "⭐ Shortest 3D Distance", query: "Find the shortest distance between two skew lines in 3D Space.", badge: "Guaranteed 5M" },
+        { label: "🎯 Bayes' Theorem", query: "Explain Bayes' Theorem with a solved Board problem.", badge: "Section D" },
+        { label: "⚡ Homogeneous Diff Eq", query: "Solve homogeneous differential equation dy/dx = (x+y)/x.", badge: "High Yield" }
       ];
     } else if (code.includes("bio")) {
       return [
-        { text: "Explain Mendel's Law of Independent Assortment with Dihybrid Cross.", badge: "🧬 5 Marks Genetics" },
-        { text: "Describe Central Dogma of Molecular Biology with Replication.", badge: "⭐ Top NEET Weightage" },
-        { text: "What are the steps involved in Recombinant DNA Technology (rDNA)?", badge: "⚡ High Yield" },
-        { text: "Draw structure of a typical Human Antibody molecule with labels.", badge: "🎯 3 Marks Diagram" }
+        { label: "🧬 Mendel's Dihybrid Cross", query: "Explain Mendel's Law of Independent Assortment with Dihybrid Cross.", badge: "5 Marks Genetics" },
+        { label: "⭐ Central Dogma", query: "Describe Central Dogma of Molecular Biology with Replication.", badge: "Top NEET" },
+        { label: "⚡ rDNA Technology", query: "What are the steps involved in Recombinant DNA Technology (rDNA)?", badge: "High Yield" },
+        { label: "🎯 Antibody Structure", query: "Draw structure of a typical Human Antibody molecule with labels.", badge: "3 Marks Diagram" }
       ];
     } else {
       return [
-        { text: "What is binary search algorithm and what is its time complexity in Python?", badge: "💻 Algorithm" },
-        { text: "Explain SQL Joins with INNER JOIN and LEFT JOIN examples.", badge: "⭐ 5 Marks Database" },
-        { text: "Difference between Parameters and Arguments in Python functions.", badge: "⚡ High Yield" },
-        { text: "Explain Stack data structure operations (PUSH and POP).", badge: "🎯 Python DS" }
+        { label: "💻 Binary Search Algorithm", query: "What is binary search algorithm and what is its time complexity in Python?", badge: "Algorithm" },
+        { label: "⭐ SQL Table Joins", query: "Explain SQL Joins with INNER JOIN and LEFT JOIN examples.", badge: "5 Marks SQL" },
+        { label: "⚡ Function Parameters", query: "Difference between Parameters and Arguments in Python functions.", badge: "High Yield" },
+        { label: "🎯 Stack PUSH / POP", query: "Explain Stack data structure operations (PUSH and POP).", badge: "Python DS" }
       ];
     }
   };
@@ -327,16 +327,15 @@ export default function ChatCanvas({
               {suggestions.map((sugg, i) => (
                 <button
                   key={i}
-                  onClick={() => onSendMessage(sugg.text)}
+                  onClick={() => onSendMessage(sugg.query)}
                   className="p-3.5 rounded-2xl bg-[var(--surface-soft)] hover:bg-indigo-50 dark:hover:bg-indigo-950/40 border border-[var(--border)] hover:border-indigo-300 dark:hover:border-indigo-800 text-xs text-[var(--ink)] font-medium transition-all cursor-pointer glow-card flex flex-col justify-between gap-2"
                 >
                   <div className="flex items-start gap-2">
-                    <span className="material-symbols-outlined text-sm text-indigo-500 shrink-0 mt-0.5">
-                      help_outline
+                    <span className="font-heading font-bold text-xs text-indigo-600 dark:text-indigo-400">
+                      {sugg.label}
                     </span>
-                    <span className="leading-snug">"{sugg.text}"</span>
                   </div>
-                  <span className="text-[10px] font-heading font-bold text-indigo-600 dark:text-indigo-400 self-start px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200/60 dark:border-indigo-800/60">
+                  <span className="text-[10px] font-heading font-bold text-slate-500 self-start px-2 py-0.5 rounded-md bg-[var(--surface)] border border-[var(--border)]">
                     {sugg.badge}
                   </span>
                 </button>
@@ -480,17 +479,22 @@ export default function ChatCanvas({
       {/* 10. Floating Prompt Suggestions & Chat Input Box */}
       <div className="p-4 border-t border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md">
         {/* Quick Question Chips */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-2 scrollbar-none">
-          <span className="text-[11px] font-heading font-bold text-slate-400 uppercase tracking-wider shrink-0">
-            Quick Topics:
+        <div className="flex items-center gap-2 overflow-x-auto pb-2.5 mb-2 scrollbar-none">
+          <span className="text-[11px] font-heading font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1 shrink-0">
+            <span className="material-symbols-outlined text-xs">auto_awesome</span>
+            High-Yield:
           </span>
-          {suggestions.slice(0, 3).map((sugg, idx) => (
+          {suggestions.map((sugg, idx) => (
             <button
               key={idx}
-              onClick={() => onSendMessage(sugg.text)}
-              className="px-3 py-1 rounded-xl text-xs font-medium bg-[var(--surface-soft)] hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-600 dark:text-slate-300 border border-[var(--border)] hover:border-indigo-300 transition-all shrink-0 cursor-pointer truncate max-w-xs"
+              onClick={() => onSendMessage(sugg.query)}
+              className="px-3 py-1.5 rounded-xl text-xs font-heading font-semibold bg-[var(--surface-soft)] hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 border border-[var(--border)] hover:border-indigo-300 transition-all shrink-0 cursor-pointer flex items-center gap-1.5 shadow-2xs hover:scale-102"
+              title={sugg.query}
             >
-              {sugg.text}
+              <span>{sugg.label}</span>
+              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
+                {sugg.badge}
+              </span>
             </button>
           ))}
         </div>

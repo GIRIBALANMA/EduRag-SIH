@@ -52,68 +52,153 @@ export default function ChatCanvas({
     setTimeout(() => setCopiedMessageId(null), 2000);
   };
 
-  // Render text with interactive citation chips [1], [2] and Markdown styling
+  // Inline Markdown & Citation Tokens Renderer
+  const renderInlineTokens = (rawText, citations) => {
+    if (!rawText) return null;
+
+    // Split by citations [1], [2], bold **...**, italics *...*, and math $...$
+    const regex = /(\[\d+\]|\*\*[^*]+\*\*|\*[^*]+\*|\$[^$]+\$)/g;
+    const tokens = rawText.split(regex);
+
+    return tokens.map((token, idx) => {
+      if (!token) return null;
+
+      // Citation [1]
+      const citeMatch = token.match(/^\[(\d+)\]$/);
+      if (citeMatch) {
+        const citeNum = parseInt(citeMatch[1], 10);
+        const citationObj = citations?.find((c) => c.id === citeNum);
+        const targetId = citationObj?.sourceId || `src-${citeNum}`;
+        const isFocused = activeCitationId === targetId || activeCitationId === citeNum;
+
+        return (
+          <button
+            key={idx}
+            type="button"
+            onClick={() => onSelectCitation(targetId)}
+            className={`citation-chip ${isFocused ? "citation-chip-active" : ""}`}
+            title={`Inspect NCERT Page Source Evidence [${citeNum}] in Reference Rail`}
+            aria-label={`Citation [${citeNum}]`}
+          >
+            [{citeNum}]
+          </button>
+        );
+      }
+
+      // Bold **text**
+      if (token.startsWith("**") && token.endsWith("**")) {
+        return (
+          <strong key={idx} className="font-semibold text-slate-900 dark:text-slate-100">
+            {token.slice(2, -2)}
+          </strong>
+        );
+      }
+
+      // Italic *text*
+      if (token.startsWith("*") && token.endsWith("*") && token.length > 2) {
+        return (
+          <em key={idx} className="italic text-slate-500 dark:text-slate-400">
+            {token.slice(1, -1)}
+          </em>
+        );
+      }
+
+      // Math $text$
+      if (token.startsWith("$") && token.endsWith("$") && token.length > 2) {
+        return (
+          <span
+            key={idx}
+            className="font-mono text-xs text-indigo-600 dark:text-indigo-400 font-medium px-1 py-0.5 bg-slate-100 dark:bg-slate-800 rounded"
+          >
+            {token.slice(1, -1)}
+          </span>
+        );
+      }
+
+      return <span key={idx}>{token}</span>;
+    });
+  };
+
+  // Render text with Markdown headings, lists, formulas, and citation chips
   const renderMessageContent = (text, citations) => {
     if (!text) return null;
 
-    // Split paragraphs
-    const paragraphs = text.split("\n\n");
+    const lines = text.split("\n");
+    const elements = [];
+    let currentParagraph = [];
 
-    return (
-      <div className="space-y-3 text-sm leading-relaxed text-[var(--ink)] font-sans">
-        {paragraphs.map((para, pIdx) => {
-          // Check for headings
-          if (para.startsWith("### ")) {
-            return (
-              <h4 key={pIdx} className="font-heading font-bold text-base text-[var(--ink)] mt-2 pb-1 border-b border-[var(--border)] flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
-                {para.replace("### ", "")}
-              </h4>
-            );
-          }
+    const flushParagraph = (key) => {
+      if (currentParagraph.length > 0) {
+        const fullText = currentParagraph.join(" ");
+        elements.push(
+          <p key={key} className="text-sm text-slate-600 dark:text-slate-300 font-normal leading-relaxed my-1.5">
+            {renderInlineTokens(fullText, citations)}
+          </p>
+        );
+        currentParagraph = [];
+      }
+    };
 
-          // Check for formula block $$ ... $$
-          if (para.startsWith("$$") && para.endsWith("$$")) {
-            const formulaContent = para.slice(2, -2).trim();
-            return (
-              <div key={pIdx} className="p-3 my-2 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] font-mono text-sm text-[var(--accent)] font-bold tracking-wide shadow-inner overflow-x-auto formula-card">
-                {formulaContent}
-              </div>
-            );
-          }
+    lines.forEach((line, lineIdx) => {
+      const trimmed = line.trim();
 
-          // Render paragraph with citation chips
-          const parts = para.split(/(\[\d+\])/g);
-          return (
-            <p key={pIdx} className="leading-relaxed">
-              {parts.map((part, index) => {
-                const match = part.match(/^\[(\d+)\]$/);
-                if (match) {
-                  const citeNum = parseInt(match[1], 10);
-                  const citationObj = citations?.find((c) => c.id === citeNum);
-                  const targetId = citationObj?.sourceId || `src-${citeNum}`;
-                  const isFocused = activeCitationId === targetId || activeCitationId === citeNum;
+      if (!trimmed) {
+        flushParagraph(`p-${lineIdx}`);
+        return;
+      }
 
-                  return (
-                    <button
-                      key={index}
-                      type="button"
-                      onClick={() => onSelectCitation(targetId)}
-                      className={`citation-chip ${isFocused ? "citation-chip-active" : ""}`}
-                      title={`Inspect NCERT Page Source Evidence [${citeNum}] in Reference Rail`}
-                      aria-label={`Citation [${citeNum}]`}
-                    >
-                      [{citeNum}]
-                    </button>
-                  );
-                }
-                return <span key={index}>{part}</span>;
-              })}
-            </p>
-          );
-        })}
-      </div>
-    );
+      // Heading ###
+      if (trimmed.startsWith("### ")) {
+        flushParagraph(`p-${lineIdx}`);
+        elements.push(
+          <h4
+            key={`h-${lineIdx}`}
+            className="font-heading font-semibold text-sm text-slate-800 dark:text-slate-100 mt-3 mb-1.5 flex items-center gap-2"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
+            {renderInlineTokens(trimmed.replace("### ", ""), citations)}
+          </h4>
+        );
+        return;
+      }
+
+      // Formula block $$ ... $$
+      if (trimmed.startsWith("$$") && trimmed.endsWith("$$")) {
+        flushParagraph(`p-${lineIdx}`);
+        elements.push(
+          <div
+            key={`formula-${lineIdx}`}
+            className="my-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 font-mono text-xs sm:text-sm text-indigo-600 dark:text-indigo-400 font-medium tracking-wide shadow-xs overflow-x-auto"
+          >
+            {trimmed.slice(2, -2).trim()}
+          </div>
+        );
+        return;
+      }
+
+      // Numbered list item: 1. , 2. , 3.
+      const listMatch = trimmed.match(/^(\d+)\.\s+(.*)$/);
+      if (listMatch) {
+        flushParagraph(`p-${lineIdx}`);
+        elements.push(
+          <div key={`li-${lineIdx}`} className="flex items-start gap-2.5 my-1.5 pl-1">
+            <span className="w-5 h-5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-heading text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 border border-indigo-200 dark:border-indigo-800">
+              {listMatch[1]}
+            </span>
+            <div className="text-sm text-slate-600 dark:text-slate-300 font-normal leading-relaxed flex-1">
+              {renderInlineTokens(listMatch[2], citations)}
+            </div>
+          </div>
+        );
+        return;
+      }
+
+      currentParagraph.push(trimmed);
+    });
+
+    flushParagraph("p-final");
+
+    return <div className="space-y-1 font-sans">{elements}</div>;
   };
 
   // High School Prompt Suggestions tailored per subject

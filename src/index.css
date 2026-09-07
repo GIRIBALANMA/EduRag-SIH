@@ -86,7 +86,8 @@ html.dark {
 body {
   margin: 0;
   padding: 0;
-  color: var(--ink);
+  color: var(--ink-soft);
+  font-weight: 400;
   background: var(--background);
   font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -95,6 +96,7 @@ body {
 
 h1, h2, h3, h4, .font-heading {
   font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  color: var(--ink);
 }
 
 /* Glassmorphism & Modern Card Styling */

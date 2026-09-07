@@ -14,9 +14,27 @@ export default function ChatCanvas({
 }) {
   const [inputText, setInputText] = useState("");
   const [copiedMessageId, setCopiedMessageId] = useState(null);
+  const [copiedFormula, setCopiedFormula] = useState(false);
+  const [savedToArchiveId, setSavedToArchiveId] = useState(null);
   const [selectedChapter, setSelectedChapter] = useState("all");
+  const [aiMode, setAiMode] = useState("cbse"); // "cbse" | "competitive" | "eli10"
+  const [showMathSymbols, setShowMathSymbols] = useState(false);
+  const [isSpeakingId, setIsSpeakingId] = useState(null);
+
   const messagesEndRef = useRef(null);
   const textareaRef = useRef(null);
+  const mathSymbolsRef = useRef(null);
+
+  // Close math symbols popover on outside click
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (mathSymbolsRef.current && !mathSymbolsRef.current.contains(e.target)) {
+        setShowMathSymbols(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   // Auto-scroll to bottom of conversation
   useEffect(() => {
@@ -26,7 +44,7 @@ export default function ChatCanvas({
   const handleSubmit = (e) => {
     e?.preventDefault();
     if (!inputText.trim() || isLoading) return;
-    onSendMessage(inputText);
+    onSendMessage(inputText, aiMode);
     setInputText("");
     if (textareaRef.current) {
       textareaRef.current.style.height = "auto";
@@ -50,6 +68,51 @@ export default function ChatCanvas({
     navigator.clipboard.writeText(text);
     setCopiedMessageId(id);
     setTimeout(() => setCopiedMessageId(null), 2000);
+  };
+
+  const handleCopyFormula = (formulaStr) => {
+    navigator.clipboard.writeText(formulaStr);
+    setCopiedFormula(true);
+    setTimeout(() => setCopiedFormula(false), 2000);
+  };
+
+  const handleSaveToArchive = (id) => {
+    setSavedToArchiveId(id);
+    setTimeout(() => setSavedToArchiveId(null), 2500);
+  };
+
+  // Text to Speech for student audible learning
+  const handleSpeak = (id, text) => {
+    if (!("speechSynthesis" in window)) return;
+
+    if (isSpeakingId === id) {
+      window.speechSynthesis.cancel();
+      setIsSpeakingId(null);
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    // Clean text of markdown and citations
+    const cleanText = text
+      .replace(/\[\d+\]/g, "")
+      .replace(/###/g, "")
+      .replace(/\*\*/g, "")
+      .replace(/\$\$[\s\S]*?\$\$/g, "Formula block")
+      .replace(/\$/g, "");
+
+    const utterance = new SpeechSynthesisUtterance(cleanText);
+    utterance.rate = 1.0;
+    utterance.pitch = 1.0;
+    utterance.onend = () => setIsSpeakingId(null);
+    utterance.onerror = () => setIsSpeakingId(null);
+
+    setIsSpeakingId(id);
+    window.speechSynthesis.speak(utterance);
+  };
+
+  const insertMathSymbol = (sym) => {
+    setInputText((prev) => prev + sym);
+    textareaRef.current?.focus();
   };
 
   // Inline Markdown & Citation Tokens Renderer
@@ -107,7 +170,7 @@ export default function ChatCanvas({
         return (
           <span
             key={idx}
-            className="font-mono text-xs text-indigo-600 dark:text-indigo-400 font-medium px-1.5 py-0.5 bg-indigo-50/70 dark:bg-indigo-950/70 border border-indigo-200/50 dark:border-indigo-800/50 rounded-md"
+            className="font-mono text-xs text-indigo-600 dark:text-indigo-400 font-semibold px-1.5 py-0.5 bg-indigo-50/90 dark:bg-indigo-950/90 border border-indigo-200/80 dark:border-indigo-800/80 rounded-md shadow-2xs"
           >
             {token.slice(1, -1)}
           </span>
@@ -118,7 +181,7 @@ export default function ChatCanvas({
     });
   };
 
-  // Render text with Markdown headings, lists, formulas, and citation chips
+  // Render text with Markdown headings, lists, formulas, callout boxes, and citations
   const renderMessageContent = (text, citations) => {
     if (!text) return null;
 
@@ -130,7 +193,7 @@ export default function ChatCanvas({
       if (currentParagraph.length > 0) {
         const fullText = currentParagraph.join(" ");
         elements.push(
-          <p key={key} className="text-sm text-slate-600 dark:text-slate-300 font-normal leading-relaxed my-1.5">
+          <p key={key} className="text-sm text-slate-700 dark:text-slate-200 font-normal leading-relaxed my-2">
             {renderInlineTokens(fullText, citations)}
           </p>
         );
@@ -146,15 +209,59 @@ export default function ChatCanvas({
         return;
       }
 
+      // Golden Board Exam Tip Callout: 💡 Board Exam Tip: ...
+      if (trimmed.startsWith("💡") || trimmed.toLowerCase().includes("board exam tip:") || trimmed.toLowerCase().includes("marking tip:")) {
+        flushParagraph(`p-${lineIdx}`);
+        elements.push(
+          <div
+            key={`tip-${lineIdx}`}
+            className="my-3.5 p-3.5 rounded-2xl bg-amber-500/10 dark:bg-amber-950/40 border-2 border-amber-400/70 text-amber-900 dark:text-amber-200 flex items-start gap-3 shadow-xs animate-entrance"
+          >
+            <div className="w-7 h-7 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
+              💡
+            </div>
+            <div className="flex-1 text-xs sm:text-sm font-sans leading-relaxed">
+              <span className="font-heading font-extrabold uppercase tracking-wide text-amber-800 dark:text-amber-300 block mb-0.5 text-xs">
+                Board Exam Marking Scheme Tip
+              </span>
+              {renderInlineTokens(trimmed.replace(/^💡\s*(Board Exam Tip:\s*)?/i, ""), citations)}
+            </div>
+          </div>
+        );
+        return;
+      }
+
+      // Warning / Common Trap Callout: ⚠️ ...
+      if (trimmed.startsWith("⚠️") || trimmed.toLowerCase().includes("common mistake:")) {
+        flushParagraph(`p-${lineIdx}`);
+        elements.push(
+          <div
+            key={`warn-${lineIdx}`}
+            className="my-3.5 p-3.5 rounded-2xl bg-rose-500/10 dark:bg-rose-950/40 border-2 border-rose-400/70 text-rose-900 dark:text-rose-200 flex items-start gap-3 shadow-xs animate-entrance"
+          >
+            <div className="w-7 h-7 rounded-xl bg-rose-500 text-white flex items-center justify-center shrink-0 shadow-xs font-bold text-sm">
+              ⚠️
+            </div>
+            <div className="flex-1 text-xs sm:text-sm font-sans leading-relaxed">
+              <span className="font-heading font-extrabold uppercase tracking-wide text-rose-800 dark:text-rose-300 block mb-0.5 text-xs">
+                Common Student Exam Trap
+              </span>
+              {renderInlineTokens(trimmed.replace(/^⚠️\s*/, ""), citations)}
+            </div>
+          </div>
+        );
+        return;
+      }
+
       // Heading ###
       if (trimmed.startsWith("### ")) {
         flushParagraph(`p-${lineIdx}`);
         elements.push(
           <h4
             key={`h-${lineIdx}`}
-            className="font-heading font-bold text-sm text-slate-800 dark:text-slate-100 mt-3 mb-1.5 flex items-center gap-2"
+            className="font-heading font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100 mt-4 mb-2 flex items-center gap-2"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
+            <span className="w-2 h-2 rounded-full bg-indigo-500 shadow-xs" />
             {renderInlineTokens(trimmed.replace("### ", ""), citations)}
           </h4>
         );
@@ -164,12 +271,28 @@ export default function ChatCanvas({
       // Formula block $$ ... $$
       if (trimmed.startsWith("$$") && trimmed.endsWith("$$")) {
         flushParagraph(`p-${lineIdx}`);
+        const formulaContent = trimmed.slice(2, -2).trim();
         elements.push(
           <div
             key={`formula-${lineIdx}`}
-            className="my-2.5 p-3.5 rounded-xl bg-indigo-50/40 dark:bg-slate-900 border border-indigo-100 dark:border-slate-800 font-mono text-xs sm:text-sm text-indigo-700 dark:text-indigo-300 font-semibold tracking-wide shadow-xs overflow-x-auto"
+            className="group relative my-3 p-4 rounded-2xl bg-indigo-50/60 dark:bg-slate-900 border-2 border-indigo-200 dark:border-slate-700 font-mono text-xs sm:text-sm text-indigo-700 dark:text-indigo-300 font-semibold tracking-wide shadow-xs overflow-x-auto flex items-center justify-between gap-3"
           >
-            {trimmed.slice(2, -2).trim()}
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-heading font-extrabold px-2 py-0.5 rounded-md bg-indigo-600 text-white uppercase tracking-wider">
+                Formula
+              </span>
+              <span>{formulaContent}</span>
+            </div>
+            <button
+              onClick={() => handleCopyFormula(formulaContent)}
+              className="opacity-80 group-hover:opacity-100 px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-heading font-bold flex items-center gap-1 transition-all cursor-pointer shrink-0 shadow-xs"
+              title="Copy Formula LaTeX"
+            >
+              <span className="material-symbols-outlined text-xs">
+                {copiedFormula ? "check" : "content_copy"}
+              </span>
+              <span>{copiedFormula ? "Copied" : "Copy"}</span>
+            </button>
           </div>
         );
         return;
@@ -180,11 +303,11 @@ export default function ChatCanvas({
       if (listMatch) {
         flushParagraph(`p-${lineIdx}`);
         elements.push(
-          <div key={`li-${lineIdx}`} className="flex items-start gap-2.5 my-2 pl-1">
-            <span className="w-5 h-5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-heading text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 border border-indigo-200 dark:border-indigo-800">
+          <div key={`li-${lineIdx}`} className="flex items-start gap-3 my-2 pl-1">
+            <span className="w-6 h-6 rounded-full bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-heading text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 border border-indigo-300 dark:border-indigo-700 shadow-2xs">
               {listMatch[1]}
             </span>
-            <div className="text-sm text-slate-600 dark:text-slate-300 font-normal leading-relaxed flex-1">
+            <div className="text-sm text-slate-700 dark:text-slate-200 font-normal leading-relaxed flex-1">
               {renderInlineTokens(listMatch[2], citations)}
             </div>
           </div>
@@ -242,10 +365,11 @@ export default function ChatCanvas({
   };
 
   const suggestions = getSubjectSuggestions();
+  const mathSymbols = ["π", "θ", "∫", "Σ", "Δ", "α", "β", "λ", "μ", "Ω", "√", "→", "⇌", "ℰ", "Φ_B", "x²", "±", "≈"];
 
   return (
     <section className="flex-1 flex flex-col h-full bg-slate-50/50 dark:bg-[#0B1120] relative overflow-hidden">
-      {/* 8. Course Context Banner & Chapter Selector */}
+      {/* 8. Course Context Banner, AI Mode Switcher & Chapter Selector */}
       <div className="px-6 py-2.5 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md flex items-center justify-between flex-wrap gap-3 shrink-0 shadow-2xs">
         <div className="flex items-center gap-3 flex-wrap">
           {/* Subject Badge & Info */}
@@ -280,22 +404,56 @@ export default function ChatCanvas({
 
           <span className="hidden md:inline text-slate-300 dark:text-slate-700">•</span>
 
-          {/* Textbook Badge */}
-          <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[var(--surface-soft)] text-slate-600 dark:text-slate-300 border border-[var(--border)] text-xs font-heading font-medium">
-            <span className="material-symbols-outlined text-xs text-indigo-500">menu_book</span>
-            <span className="truncate max-w-[200px]">{course?.textbook || "NCERT Textbook"}</span>
+          {/* AI Pedagogical Mode Selector */}
+          <div className="flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-heading font-bold">
+            <button
+              onClick={() => setAiMode("cbse")}
+              className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
+                aiMode === "cbse"
+                  ? "bg-indigo-600 text-white shadow-xs"
+                  : "text-slate-600 dark:text-slate-400 hover:text-[var(--ink)]"
+              }`}
+              title="Step-by-step marking scheme, derivations, and NCERT citations"
+            >
+              <span>🎓</span>
+              <span>Boards Mode</span>
+            </button>
+            <button
+              onClick={() => setAiMode("competitive")}
+              className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
+                aiMode === "competitive"
+                  ? "bg-indigo-600 text-white shadow-xs"
+                  : "text-slate-600 dark:text-slate-400 hover:text-[var(--ink)]"
+              }`}
+              title="Shortcut formulas, MCQs, and time-saving tricks for JEE / NEET"
+            >
+              <span>🚀</span>
+              <span>JEE/NEET</span>
+            </button>
+            <button
+              onClick={() => setAiMode("eli10")}
+              className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
+                aiMode === "eli10"
+                  ? "bg-indigo-600 text-white shadow-xs"
+                  : "text-slate-600 dark:text-slate-400 hover:text-[var(--ink)]"
+              }`}
+              title="Simple real-world analogies and intuitive breakdown"
+            >
+              <span>🐣</span>
+              <span>ELI10</span>
+            </button>
           </div>
 
           <span className="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>
 
           {/* Chapter Selector Pill */}
-          <div className="flex items-center relative">
+          <div className="hidden sm:flex items-center relative">
             <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-heading text-[var(--ink)] shadow-2xs hover:border-indigo-300 transition-colors">
               <span className="material-symbols-outlined text-xs text-emerald-500">auto_stories</span>
               <select
                 value={selectedChapter}
                 onChange={(e) => setSelectedChapter(e.target.value)}
-                className="bg-transparent text-xs text-[var(--ink)] font-semibold focus:outline-none cursor-pointer pr-4 max-w-[240px] truncate"
+                className="bg-transparent text-xs text-[var(--ink)] font-semibold focus:outline-none cursor-pointer pr-4 max-w-[200px] truncate"
                 aria-label="Select NCERT Chapter"
               >
                 <option value="all">All NCERT Chapters ({course?.chapters?.length || 8})</option>
@@ -318,7 +476,7 @@ export default function ChatCanvas({
               title="Test your understanding with 3 NCERT-grounded MCQs"
             >
               <span className="material-symbols-outlined text-sm text-emerald-500">quiz</span>
-              <span>Test Concept</span>
+              <span>Concept Quiz</span>
             </button>
           )}
 
@@ -342,7 +500,7 @@ export default function ChatCanvas({
       </div>
 
       {/* 9. Scrollable Message Thread */}
-      <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+      <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6">
         {/* Empty State Hero */}
         {(!course?.messages || course.messages.length === 0) && (
           <div className="max-w-2xl mx-auto my-6 text-center p-8 rounded-3xl border border-[var(--border)] bg-[var(--surface)] shadow-sm animate-entrance">
@@ -360,7 +518,7 @@ export default function ChatCanvas({
               {suggestions.map((sugg, i) => (
                 <button
                   key={i}
-                  onClick={() => onSendMessage(sugg.query)}
+                  onClick={() => onSendMessage(sugg.query, aiMode)}
                   className="p-3.5 rounded-2xl bg-[var(--surface-soft)] hover:bg-indigo-50 dark:hover:bg-indigo-950/40 border border-[var(--border)] hover:border-indigo-300 dark:hover:border-indigo-800 text-xs text-[var(--ink)] font-medium transition-all cursor-pointer glow-card flex flex-col justify-between gap-2"
                 >
                   <div className="flex items-start gap-2">
@@ -380,6 +538,9 @@ export default function ChatCanvas({
         {/* Message bubbles */}
         {course?.messages?.map((msg) => {
           const isUser = msg.sender === "user";
+          const isSpeaking = isSpeakingId === msg.id;
+          const isSaved = savedToArchiveId === msg.id;
+
           return (
             <div
               key={msg.id}
@@ -427,17 +588,32 @@ export default function ChatCanvas({
                     )}
                   </div>
 
-                  <div className="flex items-center gap-1 text-[11px] opacity-70">
-                    <span>{msg.timestamp}</span>
+                  <div className="flex items-center gap-1.5 text-[11px] opacity-80">
+                    {!isUser && (
+                      <button
+                        onClick={() => handleSpeak(msg.id, msg.text)}
+                        className={`p-1.5 rounded-lg transition-colors cursor-pointer flex items-center gap-1 ${
+                          isSpeaking ? "bg-indigo-600 text-white" : "hover:bg-black/10 text-slate-500"
+                        }`}
+                        title={isSpeaking ? "Stop Voice Reader" : "Listen to Explanation (Audio)"}
+                      >
+                        <span className="material-symbols-outlined text-xs">
+                          {isSpeaking ? "volume_off" : "volume_up"}
+                        </span>
+                      </button>
+                    )}
+
                     <button
                       onClick={() => handleCopyText(msg.id, msg.text)}
-                      className="p-1 rounded hover:bg-black/10 transition-colors ml-1 cursor-pointer"
-                      title="Copy text"
+                      className="p-1.5 rounded-lg hover:bg-black/10 transition-colors cursor-pointer"
+                      title="Copy full text"
                     >
                       <span className="material-symbols-outlined text-xs">
                         {copiedMessageId === msg.id ? "check" : "content_copy"}
                       </span>
                     </button>
+
+                    <span>{msg.timestamp}</span>
                   </div>
                 </div>
 
@@ -450,33 +626,97 @@ export default function ChatCanvas({
                   <div>
                     {renderMessageContent(msg.text, msg.citations)}
 
-                    {/* Quick Active Recall Action after AI Response */}
-                    <div className="mt-4 pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <button
-                          onClick={onOpenQuiz}
-                          className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-heading font-bold hover:scale-102 transition-all cursor-pointer shadow-xs"
-                          title="Practice 3 MCQs on this concept"
-                        >
-                          <span className="material-symbols-outlined text-sm text-emerald-500">quiz</span>
-                          <span>Test Concept (Quiz)</span>
-                        </button>
-
-                        <button
-                          onClick={onOpenFormulas}
-                          className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 text-xs font-heading font-bold hover:scale-102 transition-all cursor-pointer shadow-xs"
-                          title="Quick Formula Sheet"
-                        >
-                          <span className="material-symbols-outlined text-sm text-indigo-500">functions</span>
-                          <span>Formula Sheet</span>
-                        </button>
+                    {/* ═══ PEDAGOGICAL STUDENT ACTION & MASTERY DOCK ═══ */}
+                    <div className="mt-4 pt-3.5 border-t border-[var(--border)] space-y-2.5">
+                      <div className="text-[10px] font-heading font-extrabold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                        <span className="material-symbols-outlined text-xs text-indigo-500">
+                          psychology
+                        </span>
+                        <span>Student Mastery Actions:</span>
                       </div>
 
-                      {msg.citations && msg.citations.length > 0 && (
-                        <span className="text-[11px] text-slate-500 font-mono">
-                          {msg.citations.length} NCERT Pages Cited
-                        </span>
-                      )}
+                      <div className="flex flex-wrap items-center gap-2">
+                        {/* 1. Explain Simpler (ELI10) */}
+                        <button
+                          onClick={() =>
+                            onSendMessage(
+                              `Explain this in simple terms with a real-life analogy (Class 10 level): "${msg.text.slice(0, 80)}..."`,
+                              "eli10"
+                            )
+                          }
+                          className="px-2.5 py-1.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-[11px] font-heading font-bold hover:scale-102 transition-all cursor-pointer shadow-2xs flex items-center gap-1"
+                          title="Break down this concept with an intuitive everyday analogy"
+                        >
+                          <span>🐣</span>
+                          <span>Explain Simpler</span>
+                        </button>
+
+                        {/* 2. Step-by-Step Derivation */}
+                        <button
+                          onClick={() =>
+                            onSendMessage(
+                              `Provide the complete step-by-step mathematical derivation and proof for: "${msg.text.slice(0, 80)}..."`,
+                              "cbse"
+                            )
+                          }
+                          className="px-2.5 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 text-[11px] font-heading font-bold hover:scale-102 transition-all cursor-pointer shadow-2xs flex items-center gap-1"
+                          title="Show step-by-step mathematical proof or chemical mechanism"
+                        >
+                          <span>🔬</span>
+                          <span>Derive Step-by-Step</span>
+                        </button>
+
+                        {/* 3. Solved Board Numerical */}
+                        <button
+                          onClick={() =>
+                            onSendMessage(
+                              `Give me a standard 3-Mark solved Board Exam numerical problem based on this concept with step-by-step formula substitution.`,
+                              "cbse"
+                            )
+                          }
+                          className="px-2.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-[11px] font-heading font-bold hover:scale-102 transition-all cursor-pointer shadow-2xs flex items-center gap-1"
+                          title="Practice a standard 3-mark CBSE board numerical"
+                        >
+                          <span>🧮</span>
+                          <span>Solve 3M Numerical</span>
+                        </button>
+
+                        {/* 4. PYQs Button */}
+                        <button
+                          onClick={onOpenPyqs}
+                          className="px-2.5 py-1.5 rounded-xl bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800 text-[11px] font-heading font-bold hover:scale-102 transition-all cursor-pointer shadow-2xs flex items-center gap-1"
+                          title="Open 10-Year Past Year Questions (PYQs)"
+                        >
+                          <span>📝</span>
+                          <span>Past Exam PYQ</span>
+                        </button>
+
+                        {/* 5. 1-Min Quiz */}
+                        <button
+                          onClick={onOpenQuiz}
+                          className="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-[11px] font-heading font-bold hover:scale-102 transition-all cursor-pointer shadow-2xs flex items-center gap-1"
+                          title="Test your retention with 3 quick MCQs"
+                        >
+                          <span>⚡</span>
+                          <span>1-Min Quiz</span>
+                        </button>
+
+                        {/* 6. Save to Revision Bank */}
+                        <button
+                          onClick={() => handleSaveToArchive(msg.id)}
+                          className={`px-2.5 py-1.5 rounded-xl border text-[11px] font-heading font-bold hover:scale-102 transition-all cursor-pointer shadow-2xs flex items-center gap-1 ml-auto ${
+                            isSaved
+                              ? "bg-emerald-600 text-white border-emerald-600"
+                              : "bg-[var(--surface-soft)] text-slate-700 dark:text-slate-300 border-[var(--border)]"
+                          }`}
+                          title="Save this answer into your Revision Bank"
+                        >
+                          <span className="material-symbols-outlined text-xs">
+                            {isSaved ? "check_circle" : "bookmark"}
+                          </span>
+                          <span>{isSaved ? "Saved to Revision!" : "Save Note"}</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -500,7 +740,7 @@ export default function ChatCanvas({
                 <div className="w-2 h-2 rounded-full bg-indigo-600 animate-bounce [animation-delay:0.4s]" />
               </div>
               <span className="text-xs font-medium text-slate-500">
-                Retrieving NCERT passages & preparing grounded explanation...
+                Retrieving NCERT passages & applying 4-Step Pedagogical Framework...
               </span>
             </div>
           </div>
@@ -509,8 +749,40 @@ export default function ChatCanvas({
         <div ref={messagesEndRef} />
       </div>
 
-      {/* 10. Floating Prompt Suggestions & Chat Input Box */}
-      <div className="p-4 border-t border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md">
+      {/* 10. Floating High-Yield Prompt Suggestions & Chat Input Box */}
+      <div className="p-4 border-t border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md relative">
+        {/* Math & Science Symbols Popover */}
+        {showMathSymbols && (
+          <div
+            ref={mathSymbolsRef}
+            className="absolute bottom-24 left-4 p-3 rounded-2xl bg-[var(--surface)] border-2 border-indigo-400/80 shadow-2xl z-50 animate-entrance max-w-sm"
+          >
+            <div className="flex items-center justify-between pb-2 mb-2 border-b border-[var(--border)]">
+              <span className="font-heading font-extrabold text-xs text-[var(--ink)]">
+                Math & Science Symbols
+              </span>
+              <button
+                onClick={() => setShowMathSymbols(false)}
+                className="text-slate-400 hover:text-[var(--ink)] cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-sm">close</span>
+              </button>
+            </div>
+            <div className="grid grid-cols-6 gap-1.5">
+              {mathSymbols.map((sym, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => insertMathSymbol(sym)}
+                  className="h-9 rounded-xl bg-[var(--surface-soft)] hover:bg-indigo-600 hover:text-white border border-[var(--border)] font-mono text-sm font-bold flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                >
+                  {sym}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Quick Question Chips */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2.5 mb-2 scrollbar-none">
           <span className="text-[11px] font-heading font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1 shrink-0">
@@ -520,7 +792,7 @@ export default function ChatCanvas({
           {suggestions.map((sugg, idx) => (
             <button
               key={idx}
-              onClick={() => onSendMessage(sugg.query)}
+              onClick={() => onSendMessage(sugg.query, aiMode)}
               className="px-3 py-1.5 rounded-xl text-xs font-heading font-semibold bg-[var(--surface-soft)] hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 border border-[var(--border)] hover:border-indigo-300 transition-all shrink-0 cursor-pointer flex items-center gap-1.5 shadow-2xs hover:scale-102"
               title={sugg.query}
             >
@@ -537,13 +809,24 @@ export default function ChatCanvas({
           onSubmit={handleSubmit}
           className="flex items-end gap-2 bg-[var(--surface-soft)] border border-[var(--border)] rounded-2xl p-2 focus-within:ring-2 focus-within:ring-indigo-500 focus-within:border-transparent transition-all shadow-inner"
         >
+          {/* Math Symbols Trigger */}
+          <button
+            type="button"
+            onClick={() => setShowMathSymbols(!showMathSymbols)}
+            className="p-2 rounded-xl text-indigo-600 dark:text-indigo-400 hover:bg-[var(--surface)] transition-colors cursor-pointer"
+            title="Insert Math / Science Symbols (π, θ, ∫, Σ, Δ, λ...)"
+          >
+            <span className="material-symbols-outlined text-xl">functions</span>
+          </button>
+
+          {/* Formulas Modal Trigger */}
           <button
             type="button"
             onClick={onOpenFormulas}
-            className="p-2 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-[var(--surface)] transition-colors cursor-pointer"
-            title="Insert Formula or Law"
+            className="hidden sm:block p-2 rounded-xl text-slate-400 hover:text-indigo-600 hover:bg-[var(--surface)] transition-colors cursor-pointer"
+            title="Open Formula Cheat Sheet"
           >
-            <span className="material-symbols-outlined text-xl">functions</span>
+            <span className="material-symbols-outlined text-xl">menu_book</span>
           </button>
 
           <textarea

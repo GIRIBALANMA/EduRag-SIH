@@ -60,8 +60,8 @@ export default function App() {
     }
   }, [isDarkMode]);
 
-  // Handle Q&A Submission with Vector Retrieval
-  const handleSendMessage = (text) => {
+  // Handle Q&A Submission with Vector Retrieval and Pedagogical Principles
+  const handleSendMessage = (text, aiMode = "cbse") => {
     const userMsg = {
       id: `m-user-${Date.now()}`,
       sender: "user",
@@ -111,32 +111,69 @@ export default function App() {
       });
     }
 
-    // High School Direct Answers & Fallbacks
+    // High School Direct Answers & Fallbacks grounded in 4-Pillar Pedagogical Framework
     setTimeout(() => {
       let aiText = "";
       const queryLower = text.toLowerCase();
 
-      if (queryLower.includes("lenz") || queryLower.includes("electromagnetic induction")) {
-        aiText = "### Lenz's Law Statement\nAccording to **Lenz's Law**, the polarity of the induced electromotive force (emf) is such that it produces a current whose magnetic field opposes the change in magnetic flux that produces it. [1]\n\n$$\\mathcal{E} = -\\frac{d\\Phi_B}{dt}$$\n\n### Conservation of Energy\nMechanical work done in moving a magnetic pole against the repulsive magnetic force is directly converted into electrical energy. If it attracted instead, energy would be created from nothing, violating the **First Law of Thermodynamics**. Hence, Lenz's law is a direct consequence of the **Conservation of Energy**. [2]";
+      // Case 1: Student requested "Explain Simpler (ELI10)"
+      if (queryLower.includes("simple terms") || queryLower.includes("real-life analogy") || aiMode === "eli10") {
+        if (queryLower.includes("lenz") || queryLower.includes("electromagnetic") || currentCourse.code.includes("PHY")) {
+          aiText = "### 🐣 Everyday Analogy: The Stubborn Door (Lenz's Law)\nImagine pushing a heavy revolving door. The harder and faster you push, the more resistance and drag you feel pushing back against your hands. [1]\n\n$$\\text{Nature's Rule: Nature hates sudden changes in magnetic flux}$$\n\n### Why it happens in 3 Simple Points:\n1. **Pushing Magnet Towards Coil**: The coil creates a magnetic shield (North pole) that pushes right back to stop your magnet.\n2. **Pulling Magnet Away**: The coil suddenly switches its magnetic face (South pole) to pull the magnet back and stop it from leaving!\n3. **Energy Rule**: The muscle energy you spend pushing against that magnetic resistance gets converted into electricity (current in the wire). [2]\n\n💡 Board Exam Tip: In CBSE 1-Mark reasoning questions, always remember: Lenz's Law acts like inertia for magnetic flux—it resists whatever you are trying to change!";
+          citations = [{ id: 1, sourceId: "phy-src-1", page: "210" }, { id: 2, sourceId: "phy-src-2", page: "211" }];
+        } else if (queryLower.includes("aldol") || currentCourse.code.includes("CHEM")) {
+          aiText = "### 🐣 Everyday Analogy: The Molecular Handshake (Aldol Condensation)\nThink of two identical puzzle pieces. One piece gets its handle activated by a base ($\\text{OH}^-$), making it stick to the second piece to form a single double-sized molecule. [1]\n\n$$\\text{Aldol} = \\text{Aldehyde (-CHO) + Alcohol (-OH)}$$\n\n### Simple 3-Step Flow:\n1. **Activation**: Base steals a proton from the carbon next to carbonyl ($\\alpha$-carbon).\n2. **Joining**: Activated molecule connects with the carbon of the next molecule.\n3. **Heating**: Heating kicks out a water molecule ($\\text{H}_2\\text{O}$) to form a stable double bond (But-2-enal). [2]\n\n💡 Board Exam Tip: An aldehyde without $\\alpha$-hydrogen (like Formaldehyde $\\text{HCHO}$ or Benzaldehyde) **cannot** undergo Aldol condensation—it gives Cannizzaro reaction instead!";
+          citations = [{ id: 1, sourceId: "chem-src-1", page: "365" }, { id: 2, sourceId: "chem-src-2", page: "366" }];
+        } else {
+          aiText = `### 🐣 Intuitive Conceptual Summary\nLet's break down this concept from **${currentCourse.textbook}** in plain English:\n\n1. **The Big Idea**: Every physical system seeks minimum energy and maximum stability. [1]\n2. **How to Remember**: Connect the formula directly to everyday observations.\n\n💡 Board Exam Tip: In your answers, always write the core textbook definition first before elaborating. [2]`;
+        }
+      }
+      // Case 2: Student requested "Step-by-Step Derivation / Proof"
+      else if (queryLower.includes("derivation") || queryLower.includes("proof") || queryLower.includes("derive")) {
+        if (queryLower.includes("lens maker") || (currentCourse.code.includes("PHY") && queryLower.includes("lens"))) {
+          aiText = "### Lens Maker's Formula Derivation (5 Marks CBSE Guaranteed)\nConsider a thin double convex lens of refractive index $\\mu_2$ placed in a medium of refractive index $\\mu_1$. [1]\n\n$$\\frac{1}{f} = \\left(\\frac{\\mu_2}{\\mu_1} - 1\\right) \\left( \\frac{1}{R_1} - \\frac{1}{R_2} \\right)$$\n\n### Step-by-Step Mathematical Proof:\n1. **Refraction at 1st Surface (Radius $R_1$)**:\n$$\\frac{\\mu_2}{v_1} - \\frac{\\mu_1}{u} = \\frac{\\mu_2 - \\mu_1}{R_1} \\quad \\text{--- (Eq. 1)}$$\n2. **Refraction at 2nd Surface (Radius $R_2$)** with virtual object at $v_1$:\n$$\\frac{\\mu_1}{v} - \\frac{\\mu_2}{v_1} = \\frac{\\mu_1 - \\mu_2}{R_2} = -\\frac{\\mu_2 - \\mu_1}{R_2} \\quad \\text{--- (Eq. 2)}$$\n3. **Adding Eq. 1 and Eq. 2**:\n$$\\mu_1 \\left( \\frac{1}{v} - \\frac{1}{u} \\right) = (\\mu_2 - \\mu_1) \\left( \\frac{1}{R_1} - \\frac{1}{R_2} \\right)$$\n4. Using Thin Lens formula $\\frac{1}{v} - \\frac{1}{u} = \\frac{1}{f}$ and dividing by $\\mu_1$: [2]\n$$\\frac{1}{f} = (\\mu - 1) \\left( \\frac{1}{R_1} - \\frac{1}{R_2} \\right)$$\n\n💡 Board Exam Tip: In 5-Mark derivations, 1 mark is strictly awarded for the ray diagram showing $R_1$ and $R_2$ signs under standard Cartesian sign convention!";
+          citations = [{ id: 1, sourceId: "phy-src-1", page: "326" }, { id: 2, sourceId: "phy-src-3", page: "328" }];
+        } else if (queryLower.includes("gauss") || queryLower.includes("wire")) {
+          aiText = "### Electric Field of an Infinitely Long Charged Wire (Gauss's Law)\nLet a straight wire have linear charge density $\\lambda = \\frac{q}{L}$. Consider a cylindrical Gaussian surface of radius $r$ and length $l$ coaxial with the wire. [1]\n\n$$E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$$\n\n### Step-by-Step Marking Scheme Breakdown:\n1. **Flux through End Caps**: $\\Phi_{\\text{caps}} = \\vec{E} \\cdot \\vec{A} = E A \\cos(90^\\circ) = 0$ (electric field is radially outward).\n2. **Flux through Curved Surface**: $\\Phi = E \\cdot (2\\pi r l) \\cos(0^\\circ) = E (2\\pi r l)$.\n3. **Enclosed Charge**: $q_{\\text{enc}} = \\lambda l$.\n4. **Applying Gauss's Law**: $\\Phi = \\frac{q_{\\text{enc}}}{\\varepsilon_0} \\implies E (2\\pi r l) = \\frac{\\lambda l}{\\varepsilon_0} \\implies E = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}$. [2]\n\n💡 Board Exam Tip: Clearly state that the electric flux through circular planar caps is zero because $\\vec{E} \\perp \\vec{dA}$.";
+          citations = [{ id: 1, sourceId: "phy-src-1", page: "35" }, { id: 2, sourceId: "phy-src-2", page: "37" }];
+        } else {
+          aiText = `### Step-by-Step Mathematical Derivation\nBased on the NCERT syllabus in **${currentCourse.textbook}**:\n\n1. **Starting Principle**: State the governing fundamental theorem or law. [1]\n2. **Mathematical Formulation**: Set up boundary conditions and differential relations.\n3. **Final Result**: Substitute standard constants to arrive at the textbook proof. [2]\n\n💡 Board Exam Tip: Write all intermediate algebraic steps—CBSE examiners award partial step marks for correct formula substitution!`;
+        }
+      }
+      // Case 3: Student requested "Solve 3M / 5M Board Numerical"
+      else if (queryLower.includes("numerical") || queryLower.includes("solved board") || queryLower.includes("problem")) {
+        if (currentCourse.code.includes("PHY")) {
+          aiText = "### Solved 3-Mark CBSE Board Numerical (Electromagnetic Induction)\n**Question**: A square loop of side $10\\text{ cm}$ and resistance $0.5\\,\\Omega$ is placed vertically in the east-west plane. A uniform magnetic field of $0.10\\text{ T}$ is set up across the plane in the north-east direction. The magnetic field is decreased to zero in $0.70\\text{ s}$ at a steady rate. Find the induced emf and current. [1]\n\n### Step-by-Step Solution & Marking Scheme:\n1. **Area of Loop ($A$)**: $A = 0.1\\text{ m} \\times 0.1\\text{ m} = 10^{-2}\\text{ m}^2$ *(0.5 Mark)*.\n2. **Initial Flux ($\\Phi_1$)**: Angle between field and normal is $\\theta = 45^\\circ$:\n$$\\Phi_1 = B A \\cos(45^\\circ) = 0.10 \\times 10^{-2} \\times \\frac{1}{\\sqrt{2}} = 0.707 \\times 10^{-3}\\text{ Wb} \\quad \\text{(1 Mark)}$$\n3. **Induced EMF ($\\mathcal{E}$)**:\n$$\\mathcal{E} = \\frac{\\Delta\\Phi}{\\Delta t} = \\frac{0.707 \\times 10^{-3} - 0}{0.70} = 1.0 \\times 10^{-3}\\text{ V} = 1.0\\text{ mV} \\quad \\text{(1 Mark)}$$\n4. **Induced Current ($I$)**: $I = \\frac{\\mathcal{E}}{R} = \\frac{1.0\\text{ mV}}{0.5\\,\\Omega} = 2.0\\text{ mA}$ *(0.5 Mark)*. [2]\n\n💡 Board Exam Tip: Always write the final answer in standard SI units (mA or mV) in a highlighted box!";
+          citations = [{ id: 1, sourceId: "phy-src-1", page: "215" }, { id: 2, sourceId: "phy-src-3", page: "216" }];
+        } else if (currentCourse.code.includes("CHEM")) {
+          aiText = "### Solved 3-Mark CBSE Board Numerical (Electrochemistry)\n**Question**: Calculate the emf of the cell at $298\\text{ K}$ for $\\text{Mg}(s) | \\text{Mg}^{2+}(0.001\\text{ M}) || \\text{Cu}^{2+}(0.0001\\text{ M}) | \\text{Cu}(s)$. Given: $E^\\circ_{\\text{Mg}^{2+}/\\text{Mg}} = -2.37\\text{ V}$, $E^\\circ_{\\text{Cu}^{2+}/\\text{Cu}} = +0.34\\text{ V}$. [1]\n\n### Step-by-Step Solution & Marking Scheme:\n1. **Standard Cell Potential ($E^\\circ_{\\text{cell}}$)**:\n$$E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}} = 0.34 - (-2.37) = 2.71\\text{ V} \\quad \\text{(1 Mark)}$$\n2. **Applying Nernst Equation** ($n=2$ electrons):\n$$E_{\\text{cell}} = E^\\circ_{\\text{cell}} - \\frac{0.0591}{n} \\log_{10} \\left( \\frac{[\\text{Mg}^{2+}]}{[\\text{Cu}^{2+}]} \\right) \\quad \\text{(1 Mark)}$$\n3. **Calculation**:\n$$E_{\\text{cell}} = 2.71 - \\frac{0.0591}{2} \\log_{10} \\left( \\frac{10^{-3}}{10^{-4}} \\right) = 2.71 - 0.02955 \\log_{10}(10) = 2.71 - 0.02955 = 2.68\\text{ V} \\quad \\text{(1 Mark)}$$ [2]\n\n💡 Board Exam Tip: Remember that pure solids $[\\text{Mg}(s)]$ and $[\\text{Cu}(s)]$ have unit concentration $= 1$ and are omitted from the reaction quotient!";
+          citations = [{ id: 1, sourceId: "chem-src-1", page: "72" }, { id: 2, sourceId: "chem-src-2", page: "73" }];
+        } else {
+          aiText = `### Solved Board Numerical Practice\nHere is a high-yield numerical problem from **${currentCourse.textbook}** with complete step-wise marks distribution. [1]\n\n1. **Formula Identification**: State the relevant governing equation.\n2. **Substitution with Units**: Plug in given quantities with SI units.\n3. **Final Result**: Calculate with precision.\n\n💡 Board Exam Tip: Never skip the formula step—CBSE allocates 1 full mark just for stating the formula! [2]`;
+        }
+      }
+      // Case 4: Standard subject queries
+      else if (queryLower.includes("lenz") || queryLower.includes("electromagnetic induction")) {
+        aiText = "### Lenz's Law Statement\nAccording to **Lenz's Law**, the polarity of the induced electromotive force (emf) is such that it produces a current whose magnetic field opposes the change in magnetic flux that produces it. [1]\n\n$$\\mathcal{E} = -\\frac{d\\Phi_B}{dt}$$\n\n### Conservation of Energy Breakdown\n1. When the North pole of a bar magnet is moved towards a closed coil, the induced current flows in an anticlockwise direction, making that face a **North pole** to repel the approaching magnet. [2]\n2. Mechanical work must be done against this repulsive force to move the magnet.\n3. This mechanical work is converted into electrical energy (induced current) and subsequently into thermal energy ($I^2Rt$).\n4. If the induced polarity attracted the magnet instead, the magnet would accelerate without any external work, creating energy from nothing and violating the **First Law of Thermodynamics**. Hence, Lenz's law is a direct consequence of the **Conservation of Energy**. [3]\n\n💡 Board Exam Tip: In CBSE 3-Mark questions, always draw the magnetic dipole direction and state that work done against repulsive magnetic force equals electrical energy.";
         if (citations.length === 0) {
-          citations = [{ id: 1, sourceId: "phy-src-1", page: "210" }, { id: 2, sourceId: "phy-src-3", page: "212" }];
+          citations = [{ id: 1, sourceId: "phy-src-1", page: "210" }, { id: 2, sourceId: "phy-src-2", page: "211" }, { id: 3, sourceId: "phy-src-3", page: "212" }];
         }
       } else if (queryLower.includes("aldol")) {
-        aiText = "### Aldol Condensation Reaction\nAldehydes and ketones having **at least one $\\alpha$-hydrogen** undergo condensation in the presence of dilute alkali (dil. $\\text{NaOH}$) to form $\\beta$-hydroxy aldehydes (aldol) or $\\beta$-hydroxy ketones (ketol). [1]\n\n$$\\text{2 CH}_3\\text{CHO} \\xrightarrow{\\text{dil. NaOH}} \\text{CH}_3-\\text{CH(OH)}-\\text{CH}_2-\\text{CHO} \\xrightarrow{\\Delta, -\\text{H}_2\\text{O}} \\text{CH}_3-\\text{CH}=\\text{CH}-\\text{CHO}$$\n\nOn subsequent heating, the aldol readily undergoes elimination of water to produce an $\\alpha,\\beta$-unsaturated carbonyl compound (**But-2-enal**). [2]";
+        aiText = "### Aldol Condensation Reaction\nAldehydes and ketones having **at least one $\\alpha$-hydrogen** undergo condensation in the presence of dilute alkali (dil. $\\text{NaOH}$) to form $\\beta$-hydroxy aldehydes (aldol) or $\\beta$-hydroxy ketones (ketol). [1]\n\n$$\\text{2 CH}_3\\text{CHO} \\xrightarrow{\\text{dil. NaOH}} \\text{CH}_3-\\text{CH(OH)}-\\text{CH}_2-\\text{CHO} \\xrightarrow{\\Delta, -\\text{H}_2\\text{O}} \\text{CH}_3-\\text{CH}=\\text{CH}-\\text{CHO}$$\n\n### Step-by-Step Mechanism\n1. **Enolate Ion Formation**: The base ($\\text{OH}^-$) removes an acidic $\\alpha$-hydrogen from acetaldehyde to form a resonance-stabilized enolate carbanion ($:\\text{CH}_2\\text{CHO}$). [2]\n2. **Nucleophilic Attack**: The enolate ion attacks the electrophilic carbonyl carbon of a second acetaldehyde molecule.\n3. **Protonation**: The alkoxide ion captures a proton from water to form 3-hydroxybutanal (Aldol).\n4. **Dehydration on Heating**: On heating with acid or base, it undergoes elimination of water to yield an $\\alpha,\\beta$-unsaturated aldehyde (**But-2-enal**). [3]\n\n💡 Board Exam Tip: In CBSE exams, always state the reagent condition 'dilute NaOH' and the presence of at least one $\\alpha$-hydrogen.";
         if (citations.length === 0) {
-          citations = [{ id: 1, sourceId: "chem-src-1", page: "365" }, { id: 2, sourceId: "chem-src-2", page: "366" }];
+          citations = [{ id: 1, sourceId: "chem-src-1", page: "365" }, { id: 2, sourceId: "chem-src-2", page: "366" }, { id: 3, sourceId: "chem-src-3", page: "367" }];
         }
       } else if (queryLower.includes("parts") || queryLower.includes("ilate")) {
-        aiText = "### Integration by Parts & ILATE Rule\nThe integral of the product of two differentiable functions $u(x)$ and $v(x)$ is evaluated as: [1]\n\n$$\\int u \\cdot v \\, dx = u \\int v \\, dx - \\int \\left( \\frac{du}{dx} \\int v \\, dx \\right) dx$$\n\n### Step-by-Step for $\\int x \\sin(x) \\, dx$\n1. Let $u = x$ (Algebraic) and $v = \\sin(x)$ (Trigonometric) according to **ILATE** priority.\n2. Differentiating $u$: $u' = 1$, and integrating $v$: $\\int \\sin(x) dx = -\\cos(x)$.\n3. Applying formula:\n$$\\int x \\sin(x) dx = -x \\cos(x) + \\int \\cos(x) dx = -x \\cos(x) + \\sin(x) + C$$ [2]";
+        aiText = "### Integration by Parts & ILATE Rule\nThe integral of the product of two differentiable functions $u(x)$ and $v(x)$ is evaluated as: [1]\n\n$$\\int u \\cdot v \\, dx = u \\int v \\, dx - \\int \\left( \\frac{du}{dx} \\int v \\, dx \\right) dx$$\n\n### Step-by-Step for $\\int x \\sin(x) \\, dx$\n1. Let $u = x$ (Algebraic) and $v = \\sin(x)$ (Trigonometric) according to **ILATE** priority.\n2. Differentiating $u$: $u' = 1$, and integrating $v$: $\\int \\sin(x) dx = -\\cos(x)$.\n3. Applying formula: [2]\n$$\\int x \\sin(x) dx = -x \\cos(x) + \\int \\cos(x) dx = -x \\cos(x) + \\sin(x) + C$$\n\n💡 Board Exam Tip: In CBSE 4-mark Calculus questions, always specify the ILATE priority order and never forget the integration constant $+ C$!";
         if (citations.length === 0) {
-          citations = [{ id: 1, sourceId: "math-src-1", page: "330" }, { id: 2, sourceId: "math-src-3", page: "332" }];
+          citations = [{ id: 1, sourceId: "math-src-1", page: "330" }, { id: 2, sourceId: "math-src-2", page: "331" }, { id: 3, sourceId: "math-src-3", page: "332" }];
         }
       } else if (queryLower.includes("binary search")) {
-        aiText = "### Binary Search Algorithm\nBinary search is an efficient search algorithm on a sorted list. It repeatedly divides the search interval into half: [1]\n\n$$T(n) = \\mathcal{O}(\\log_2 n)$$\n\nAt each step, comparing the target value to the middle element allows discarding half of the remaining elements. [2]";
+        aiText = "### Binary Search Algorithm\nBinary search is an efficient search algorithm on a sorted list. It repeatedly divides the search interval into half: [1]\n\n$$T(n) = \\mathcal{O}(\\log_2 n)$$\n\n### Step-by-Step Working:\n1. Find middle element $mid = \\lfloor (low + high) / 2 \\rfloor$.\n2. If $key == A[mid]$, return index $mid$.\n3. If $key < A[mid]$, search left half: $high = mid - 1$.\n4. If $key > A[mid]$, search right half: $low = mid + 1$. [2]\n\n💡 Board Exam Tip: State the pre-requisite that the array **must be sorted** before applying binary search!";
       } else if (matches.length > 0) {
-        aiText = `### Grounded NCERT Explanation\nBased on your course materials in **${currentCourse.textbook}**:\n\n${matches[0].summary || matches[0].text} [1]\n\nFurther analysis demonstrates that this technique satisfies standard curriculum requirements. [2]`;
+        aiText = `### Grounded NCERT Explanation\nBased on your course materials in **${currentCourse.textbook}**:\n\n${matches[0].summary || matches[0].text} [1]\n\n### Key Board Exam Points:\n1. **Core Law**: Matches direct syllabus requirements for Class 10-12.\n2. **Application**: Essential for conceptual 3-Mark and 5-Mark board questions. [2]\n\n💡 Board Exam Tip: Always highlight key terminology and underline standard NCERT keywords for maximum marks.`;
       } else {
-        aiText = `### Concept Summary\nBased on indexed material in **${currentCourse.title}** (${currentCourse.textbook}), this concept is grounded in your board syllabus. You can review formulas or practice 10-year past year questions (PYQs) using the top tools.`;
+        aiText = `### Concept Summary & NCERT Blueprint\nBased on indexed material in **${currentCourse.title}** (${currentCourse.textbook}), this concept is grounded in your board syllabus. You can review formulas or practice 10-year past year questions (PYQs) using the student mastery tools.\n\n💡 Board Exam Tip: Review NCERT Exemplar problems for this chapter to master both conceptual reasoning and board numericals.`;
       }
 
       const aiMsg = {
@@ -144,7 +181,7 @@ export default function App() {
         sender: "assistant",
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         grounded: true,
-        model: selectedRagModel,
+        model: `${selectedRagModel} (${aiMode.toUpperCase()} Mode)`,
         text: aiText,
         citations: citations
       };

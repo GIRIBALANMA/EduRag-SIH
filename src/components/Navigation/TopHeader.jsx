@@ -5,16 +5,9 @@ export default function TopHeader({
   currentCourse,
   courses,
   onSelectCourse,
-  onToggleGraphView,
-  isGraphViewOpen,
-  onOpenRagTester,
   onOpenFormulas,
   onOpenPyqs,
   onOpenQuiz,
-  selectedRagModel,
-  onSelectRagModel,
-  isSentenceDesignerEnabled = true,
-  onToggleSentenceDesigner,
   onToggleMobileNav,
   onToggleSourceRail,
   isSourceRailOpen = true,
@@ -22,218 +15,212 @@ export default function TopHeader({
 }) {
   const [showVerificationPopover, setShowVerificationPopover] = useState(false);
   const [showExamModal, setShowExamModal] = useState(false);
-  const [activeGradeFilter, setActiveGradeFilter] = useState("all");
+  const [showSubjectMenu, setShowSubjectMenu] = useState(false);
   const popoverRef = useRef(null);
+  const subjectMenuRef = useRef(null);
 
-  // Close popover when clicking outside
+  // Close popovers when clicking outside
   useEffect(() => {
     function handleClickOutside(event) {
       if (popoverRef.current && !popoverRef.current.contains(event.target)) {
         setShowVerificationPopover(false);
       }
+      if (subjectMenuRef.current && !subjectMenuRef.current.contains(event.target)) {
+        setShowSubjectMenu(false);
+      }
     }
-    if (showVerificationPopover) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
+    document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [showVerificationPopover]);
-
-  const filteredCourses = activeGradeFilter === "all"
-    ? courses
-    : courses.filter((c) => c.grade === activeGradeFilter || (c.gradeLabel && c.gradeLabel.includes(activeGradeFilter)));
+  }, []);
 
   const primaryExam = EXAM_COUNTDOWNS[0];
 
+  const getSubjectColor = (color) => {
+    switch (color) {
+      case "physics":
+        return { bg: "bg-sky-500", text: "text-sky-500", soft: "bg-sky-50 dark:bg-sky-950/60", border: "border-sky-200 dark:border-sky-800" };
+      case "chemistry":
+        return { bg: "bg-emerald-500", text: "text-emerald-500", soft: "bg-emerald-50 dark:bg-emerald-950/60", border: "border-emerald-200 dark:border-emerald-800" };
+      case "maths":
+        return { bg: "bg-purple-500", text: "text-purple-500", soft: "bg-purple-50 dark:bg-purple-950/60", border: "border-purple-200 dark:border-purple-800" };
+      case "biology":
+        return { bg: "bg-rose-500", text: "text-rose-500", soft: "bg-rose-50 dark:bg-rose-950/60", border: "border-rose-200 dark:border-rose-800" };
+      default:
+        return { bg: "bg-amber-500", text: "text-amber-500", soft: "bg-amber-50 dark:bg-amber-950/60", border: "border-amber-200 dark:border-amber-800" };
+    }
+  };
+
+  const activeColor = getSubjectColor(currentCourse?.subjectColor);
+
   return (
     <header
-      className="fixed top-0 left-[var(--sidebar-width)] right-0 h-[var(--header-height)] bg-[var(--surface)]/90 backdrop-blur-md border-b border-[var(--border)] z-40 flex items-center justify-between px-5 transition-colors duration-200"
+      className="fixed top-0 left-[var(--sidebar-width)] right-0 h-[var(--header-height)] bg-[var(--surface)]/90 backdrop-blur-md border-b border-[var(--border)] z-40 flex items-center justify-between px-6 transition-all duration-200"
       aria-label="Workspace Header Controls"
     >
-      {/* Left: Grade Level Selector & Subject Switcher */}
+      {/* ─── LEFT ZONE: Subject Switcher ─── */}
       <div className="flex items-center gap-3 min-w-0">
-        {/* Mobile Nav Toggle */}
         <button
           onClick={onToggleMobileNav}
-          className="md:hidden p-2 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition-colors"
+          className="md:hidden p-2 rounded-xl text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition-colors cursor-pointer"
           aria-label="Open Navigation Drawer"
         >
           <span className="material-symbols-outlined text-2xl">menu</span>
         </button>
 
-        {/* Grade Filter Pills (10th / 11th / 12th / All) */}
-        <div className="hidden md:flex items-center bg-[var(--surface-soft)] p-1 rounded-xl border border-[var(--border)]">
+        {/* Unified Subject Dropdown Trigger */}
+        <div className="relative" ref={subjectMenuRef}>
           <button
-            onClick={() => setActiveGradeFilter("all")}
-            className={`px-2.5 py-1 rounded-lg text-xs font-heading font-semibold transition-all cursor-pointer ${
-              activeGradeFilter === "all"
-                ? "bg-[var(--surface)] text-[var(--ink)] shadow-xs border border-[var(--border)]"
-                : "text-[var(--muted)] hover:text-[var(--ink)]"
-            }`}
+            onClick={() => setShowSubjectMenu(!showSubjectMenu)}
+            className="flex items-center gap-2.5 px-3 py-1.5 rounded-2xl bg-[var(--surface-soft)] hover:bg-[var(--border)]/60 border border-[var(--border)] transition-all cursor-pointer shadow-xs group"
           >
-            All Grades
-          </button>
-          <button
-            onClick={() => setActiveGradeFilter("12")}
-            className={`px-2.5 py-1 rounded-lg text-xs font-heading font-semibold transition-all cursor-pointer ${
-              activeGradeFilter === "12"
-                ? "bg-rose-500 text-white shadow-xs"
-                : "text-[var(--muted)] hover:text-[var(--ink)]"
-            }`}
-          >
-            Class 12th
-          </button>
-          <button
-            onClick={() => setActiveGradeFilter("10")}
-            className={`px-2.5 py-1 rounded-lg text-xs font-heading font-semibold transition-all cursor-pointer ${
-              activeGradeFilter === "10"
-                ? "bg-sky-500 text-white shadow-xs"
-                : "text-[var(--muted)] hover:text-[var(--ink)]"
-            }`}
-          >
-            Class 10th
-          </button>
-        </div>
+            <div className={`w-7 h-7 rounded-xl ${activeColor.bg} text-white flex items-center justify-center font-bold shadow-sm shrink-0`}>
+              <span className="material-symbols-outlined text-base">
+                {currentCourse?.icon || "school"}
+              </span>
+            </div>
 
-        {/* Subject Selector Dropdown */}
-        <div className="flex items-center gap-2 min-w-0">
-          <div
-            className={`flex items-center justify-center w-8 h-8 rounded-lg text-white font-bold shrink-0 shadow-sm ${
-              currentCourse?.subjectColor === "physics"
-                ? "bg-sky-600"
-                : currentCourse?.subjectColor === "chemistry"
-                ? "bg-emerald-600"
-                : currentCourse?.subjectColor === "maths"
-                ? "bg-purple-600"
-                : currentCourse?.subjectColor === "biology"
-                ? "bg-rose-600"
-                : "bg-amber-600"
-            }`}
-          >
-            <span className="material-symbols-outlined text-lg">
-              {currentCourse?.icon || "school"}
+            <div className="text-left">
+              <div className="flex items-center gap-1.5">
+                <span className="font-heading font-bold text-xs text-[var(--ink)] tracking-tight">
+                  {currentCourse?.title || "Physics"}
+                </span>
+                <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
+                  {currentCourse?.gradeLabel || "Class 12th"}
+                </span>
+              </div>
+            </div>
+
+            <span className="material-symbols-outlined text-[var(--muted)] text-base group-hover:text-[var(--ink)] transition-transform duration-200">
+              {showSubjectMenu ? "expand_less" : "expand_more"}
             </span>
-          </div>
+          </button>
 
-          <div className="relative">
-            <select
-              value={currentCourse?.id || ""}
-              onChange={(e) => {
-                const found = courses.find((c) => c.id === e.target.value);
-                if (found) onSelectCourse(found);
-              }}
-              className="appearance-none bg-[var(--surface-soft)] hover:bg-[var(--surface-soft)]/80 text-[var(--ink)] font-heading text-xs font-bold py-1.5 pl-3 pr-8 rounded-xl border border-[var(--border)] cursor-pointer focus:outline-none focus:ring-2 focus:ring-[var(--accent)] transition-all shadow-xs"
-              aria-label="Select Active Subject"
-            >
-              {filteredCourses.map((course) => (
-                <option key={course.id} value={course.id}>
-                  {course.code} — {course.title} {course.gradeLabel ? `(${course.gradeLabel})` : ""}
-                </option>
-              ))}
-            </select>
-            <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--muted)] material-symbols-outlined text-base">
-              unfold_more
-            </span>
-          </div>
+          {/* Subject Dropdown Menu */}
+          {showSubjectMenu && (
+            <div className="absolute left-0 top-12 w-72 bg-[var(--surface)] border border-[var(--border)] rounded-2xl shadow-2xl p-2 z-50 animate-entrance">
+              <div className="px-3 py-2 text-[11px] font-heading font-bold text-[var(--muted)] uppercase tracking-wider">
+                Select NCERT Subject
+              </div>
+              <div className="space-y-1 max-h-72 overflow-y-auto">
+                {courses.map((course) => {
+                  const isSelected = course.id === currentCourse?.id;
+                  const cColor = getSubjectColor(course.subjectColor);
+                  return (
+                    <button
+                      key={course.id}
+                      onClick={() => {
+                        onSelectCourse(course);
+                        setShowSubjectMenu(false);
+                      }}
+                      className={`w-full flex items-center gap-2.5 p-2 rounded-xl text-left text-xs transition-all cursor-pointer ${
+                        isSelected
+                          ? "bg-[var(--surface-soft)] text-indigo-600 font-bold border border-indigo-200 dark:border-indigo-800"
+                          : "text-[var(--ink)] hover:bg-[var(--surface-soft)] font-medium"
+                      }`}
+                    >
+                      <div className={`w-7 h-7 rounded-lg ${cColor.bg} text-white flex items-center justify-center shrink-0`}>
+                        <span className="material-symbols-outlined text-sm">
+                          {course.icon || "school"}
+                        </span>
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="truncate font-heading">{course.title}</div>
+                        <div className="text-[10px] text-[var(--muted)] truncate">{course.gradeLabel || "NCERT"} • {course.chapters?.length || 8} Chapters</div>
+                      </div>
+                      {isSelected && (
+                        <span className="material-symbols-outlined text-indigo-600 text-sm">
+                          check
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
+      </div>
 
-        {/* Exam Countdown Chip */}
+      {/* ─── CENTER ZONE: High School Study Tools Navigation ─── */}
+      <div className="hidden lg:flex items-center bg-[var(--surface-soft)]/80 p-1 rounded-2xl border border-[var(--border)] shadow-xs">
+        <button
+          onClick={onOpenFormulas}
+          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-heading font-semibold text-[var(--ink-soft)] hover:text-indigo-600 hover:bg-[var(--surface)] transition-all cursor-pointer"
+        >
+          <span className="material-symbols-outlined text-base text-indigo-500">functions</span>
+          <span>Formulas</span>
+        </button>
+
+        <button
+          onClick={onOpenPyqs}
+          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-heading font-semibold text-[var(--ink-soft)] hover:text-amber-600 hover:bg-[var(--surface)] transition-all cursor-pointer"
+        >
+          <span className="material-symbols-outlined text-base text-amber-500">history_edu</span>
+          <span>10-Yr PYQs</span>
+        </button>
+
+        <button
+          onClick={onOpenQuiz}
+          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-heading font-semibold text-[var(--ink-soft)] hover:text-emerald-600 hover:bg-[var(--surface)] transition-all cursor-pointer"
+        >
+          <span className="material-symbols-outlined text-base text-emerald-500">quiz</span>
+          <span>Concept Quiz</span>
+        </button>
+      </div>
+
+      {/* ─── RIGHT ZONE: Exam Countdown, Sources & Verification ─── */}
+      <div className="flex items-center gap-3">
+        {/* Compact Exam Countdown Pill */}
         <button
           onClick={() => setShowExamModal(true)}
-          className="hidden xl:flex items-center gap-2 px-3 py-1 rounded-xl bg-gradient-to-r from-rose-500/10 to-amber-500/10 border border-rose-500/30 text-xs font-medium text-[var(--ink)] hover:border-rose-500 transition-all cursor-pointer"
-          title="Click to view all Board & Entrance Exam countdowns"
+          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-xs font-heading text-rose-700 dark:text-rose-300 hover:scale-102 transition-all cursor-pointer shadow-xs"
+          title="Click to view all Board & Entrance Exam deadlines"
         >
           <span className="flex h-2 w-2 relative">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
           </span>
-          <span className="font-heading font-bold text-rose-600 dark:text-rose-400">
-            ⏳ {primaryExam.title}:
-          </span>
-          <span className="font-mono font-bold text-xs bg-rose-500 text-white px-1.5 py-0.2 rounded-md">
-            {primaryExam.daysLeft}d left
+          <span className="font-bold">Boards 2026:</span>
+          <span className="font-mono font-bold bg-rose-500 text-white px-1.5 py-0.2 rounded-md text-[11px]">
+            {primaryExam.daysLeft}d
           </span>
         </button>
-      </div>
 
-      {/* Right Controls: High School Tools & Grounding */}
-      <div className="flex items-center gap-2">
-        {/* Quick High School Tools Action Bar */}
-        <div className="hidden lg:flex items-center gap-1.5 bg-[var(--surface-soft)] p-1 rounded-xl border border-[var(--border)]">
-          <button
-            onClick={onOpenFormulas}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-[var(--ink-soft)] hover:text-indigo-600 hover:bg-[var(--surface)] transition-all cursor-pointer"
-            title="Open Formula & Law Revision Sheet"
-          >
-            <span className="material-symbols-outlined text-sm text-indigo-500">functions</span>
-            <span>Formulas</span>
-          </button>
-
-          <button
-            onClick={onOpenPyqs}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-[var(--ink-soft)] hover:text-amber-600 hover:bg-[var(--surface)] transition-all cursor-pointer"
-            title="Open 10-Year Past Year Questions (PYQ)"
-          >
-            <span className="material-symbols-outlined text-sm text-amber-500">history_edu</span>
-            <span>PYQs</span>
-          </button>
-
-          <button
-            onClick={onOpenQuiz}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-[var(--ink-soft)] hover:text-emerald-600 hover:bg-[var(--surface)] transition-all cursor-pointer"
-            title="Instant Concept Quiz (3 Questions)"
-          >
-            <span className="material-symbols-outlined text-sm text-emerald-500">quiz</span>
-            <span>Quiz</span>
-          </button>
-        </div>
-
-        {/* Local LLM Selector */}
-        <div className="hidden sm:flex items-center relative">
-          <select
-            value={selectedRagModel}
-            onChange={(e) => onSelectRagModel && onSelectRagModel(e.target.value)}
-            className="appearance-none bg-[var(--surface-soft)] hover:bg-[var(--surface-soft)]/80 text-[var(--ink)] font-mono text-[11px] font-semibold py-1.5 pl-2.5 pr-7 rounded-xl border border-[var(--border)] cursor-pointer focus:outline-none focus:ring-1 focus:ring-[var(--accent)] transition-all"
-            aria-label="Select AI Tutor Engine"
-          >
-            <option value="qwen2.5:3b">qwen2.5:3b (NCERT Tutor)</option>
-            <option value="deepseek-r1:1.5b">deepseek-r1 (Derivations)</option>
-          </select>
-          <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[var(--muted)] material-symbols-outlined text-xs">
-            arrow_drop_down
-          </span>
-        </div>
-
-        {/* Grounded Sources Sidebar Toggle Button */}
+        {/* NCERT Sources Toggle */}
         {onToggleSourceRail && (
           <button
             onClick={onToggleSourceRail}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-heading font-bold transition-all cursor-pointer shadow-xs ${
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl border text-xs font-heading font-bold transition-all cursor-pointer shadow-xs ${
               isSourceRailOpen
-                ? "bg-[var(--surface)] text-[var(--accent)] border-[var(--accent)] ring-1 ring-[var(--accent-soft)]"
-                : "bg-[var(--surface-soft)] text-[var(--muted)] hover:text-[var(--ink)] border-[var(--border)]"
+                ? "bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-500/20"
+                : "bg-[var(--surface-soft)] text-[var(--ink)] hover:bg-[var(--surface)] border-[var(--border)]"
             }`}
-            title={isSourceRailOpen ? "Collapse Grounded Sources Sidebar" : "Open Grounded Sources Sidebar"}
-            aria-label="Toggle Grounded Sources Sidebar"
+            title="Toggle NCERT Grounded Passages Sidebar"
+            aria-label="Toggle Grounded Sources"
           >
-            <span className="material-symbols-outlined text-base text-[var(--accent)]">
+            <span className="material-symbols-outlined text-base">
               auto_stories
             </span>
             <span className="hidden sm:inline">NCERT Sources</span>
-            <span className="font-mono text-[10px] px-1.5 py-0.2 rounded-full bg-[var(--accent-soft)] text-[var(--accent)] font-bold">
+            <span className={`font-mono text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+              isSourceRailOpen
+                ? "bg-white/20 text-white"
+                : "bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400"
+            }`}>
               {sourceCount}
             </span>
           </button>
         )}
 
-        {/* Grounding Verification Status Pill */}
+        {/* Grounding Verification Pill */}
         <div className="relative" ref={popoverRef}>
           <button
             onClick={() => setShowVerificationPopover(!showVerificationPopover)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-heading text-xs font-bold cursor-pointer transition-all hover:shadow-xs"
-            title="Grounded NCERT Evidence Status"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 font-heading text-xs font-bold cursor-pointer transition-all hover:shadow-xs"
+            title="NCERT Verification Status"
           >
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>NCERT Grounded</span>
+            <span className="hidden sm:inline">Grounded</span>
           </button>
 
           {/* Verification Popover */}
@@ -246,27 +233,25 @@ export default function TopHeader({
                   </span>
                   <span>Strict NCERT RAG</span>
                 </div>
-                <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/40 px-2 py-0.5 rounded-full font-bold">
-                  Class 10-12
+                <span className="font-mono text-[10px] text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950 px-2 py-0.5 rounded-full font-bold">
+                  Active
                 </span>
               </div>
 
-              <p className="text-[var(--ink-soft)] leading-relaxed mb-3">
-                All answers are verified against officially indexed NCERT, CBSE Board textbooks and syllabus blueprints.
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
+                All claims and formulas are matched directly against indexed NCERT Class 10th–12th textbooks.
               </p>
 
-              <div className="space-y-1.5 font-mono text-[11px] bg-[var(--surface-soft)] p-2.5 rounded-xl border border-[var(--border)] text-[var(--muted)]">
+              <div className="space-y-1.5 font-mono text-[11px] bg-[var(--surface-soft)] p-2.5 rounded-xl border border-[var(--border)] text-slate-500">
                 <div className="flex justify-between">
                   <span>Current Textbook:</span>
-                  <span className="text-[var(--ink)] font-semibold truncate max-w-[120px]">{currentCourse?.textbook || "NCERT"}</span>
+                  <span className="text-[var(--ink)] font-semibold truncate max-w-[120px]">
+                    {currentCourse?.textbook || "NCERT"}
+                  </span>
                 </div>
                 <div className="flex justify-between">
-                  <span>Confidence Threshold:</span>
-                  <span className="text-emerald-600 font-semibold">&gt; 90% (Strict)</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>AI Tutor Model:</span>
-                  <span className="text-[var(--ink)] font-semibold">{selectedRagModel}</span>
+                  <span>Confidence:</span>
+                  <span className="text-emerald-600 font-semibold">&gt; 94% (High)</span>
                 </div>
               </div>
             </div>
@@ -285,14 +270,14 @@ export default function TopHeader({
                 </div>
                 <div>
                   <h3 className="font-heading font-bold text-base text-[var(--ink)]">
-                    Board & Competitive Exam Timelines 2026
+                    Board & Competitive Exam Deadlines 2026
                   </h3>
                   <p className="text-xs text-[var(--muted)]">Target milestones for 10th & 12th standards</p>
                 </div>
               </div>
               <button
                 onClick={() => setShowExamModal(false)}
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--border)]"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--border)] cursor-pointer"
               >
                 <span className="material-symbols-outlined text-xl">close</span>
               </button>

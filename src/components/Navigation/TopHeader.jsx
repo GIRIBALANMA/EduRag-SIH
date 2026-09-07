@@ -1,20 +1,15 @@
 import React, { useState, useRef, useEffect } from "react";
-import { EXAM_COUNTDOWNS } from "../../data/mockData";
 
 export default function TopHeader({
   currentCourse,
   courses,
   onSelectCourse,
-  onOpenFormulas,
-  onOpenPyqs,
-  onOpenQuiz,
   onToggleMobileNav,
   onToggleSourceRail,
   isSourceRailOpen = true,
   sourceCount = 0
 }) {
   const [showVerificationPopover, setShowVerificationPopover] = useState(false);
-  const [showExamModal, setShowExamModal] = useState(false);
   const [showSubjectMenu, setShowSubjectMenu] = useState(false);
   const popoverRef = useRef(null);
   const subjectMenuRef = useRef(null);
@@ -32,8 +27,6 @@ export default function TopHeader({
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
-
-  const primaryExam = EXAM_COUNTDOWNS[0];
 
   const getSubjectColor = (color) => {
     switch (color) {
@@ -141,51 +134,8 @@ export default function TopHeader({
         </div>
       </div>
 
-      {/* ─── CENTER ZONE: High School Study Tools Navigation ─── */}
-      <div className="hidden lg:flex items-center bg-[var(--surface-soft)]/80 p-1 rounded-2xl border border-[var(--border)] shadow-xs">
-        <button
-          onClick={onOpenFormulas}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-heading font-semibold text-[var(--ink-soft)] hover:text-indigo-600 hover:bg-[var(--surface)] transition-all cursor-pointer"
-        >
-          <span className="material-symbols-outlined text-base text-indigo-500">functions</span>
-          <span>Formulas</span>
-        </button>
-
-        <button
-          onClick={onOpenPyqs}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-heading font-semibold text-[var(--ink-soft)] hover:text-amber-600 hover:bg-[var(--surface)] transition-all cursor-pointer"
-        >
-          <span className="material-symbols-outlined text-base text-amber-500">history_edu</span>
-          <span>10-Yr PYQs</span>
-        </button>
-
-        <button
-          onClick={onOpenQuiz}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-heading font-semibold text-[var(--ink-soft)] hover:text-emerald-600 hover:bg-[var(--surface)] transition-all cursor-pointer"
-        >
-          <span className="material-symbols-outlined text-base text-emerald-500">quiz</span>
-          <span>Concept Quiz</span>
-        </button>
-      </div>
-
-      {/* ─── RIGHT ZONE: Exam Countdown, Sources & Verification ─── */}
+      {/* ─── RIGHT ZONE: Sources & NCERT Verification ─── */}
       <div className="flex items-center gap-3">
-        {/* Compact Exam Countdown Pill */}
-        <button
-          onClick={() => setShowExamModal(true)}
-          className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-xs font-heading text-rose-700 dark:text-rose-300 hover:scale-102 transition-all cursor-pointer shadow-xs"
-          title="Click to view all Board & Entrance Exam deadlines"
-        >
-          <span className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-500"></span>
-          </span>
-          <span className="font-bold">Boards 2026:</span>
-          <span className="font-mono font-bold bg-rose-500 text-white px-1.5 py-0.2 rounded-md text-[11px]">
-            {primaryExam.daysLeft}d
-          </span>
-        </button>
-
         {/* NCERT Sources Toggle */}
         {onToggleSourceRail && (
           <button
@@ -258,58 +208,6 @@ export default function TopHeader({
           )}
         </div>
       </div>
-
-      {/* Exam Countdown Modal */}
-      {showExamModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-entrance">
-          <div className="bg-[var(--surface)] border border-[var(--border)] w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden">
-            <div className="p-5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--surface-soft)]">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500 to-red-600 text-white flex items-center justify-center shadow-sm">
-                  <span className="material-symbols-outlined text-xl">event</span>
-                </div>
-                <div>
-                  <h3 className="font-heading font-bold text-base text-[var(--ink)]">
-                    Board & Competitive Exam Deadlines 2026
-                  </h3>
-                  <p className="text-xs text-[var(--muted)]">Target milestones for 10th & 12th standards</p>
-                </div>
-              </div>
-              <button
-                onClick={() => setShowExamModal(false)}
-                className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--border)] cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-xl">close</span>
-              </button>
-            </div>
-
-            <div className="p-5 space-y-3">
-              {EXAM_COUNTDOWNS.map((exam) => (
-                <div
-                  key={exam.id}
-                  className="p-3.5 rounded-xl border border-[var(--border)] bg-[var(--surface-soft)]/50 flex items-center justify-between glow-card"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${exam.color} text-white flex items-center justify-center shadow-sm`}>
-                      <span className="material-symbols-outlined text-xl">{exam.icon}</span>
-                    </div>
-                    <div>
-                      <h4 className="font-heading font-semibold text-sm text-[var(--ink)]">{exam.title}</h4>
-                      <p className="text-xs text-[var(--muted)] font-mono">{exam.date}</p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="font-heading font-extrabold text-lg text-rose-600 dark:text-rose-400">
-                      {exam.daysLeft}
-                    </span>
-                    <span className="text-[10px] text-[var(--muted)] block font-medium">days left</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
     </header>
   );
 }

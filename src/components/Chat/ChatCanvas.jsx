@@ -404,10 +404,47 @@ export default function ChatCanvas({
 
           <span className="hidden md:inline text-slate-300 dark:text-slate-700">•</span>
 
-          {/* Textbook Badge */}
-          <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[var(--surface-soft)] text-slate-600 dark:text-slate-300 border border-[var(--border)] text-xs font-heading font-medium">
-            <span className="material-symbols-outlined text-xs text-indigo-500">menu_book</span>
-            <span className="truncate max-w-[220px]">{course?.textbook || "NCERT Textbook"}</span>
+          {/* AI Pedagogical Mode Selector */}
+          <div className="flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-heading font-bold shadow-2xs">
+            <button
+              type="button"
+              onClick={() => setAiMode("cbse")}
+              className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
+                aiMode === "cbse"
+                  ? "bg-indigo-600 text-white shadow-xs"
+                  : "text-slate-600 dark:text-slate-400 hover:text-[var(--ink)]"
+              }`}
+              title="Step-by-step marking scheme, derivations, and NCERT citations"
+            >
+              <span>🎓</span>
+              <span>Boards Mode</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setAiMode("competitive")}
+              className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
+                aiMode === "competitive"
+                  ? "bg-indigo-600 text-white shadow-xs"
+                  : "text-slate-600 dark:text-slate-400 hover:text-[var(--ink)]"
+              }`}
+              title="Shortcut formulas, MCQs, and time-saving tricks for JEE / NEET"
+            >
+              <span>🚀</span>
+              <span>JEE/NEET</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setAiMode("eli10")}
+              className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer flex items-center gap-1 ${
+                aiMode === "eli10"
+                  ? "bg-indigo-600 text-white shadow-xs"
+                  : "text-slate-600 dark:text-slate-400 hover:text-[var(--ink)]"
+              }`}
+              title="Simple real-world analogies and intuitive breakdown"
+            >
+              <span>🐣</span>
+              <span>ELI10</span>
+            </button>
           </div>
 
           <span className="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>

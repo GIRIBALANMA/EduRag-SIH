@@ -7,11 +7,14 @@ export default function ChatCanvas({
   onSendMessage,
   isLoading,
   onToggleSourceRail,
-  isSourceRailOpen
+  isSourceRailOpen,
+  onOpenFormulas,
+  onOpenPyqs,
+  onOpenQuiz
 }) {
   const [inputText, setInputText] = useState("");
   const [copiedMessageId, setCopiedMessageId] = useState(null);
-  const [selectedUnit, setSelectedUnit] = useState("all");
+  const [selectedChapter, setSelectedChapter] = useState("all");
   const messagesEndRef = useRef(null);
   const textareaRef = useRef(null);
 
@@ -49,108 +52,199 @@ export default function ChatCanvas({
     setTimeout(() => setCopiedMessageId(null), 2000);
   };
 
-  // Render text with interactive citation chips [1], [2]
+  // Render text with interactive citation chips [1], [2] and Markdown styling
   const renderMessageContent = (text, citations) => {
     if (!text) return null;
-    const parts = text.split(/(\[\d+\])/g);
+
+    // Split paragraphs
+    const paragraphs = text.split("\n\n");
 
     return (
-      <div className="space-y-2.5 text-sm leading-relaxed text-[var(--ink)] font-sans">
-        {parts.map((part, index) => {
-          const match = part.match(/^\[(\d+)\]$/);
-          if (match) {
-            const citeNum = parseInt(match[1], 10);
-            const citationObj = citations?.find((c) => c.id === citeNum);
-            const targetId = citationObj?.sourceId || `src-${citeNum}`;
-            const isFocused = activeCitationId === targetId || activeCitationId === citeNum;
-
+      <div className="space-y-3 text-sm leading-relaxed text-[var(--ink)] font-sans">
+        {paragraphs.map((para, pIdx) => {
+          // Check for headings
+          if (para.startsWith("### ")) {
             return (
-              <button
-                key={index}
-                type="button"
-                onClick={() => onSelectCitation(targetId)}
-                className={`citation-chip ${isFocused ? "citation-chip-active" : ""}`}
-                title={`Inspect Source Evidence [${citeNum}] in Reference Rail`}
-                aria-label={`Citation [${citeNum}]`}
-              >
-                [{citeNum}]
-              </button>
+              <h4 key={pIdx} className="font-heading font-bold text-base text-[var(--ink)] mt-2 pb-1 border-b border-[var(--border)] flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
+                {para.replace("### ", "")}
+              </h4>
             );
           }
-          return <span key={index}>{part}</span>;
+
+          // Check for formula block $$ ... $$
+          if (para.startsWith("$$") && para.endsWith("$$")) {
+            const formulaContent = para.slice(2, -2).trim();
+            return (
+              <div key={pIdx} className="p-3 my-2 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)] font-mono text-sm text-[var(--accent)] font-bold tracking-wide shadow-inner overflow-x-auto formula-card">
+                {formulaContent}
+              </div>
+            );
+          }
+
+          // Render paragraph with citation chips
+          const parts = para.split(/(\[\d+\])/g);
+          return (
+            <p key={pIdx} className="leading-relaxed">
+              {parts.map((part, index) => {
+                const match = part.match(/^\[(\d+)\]$/);
+                if (match) {
+                  const citeNum = parseInt(match[1], 10);
+                  const citationObj = citations?.find((c) => c.id === citeNum);
+                  const targetId = citationObj?.sourceId || `src-${citeNum}`;
+                  const isFocused = activeCitationId === targetId || activeCitationId === citeNum;
+
+                  return (
+                    <button
+                      key={index}
+                      type="button"
+                      onClick={() => onSelectCitation(targetId)}
+                      className={`citation-chip ${isFocused ? "citation-chip-active" : ""}`}
+                      title={`Inspect NCERT Page Source Evidence [${citeNum}] in Reference Rail`}
+                      aria-label={`Citation [${citeNum}]`}
+                    >
+                      [{citeNum}]
+                    </button>
+                  );
+                }
+                return <span key={index}>{part}</span>;
+              })}
+            </p>
+          );
         })}
       </div>
     );
   };
 
-  const promptSuggestions = [
-    "What is binary search and what is its time complexity?",
-    "Compare Linear search with Binary search efficiency.",
-    "Summarize Key Concepts in Chapter 3.",
-    "Generate 3 practice questions with answers."
-  ];
+  // High School Prompt Suggestions tailored per subject
+  const getSubjectSuggestions = () => {
+    const code = (course?.code || "").toLowerCase();
+    if (code.includes("phy")) {
+      return [
+        "State Lenz's law and explain conservation of energy with NCERT citation.",
+        "Derive Lens Maker's formula step-by-step with diagram reference.",
+        "Explain Gauss's law application for an infinite line charge (3 Marks).",
+        "What is the principle and working of a Cyclotron?"
+      ];
+    } else if (code.includes("chem")) {
+      return [
+        "Explain Aldol Condensation with reaction mechanism and conditions.",
+        "Derive Nernst equation for a Daniell Cell at 298 K.",
+        "State Raoult's law for volatile solutes and define ideal solutions.",
+        "What is Cannizzaro reaction? Give chemical equation."
+      ];
+    } else if (code.includes("math")) {
+      return [
+        "What is Integration by Parts formula, ILATE rule, and how do we solve ∫ x · sin(x) dx?",
+        "Find the shortest distance between two skew lines in 3D Space (5 Marks).",
+        "Explain Bayes' Theorem with a solved Board problem.",
+        "Solve homogeneous differential equation dy/dx = (x+y)/x."
+      ];
+    } else if (code.includes("bio")) {
+      return [
+        "Explain Mendel's Law of Independent Assortment with Dihybrid Cross.",
+        "Describe Central Dogma of Molecular Biology with Replication and Transcription.",
+        "What are the steps involved in Recombinant DNA Technology (rDNA)?",
+        "Draw structure of a typical Human Antibody molecule with labels."
+      ];
+    } else {
+      return [
+        "What is binary search algorithm and what is its time complexity in Python?",
+        "Explain SQL Joins with INNER JOIN and LEFT JOIN examples.",
+        "Difference between Parameters and Arguments in Python functions.",
+        "Explain Stack data structure operations (PUSH and POP)."
+      ];
+    }
+  };
+
+  const suggestions = getSubjectSuggestions();
 
   return (
     <section className="flex-1 flex flex-col h-full bg-[var(--surface)] relative overflow-hidden">
-      {/* 8. Course Context Banner & Unit Selector */}
-      <div className="px-8 py-3.5 border-b border-[var(--border)] bg-[var(--surface-soft)]/60 flex items-center justify-between flex-wrap gap-3 shrink-0">
+      {/* 8. Course Context Banner & Chapter Selector */}
+      <div className="px-6 py-3 border-b border-[var(--border)] bg-[var(--surface-soft)]/60 flex items-center justify-between flex-wrap gap-3 shrink-0">
         <div>
-          <div className="flex items-center gap-2">
-            <h2 className="font-sans font-semibold text-base text-[var(--ink)]">
-              {course?.code || "CS101"} — {course?.title || "Computer Science"}
+          <div className="flex items-center gap-2 flex-wrap">
+            <span
+              className={`text-[10px] font-heading font-extrabold px-2 py-0.5 rounded-md text-white uppercase tracking-wider ${
+                course?.subjectColor === "physics"
+                  ? "bg-sky-600"
+                  : course?.subjectColor === "chemistry"
+                  ? "bg-emerald-600"
+                  : course?.subjectColor === "maths"
+                  ? "bg-purple-600"
+                  : course?.subjectColor === "biology"
+                  ? "bg-rose-600"
+                  : "bg-amber-600"
+              }`}
+            >
+              {course?.gradeLabel || "Class 12th"}
+            </span>
+
+            <h2 className="font-heading font-bold text-base text-[var(--ink)]">
+              {course?.code || "PHY-12"} — {course?.title || "Physics"}
             </h2>
             <span className="text-[var(--muted)] text-xs">•</span>
             <span className="font-mono text-xs text-[var(--muted)]">
-              {course?.textbook || "Introduction to Computer Science"}
+              {course?.textbook || "NCERT Textbook"}
             </span>
           </div>
 
           <div className="flex items-center gap-3 mt-1 text-xs">
             <div className="flex items-center gap-1.5 text-[var(--ink-soft)] font-medium">
-              <span className="material-symbols-outlined text-sm text-[var(--muted)]">layers</span>
+              <span className="material-symbols-outlined text-sm text-[var(--muted)]">auto_stories</span>
               <select
-                value={selectedUnit}
-                onChange={(e) => setSelectedUnit(e.target.value)}
-                className="bg-transparent text-xs text-[var(--ink)] font-medium focus:outline-none cursor-pointer border-b border-dashed border-[var(--border)]"
+                value={selectedChapter}
+                onChange={(e) => setSelectedChapter(e.target.value)}
+                className="bg-transparent text-xs text-[var(--ink)] font-semibold focus:outline-none cursor-pointer border-b border-dashed border-[var(--border)] max-w-xs truncate"
               >
-                <option value="all">All Units & Chapters</option>
-                <option value="u1">Unit 1 — Introduction to Computing</option>
-                <option value="u2">Unit 2 — Algorithms & Complexity</option>
-                <option value="u3">Unit 3 — Data Structures</option>
-                <option value="u4">Unit 4 — Operating Systems</option>
+                <option value="all">All Indexed NCERT Chapters ({course?.chapters?.length || 8})</option>
+                {course?.chapters?.map((ch, idx) => (
+                  <option key={idx} value={ch.title}>
+                    {ch.title} {ch.weightage ? `[${ch.weightage}]` : ""}
+                  </option>
+                ))}
               </select>
             </div>
 
             <span className="text-[var(--muted)]">•</span>
 
-            <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--verified)] bg-[var(--verified-soft)] px-2 py-0.5 rounded font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--verified)]" />
-              12 / 48 lessons indexed
+            <span className="inline-flex items-center gap-1 font-heading text-[11px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full font-bold">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              NCERT Grounded & Verified
             </span>
           </div>
         </div>
 
+        {/* Action buttons on banner */}
         <div className="flex items-center gap-2">
+          {onOpenQuiz && (
+            <button
+              onClick={onOpenQuiz}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-heading font-bold hover:bg-emerald-500/20 transition-all cursor-pointer shadow-2xs"
+              title="Test your understanding with 3 NCERT-grounded MCQs"
+            >
+              <span className="material-symbols-outlined text-sm">quiz</span>
+              <span>Test Concept</span>
+            </button>
+          )}
+
           {onToggleSourceRail && (
             <button
               onClick={onToggleSourceRail}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg border text-xs font-semibold transition-all cursor-pointer shadow-2xs ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-heading font-bold transition-all cursor-pointer shadow-2xs ${
                 isSourceRailOpen
-                  ? "bg-[var(--surface)] text-[var(--verified)] border-[var(--verified)]"
+                  ? "bg-[var(--surface)] text-[var(--accent)] border-[var(--accent)]"
                   : "bg-[var(--surface-soft)] text-[var(--ink-soft)] hover:text-[var(--ink)] border-[var(--border)]"
               }`}
               title="Toggle Grounded Sources Sidebar"
             >
-              <span className="material-symbols-outlined text-sm text-[var(--verified)]">
-                article
+              <span className="material-symbols-outlined text-sm text-[var(--accent)]">
+                auto_stories
               </span>
-              <span>Grounded Sources ({course?.sources?.length || 0})</span>
+              <span>NCERT Sources ({course?.sources?.length || 0})</span>
             </button>
           )}
-
-          <span className="hidden sm:inline font-mono text-xs text-[var(--muted)]">
-            {course?.chunkCount || 3842} Chunks
-          </span>
         </div>
       </div>
 
@@ -158,116 +252,159 @@ export default function ChatCanvas({
       <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
         {/* Empty State if no messages */}
         {(!course?.messages || course.messages.length === 0) && (
-          <div className="max-w-md mx-auto my-12 text-center p-8 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface-soft)]/50">
-            <div className="w-12 h-12 rounded-xl bg-[var(--verified-soft)] text-[var(--verified)] flex items-center justify-center mx-auto mb-3">
-              <span className="material-symbols-outlined text-2xl">menu_book</span>
+          <div className="max-w-xl mx-auto my-8 text-center p-8 rounded-3xl border border-dashed border-[var(--border)] bg-gradient-to-b from-[var(--surface-soft)]/50 to-transparent">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center mx-auto mb-3 shadow-lg">
+              <span className="material-symbols-outlined text-3xl">school</span>
             </div>
-            <h3 className="font-sans font-semibold text-base text-[var(--ink)] mb-1">
-              Ask your textbook anything.
+            <h3 className="font-heading font-bold text-lg text-[var(--ink)] mb-1">
+              Ask your {course?.title || "NCERT"} Doubt.
             </h3>
-            <p className="text-xs text-[var(--muted)] leading-relaxed mb-4">
-              Your answers will be strictly grounded in the indexed course material and cited with exact page references.
+            <p className="text-xs text-[var(--muted)] leading-relaxed mb-5 max-w-md mx-auto">
+              Get instant step-by-step explanations, formulas, derivations, and exact NCERT page citations for Class 10th-12th CBSE & State Boards.
             </p>
-            <div className="space-y-1.5">
-              {promptSuggestions.slice(0, 2).map((sugg, i) => (
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left">
+              {suggestions.map((sugg, i) => (
                 <button
                   key={i}
                   onClick={() => onSendMessage(sugg)}
-                  className="w-full text-left p-2.5 rounded-lg bg-[var(--surface)] hover:bg-[var(--border)] border border-[var(--border)] text-xs text-[var(--ink-soft)] transition-colors cursor-pointer"
+                  className="p-3 rounded-xl bg-[var(--surface)] hover:bg-[var(--surface-soft)] border border-[var(--border)] text-xs text-[var(--ink-soft)] font-medium transition-all cursor-pointer glow-card flex items-start gap-2"
                 >
-                  "{sugg}"
+                  <span className="material-symbols-outlined text-sm text-[var(--accent)] shrink-0 mt-0.5">
+                    help_outline
+                  </span>
+                  <span>"{sugg}"</span>
                 </button>
               ))}
             </div>
           </div>
         )}
 
-        {/* Message Bubble List */}
+        {/* Message bubbles */}
         {course?.messages?.map((msg) => {
           const isUser = msg.sender === "user";
           return (
             <div
               key={msg.id}
-              className={`flex flex-col ${isUser ? "items-end" : "items-start"} max-w-3xl ${
-                isUser ? "ml-auto" : "mr-auto"
-              }`}
+              className={`flex gap-3 max-w-3xl ${isUser ? "ml-auto flex-row-reverse" : "mr-auto"} animate-entrance`}
             >
-              <div className="flex items-center gap-2 mb-1.5 px-1 text-xs text-[var(--muted)] font-mono">
-                <span>{isUser ? "You" : "EduRAG Grounded Assistant"}</span>
-                <span>•</span>
-                <span>{msg.timestamp || "Just now"}</span>
-                {!isUser && msg.grounded && (
-                  <span className="inline-flex items-center gap-1 text-[var(--verified)] font-semibold">
-                    <span className="material-symbols-outlined text-xs">verified</span>
-                    Grounded
-                  </span>
-                )}
-              </div>
-
+              {/* Avatar */}
               <div
-                className={`p-5 rounded-2xl border transition-all duration-200 ${
+                className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-sm ${
                   isUser
-                    ? "bg-[var(--surface-soft)] text-[var(--ink)] border-[var(--border)] shadow-2xs"
-                    : "bg-[var(--surface)] text-[var(--ink)] border-[var(--border)] shadow-xs"
+                    ? "bg-indigo-600 text-white font-bold text-sm"
+                    : "bg-gradient-to-br from-indigo-500 to-purple-600 text-white"
                 }`}
               >
                 {isUser ? (
-                  <p className="text-sm leading-relaxed text-[var(--ink)] font-sans">
+                  "You"
+                ) : (
+                  <span className="material-symbols-outlined text-xl">psychology</span>
+                )}
+              </div>
+
+              {/* Bubble */}
+              <div
+                className={`flex-1 rounded-2xl p-4 shadow-xs border ${
+                  isUser
+                    ? "bg-gradient-to-br from-indigo-600 to-indigo-700 text-white border-indigo-700"
+                    : "bg-[var(--surface)] border-[var(--border)]"
+                }`}
+              >
+                {/* Header info */}
+                <div className="flex items-center justify-between gap-2 mb-2 pb-1.5 border-b border-black/5 dark:border-white/5">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`font-heading font-bold text-xs ${
+                        isUser ? "text-indigo-100" : "text-[var(--ink)]"
+                      }`}
+                    >
+                      {isUser ? "Your Doubt" : "EduRAG AI Tutor"}
+                    </span>
+
+                    {!isUser && msg.grounded && (
+                      <span className="inline-flex items-center gap-1 font-heading text-[10px] text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full font-bold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                        NCERT Grounded
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-1 text-[11px] opacity-70">
+                    <span>{msg.timestamp}</span>
+                    <button
+                      onClick={() => handleCopyText(msg.id, msg.text)}
+                      className="p-1 rounded hover:bg-black/10 transition-colors ml-1"
+                      title="Copy message"
+                    >
+                      <span className="material-symbols-outlined text-xs">
+                        {copiedMessageId === msg.id ? "check" : "content_copy"}
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Content */}
+                {isUser ? (
+                  <p className="text-sm font-sans leading-relaxed text-white font-medium">
                     {msg.text}
                   </p>
                 ) : (
-                  <>
+                  <div>
                     {renderMessageContent(msg.text, msg.citations)}
 
-                    {/* Metadata & Actions Bar */}
-                    <div className="flex items-center justify-between pt-3 mt-3 border-t border-[var(--border)] text-xs text-[var(--muted)]">
-                      <div className="flex items-center gap-2 font-mono text-[11px]">
-                        <span className="bg-[var(--surface-soft)] px-2 py-0.5 rounded border border-[var(--border)]">
-                          {msg.model || "qwen2.5:3b"}
-                        </span>
-                        {msg.citations && msg.citations.length > 0 && (
-                          <span className="text-[var(--accent)] font-semibold">
-                            {msg.citations.length} cited passage{msg.citations.length > 1 ? "s" : ""}
-                          </span>
-                        )}
+                    {/* Quick Active Recall Action after AI Response */}
+                    <div className="mt-4 pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          onClick={onOpenQuiz}
+                          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-heading font-bold hover:bg-emerald-500/20 transition-all cursor-pointer"
+                          title="Practice 3 MCQs on this concept"
+                        >
+                          <span className="material-symbols-outlined text-sm">quiz</span>
+                          <span>Test Concept (Quiz)</span>
+                        </button>
+
+                        <button
+                          onClick={onOpenFormulas}
+                          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 text-xs font-heading font-bold hover:bg-indigo-500/20 transition-all cursor-pointer"
+                          title="Quick Formula Sheet"
+                        >
+                          <span className="material-symbols-outlined text-sm">functions</span>
+                          <span>Formula Sheet</span>
+                        </button>
                       </div>
 
-                      <button
-                        onClick={() => handleCopyText(msg.id, msg.text)}
-                        className="flex items-center gap-1 hover:text-[var(--ink)] transition-colors cursor-pointer"
-                        title="Copy answer"
-                      >
-                        <span className="material-symbols-outlined text-sm">
-                          {copiedMessageId === msg.id ? "check" : "content_copy"}
+                      {msg.citations && msg.citations.length > 0 && (
+                        <span className="text-[11px] text-[var(--muted)] font-mono">
+                          {msg.citations.length} NCERT Pages Cited
                         </span>
-                        <span className="font-mono text-[11px]">
-                          {copiedMessageId === msg.id ? "Copied" : "Copy"}
-                        </span>
-                      </button>
+                      )}
                     </div>
-                  </>
+                  </div>
                 )}
               </div>
             </div>
           );
         })}
 
-        {/* 30. Loading State / Progressive Search */}
+        {/* Loading Indicator */}
         {isLoading && (
-          <div className="flex flex-col items-start max-w-3xl mr-auto animate-pulse">
-            <div className="flex items-center gap-2 mb-1.5 px-1 text-xs text-[var(--muted)] font-mono">
-              <span>EduRAG Grounded Assistant</span>
-              <span>•</span>
-              <span className="text-[var(--verified)]">Generating...</span>
+          <div className="flex gap-3 max-w-xl mr-auto animate-entrance">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center shrink-0">
+              <span className="material-symbols-outlined text-xl animate-spin">
+                progress_activity
+              </span>
             </div>
-            <div className="p-5 rounded-2xl bg-[var(--surface)] border border-[var(--border)] w-full max-w-lg space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent)]">
-                <span className="material-symbols-outlined text-base animate-spin">sync</span>
-                <span>Searching course knowledge & retrieving passages...</span>
+            <div className="p-4 rounded-2xl bg-[var(--surface)] border border-[var(--border)] shadow-xs flex items-center gap-3">
+              <div className="flex space-x-1.5">
+                <div className="w-2 h-2 rounded-full bg-[var(--accent)] animate-bounce" />
+                <div className="w-2 h-2 rounded-full bg-[var(--accent)] animate-bounce [animation-delay:0.2s]" />
+                <div className="w-2 h-2 rounded-full bg-[var(--accent)] animate-bounce [animation-delay:0.4s]" />
               </div>
-              <div className="h-2.5 bg-[var(--surface-soft)] rounded-full w-4/5" />
-              <div className="h-2.5 bg-[var(--surface-soft)] rounded-full w-full" />
-              <div className="h-2.5 bg-[var(--surface-soft)] rounded-full w-2/3" />
+              <span className="text-xs font-medium text-[var(--muted)]">
+                Retrieving NCERT passages & generating grounded solution...
+              </span>
             </div>
           </div>
         )}
@@ -275,78 +412,56 @@ export default function ChatCanvas({
         <div ref={messagesEndRef} />
       </div>
 
-      {/* 10. Large Modern Prompt Composer (Sticky at bottom) */}
-      <div className="p-6 pt-2 bg-gradient-to-t from-[var(--surface)] via-[var(--surface)] to-transparent border-t border-[var(--border)]/60">
-        {/* Suggestion Chips */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2.5 scrollbar-none">
-          <span className="text-[11px] font-mono text-[var(--muted)] shrink-0">Try:</span>
-          {promptSuggestions.map((sugg, idx) => (
+      {/* 10. Floating Prompt Suggestions & Chat Input Box */}
+      <div className="p-4 border-t border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md">
+        {/* Quick Question Chips */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-2 scrollbar-none">
+          <span className="text-[11px] font-heading font-bold text-[var(--muted)] uppercase tracking-wider shrink-0">
+            Suggested:
+          </span>
+          {suggestions.slice(0, 3).map((sugg, idx) => (
             <button
               key={idx}
-              type="button"
-              onClick={() => {
-                setInputText(sugg);
-                textareaRef.current?.focus();
-              }}
-              className="text-xs font-sans text-[var(--ink-soft)] hover:text-[var(--ink)] bg-[var(--surface-soft)] hover:bg-[var(--border)] border border-[var(--border)] px-3 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer shrink-0"
+              onClick={() => onSendMessage(sugg)}
+              className="px-3 py-1 rounded-xl text-xs font-medium bg-[var(--surface-soft)] hover:bg-[var(--border)] text-[var(--ink-soft)] border border-[var(--border)] transition-all shrink-0 cursor-pointer truncate max-w-xs"
             >
               {sugg}
             </button>
           ))}
         </div>
 
-        {/* Composer Box */}
+        {/* Input Form */}
         <form
           onSubmit={handleSubmit}
-          className="relative bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--muted)] focus-within:border-[var(--accent)] focus-within:ring-2 focus-within:ring-[var(--verified-soft)] rounded-2xl shadow-xs transition-all duration-200 p-3"
+          className="flex items-end gap-2 bg-[var(--surface-soft)] border border-[var(--border)] rounded-2xl p-2 focus-within:ring-2 focus-within:ring-[var(--accent)] focus-within:border-transparent transition-all shadow-inner"
         >
-          <div className="flex items-start gap-2">
-            <button
-              type="button"
-              className="p-2 rounded-xl text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition-colors cursor-pointer"
-              title="Attach document or note"
-            >
-              <span className="material-symbols-outlined text-xl">attach_file</span>
-            </button>
+          <button
+            type="button"
+            onClick={onOpenFormulas}
+            className="p-2 rounded-xl text-[var(--muted)] hover:text-indigo-600 hover:bg-[var(--surface)] transition-colors cursor-pointer"
+            title="Insert Formula or Law"
+          >
+            <span className="material-symbols-outlined text-xl">functions</span>
+          </button>
 
-            <textarea
-              ref={textareaRef}
-              rows={1}
-              value={inputText}
-              onChange={handleTextareaChange}
-              onKeyDown={handleKeyDown}
-              placeholder="Ask anything about this course..."
-              className="flex-1 bg-transparent border-0 outline-none resize-none text-sm text-[var(--ink)] placeholder:text-[var(--muted)] font-sans py-2 px-1 max-h-40 min-h-[44px]"
-            />
+          <textarea
+            ref={textareaRef}
+            rows={1}
+            value={inputText}
+            onChange={handleTextareaChange}
+            onKeyDown={handleKeyDown}
+            placeholder={`Ask a ${course?.title || "NCERT"} doubt, numerical problem, derivation, or formula... (Press Enter)`}
+            className="flex-1 bg-transparent border-0 focus:outline-none text-sm text-[var(--ink)] placeholder-[var(--muted)] resize-none py-1.5 px-2 max-h-36 font-sans"
+          />
 
-            <div className="flex items-center gap-1.5 self-end">
-              <button
-                type="button"
-                className="p-2 rounded-xl text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition-colors cursor-pointer"
-                title="Use Microphone"
-              >
-                <span className="material-symbols-outlined text-xl">mic</span>
-              </button>
-
-              <button
-                type="submit"
-                disabled={!inputText.trim() || isLoading}
-                className="btn-primary w-10 h-10 rounded-xl disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center transition-all cursor-pointer shadow-xs"
-                title="Send Message"
-                aria-label="Send Message"
-              >
-                <span className="material-symbols-outlined text-lg">arrow_upward</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="flex items-center justify-between pt-2 mt-1 px-1 border-t border-[var(--border)]/40 text-[11px] font-mono text-[var(--muted)]">
-            <span className="flex items-center gap-1 text-[var(--accent)] font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--verified)]" />
-              Grounded Index: {course?.code} (Unit 2)
-            </span>
-            <span>Enter to send • Shift + Enter for new line</span>
-          </div>
+          <button
+            type="submit"
+            disabled={!inputText.trim() || isLoading}
+            className="w-10 h-10 rounded-xl btn-primary flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0 transition-all shadow-md"
+            title="Ask NCERT AI Tutor"
+          >
+            <span className="material-symbols-outlined text-xl">arrow_upward</span>
+          </button>
         </form>
       </div>
     </section>

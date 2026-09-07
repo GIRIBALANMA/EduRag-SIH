@@ -22,12 +22,18 @@ export default {
         missing: "var(--missing)",
         "missing-soft": "var(--missing-soft)",
         accent: "var(--accent)",
+        physics: "#0284c7",
+        chemistry: "#059669",
+        maths: "#7c3aed",
+        biology: "#e11d48",
+        cs: "#d97706",
       },
       borderRadius: {
         sm: "var(--radius-sm)",
         md: "var(--radius-md)",
         lg: "var(--radius-lg)",
         xl: "var(--radius-xl)",
+        "2xl": "24px",
       },
       spacing: {
         "sidebar-w": "var(--sidebar-width)",
@@ -35,7 +41,8 @@ export default {
         "header-h": "var(--header-height)",
       },
       fontFamily: {
-        sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
+        heading: ["Outfit", "Inter", "sans-serif"],
+        sans: ["Plus Jakarta Sans", "Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"],
         mono: ["JetBrains Mono", "monospace"],
       },
     },

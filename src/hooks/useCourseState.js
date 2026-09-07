@@ -4,7 +4,7 @@ import { INITIAL_COURSES } from "../data/mockData";
 
 export function useCourseState() {
   const [courses, setCourses] = useState(INITIAL_COURSES);
-  const [currentCourseId, setCurrentCourseId] = useState("cs101");
+  const [currentCourseId, setCurrentCourseId] = useState("phy12");
 
   const currentCourse = courses.find((c) => c.id === currentCourseId) || courses[0];
 

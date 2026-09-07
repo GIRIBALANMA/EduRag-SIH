@@ -246,33 +246,66 @@ export default function ChatCanvas({
   return (
     <section className="flex-1 flex flex-col h-full bg-slate-50/50 dark:bg-[#0B1120] relative overflow-hidden">
       {/* 8. Course Context Banner & Chapter Selector */}
-      <div className="px-6 py-3 border-b border-[var(--border)] bg-[var(--surface)]/90 backdrop-blur-sm flex items-center justify-between flex-wrap gap-3 shrink-0">
-        <div className="flex items-center gap-3">
+      <div className="px-6 py-2.5 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-md flex items-center justify-between flex-wrap gap-3 shrink-0 shadow-2xs">
+        <div className="flex items-center gap-3 flex-wrap">
+          {/* Subject Badge & Info */}
           <div className="flex items-center gap-2">
-            <h2 className="font-heading font-bold text-sm text-[var(--ink)]">
-              {course?.code || "PHY-12"} • {course?.title || "Physics"}
-            </h2>
-            <span className="text-[var(--muted)] text-xs">•</span>
-            <span className="font-mono text-xs text-[var(--muted)]">
-              {course?.textbook || "NCERT Textbook"}
-            </span>
+            <div
+              className={`w-7 h-7 rounded-xl flex items-center justify-center text-white font-bold shadow-xs shrink-0 ${
+                course?.subjectColor === "physics"
+                  ? "bg-sky-600 shadow-sky-500/20"
+                  : course?.subjectColor === "chemistry"
+                  ? "bg-emerald-600 shadow-emerald-500/20"
+                  : course?.subjectColor === "maths"
+                  ? "bg-purple-600 shadow-purple-500/20"
+                  : course?.subjectColor === "biology"
+                  ? "bg-rose-600 shadow-rose-500/20"
+                  : "bg-amber-600 shadow-amber-500/20"
+              }`}
+            >
+              <span className="material-symbols-outlined text-base">
+                {course?.icon || "school"}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <span className="font-heading font-extrabold text-xs text-[var(--ink)] tracking-tight">
+                {course?.code || "PHY-12"} • {course?.title || "Physics"}
+              </span>
+              <span className="text-[10px] font-heading font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
+                {course?.gradeLabel || "Class 12th"}
+              </span>
+            </div>
           </div>
 
-          <div className="hidden sm:flex items-center gap-1.5 text-xs">
-            <span className="text-[var(--muted)]">•</span>
-            <span className="material-symbols-outlined text-sm text-[var(--muted)]">auto_stories</span>
-            <select
-              value={selectedChapter}
-              onChange={(e) => setSelectedChapter(e.target.value)}
-              className="bg-transparent text-xs text-[var(--ink-soft)] font-semibold focus:outline-none cursor-pointer border-b border-dashed border-[var(--border)] max-w-xs truncate"
-            >
-              <option value="all">All NCERT Chapters ({course?.chapters?.length || 8})</option>
-              {course?.chapters?.map((ch, idx) => (
-                <option key={idx} value={ch.title}>
-                  {ch.title} {ch.weightage ? `[${ch.weightage}]` : ""}
-                </option>
-              ))}
-            </select>
+          <span className="hidden md:inline text-slate-300 dark:text-slate-700">•</span>
+
+          {/* Textbook Badge */}
+          <div className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[var(--surface-soft)] text-slate-600 dark:text-slate-300 border border-[var(--border)] text-xs font-heading font-medium">
+            <span className="material-symbols-outlined text-xs text-indigo-500">menu_book</span>
+            <span className="truncate max-w-[200px]">{course?.textbook || "NCERT Textbook"}</span>
+          </div>
+
+          <span className="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>
+
+          {/* Chapter Selector Pill */}
+          <div className="flex items-center relative">
+            <div className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-heading text-[var(--ink)] shadow-2xs hover:border-indigo-300 transition-colors">
+              <span className="material-symbols-outlined text-xs text-emerald-500">auto_stories</span>
+              <select
+                value={selectedChapter}
+                onChange={(e) => setSelectedChapter(e.target.value)}
+                className="bg-transparent text-xs text-[var(--ink)] font-semibold focus:outline-none cursor-pointer pr-4 max-w-[240px] truncate"
+                aria-label="Select NCERT Chapter"
+              >
+                <option value="all">All NCERT Chapters ({course?.chapters?.length || 8})</option>
+                {course?.chapters?.map((ch, idx) => (
+                  <option key={idx} value={ch.title}>
+                    {ch.title} {ch.weightage ? `[${ch.weightage}]` : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
 
@@ -281,10 +314,10 @@ export default function ChatCanvas({
           {onOpenQuiz && (
             <button
               onClick={onOpenQuiz}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-heading font-bold hover:bg-emerald-500/20 transition-all cursor-pointer shadow-xs"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-500/30 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-xs font-heading font-bold hover:scale-102 transition-all cursor-pointer shadow-xs"
               title="Test your understanding with 3 NCERT-grounded MCQs"
             >
-              <span className="material-symbols-outlined text-sm">quiz</span>
+              <span className="material-symbols-outlined text-sm text-emerald-500">quiz</span>
               <span>Test Concept</span>
             </button>
           )}
@@ -294,8 +327,8 @@ export default function ChatCanvas({
               onClick={onToggleSourceRail}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-heading font-bold transition-all cursor-pointer shadow-xs ${
                 isSourceRailOpen
-                  ? "bg-indigo-600 text-white border-indigo-600"
-                  : "bg-[var(--surface)] text-[var(--ink)] hover:bg-[var(--surface-soft)] border-[var(--border)]"
+                  ? "bg-indigo-600 text-white border-indigo-600 shadow-indigo-500/20"
+                  : "bg-[var(--surface-soft)] text-[var(--ink)] hover:bg-[var(--surface)] border-[var(--border)]"
               }`}
               title="Toggle Grounded Sources Sidebar"
             >

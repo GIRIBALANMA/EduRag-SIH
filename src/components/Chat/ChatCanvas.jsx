@@ -115,6 +115,85 @@ export default function ChatCanvas({
     textareaRef.current?.focus();
   };
 
+  // Convert raw LaTeX commands into clean, readable mathematical text notation
+  const cleanMathText = (str) => {
+    if (!str) return "";
+    let res = str;
+    // Fractions: \frac{a}{b} -> (a / b), \frac{d\Phi_B}{dt} -> (dΦ_B / dt)
+    res = res.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "($1 / $2)");
+    // Standard math, physics & chemistry notation replacements
+    res = res
+      .replace(/\\mathcal\{E\}/g, "ℰ")
+      .replace(/\\mathcal\{O\}/g, "𝒪")
+      .replace(/\\Phi_B/g, "Φ_B")
+      .replace(/\\Phi/g, "Φ")
+      .replace(/\\varepsilon_0/g, "ε₀")
+      .replace(/\\varepsilon/g, "ε")
+      .replace(/\\pi/g, "π")
+      .replace(/\\theta/g, "θ")
+      .replace(/\\mu_0/g, "μ₀")
+      .replace(/\\mu_1/g, "μ₁")
+      .replace(/\\mu_2/g, "μ₂")
+      .replace(/\\mu/g, "μ")
+      .replace(/\\lambda/g, "λ")
+      .replace(/\\Delta/g, "Δ")
+      .replace(/\\delta/g, "δ")
+      .replace(/\\alpha/g, "α")
+      .replace(/\\beta/g, "β")
+      .replace(/\\gamma/g, "γ")
+      .replace(/\\sigma/g, "σ")
+      .replace(/\\rho/g, "ρ")
+      .replace(/\\Omega/g, "Ω")
+      .replace(/\\omega/g, "ω")
+      .replace(/\\vec\{([^}]+)\}/g, "$1")
+      .replace(/\\mathbf\{([^}]+)\}/g, "$1")
+      .replace(/\\cdot/g, "·")
+      .replace(/\\times/g, "×")
+      .replace(/\\pm/g, "±")
+      .replace(/\\approx/g, "≈")
+      .replace(/\\implies/g, "⟹")
+      .replace(/\\to/g, "→")
+      .replace(/\\rightarrow/g, "→")
+      .replace(/\\left\(/g, "(")
+      .replace(/\\right\)/g, ")")
+      .replace(/\\left\[/g, "[")
+      .replace(/\\right\]/g, "]")
+      .replace(/\\left\|/g, "|")
+      .replace(/\\right\|/g, "|")
+      .replace(/\\left\\{/g, "{")
+      .replace(/\\right\\}/g, "}")
+      .replace(/\\int/g, "∫")
+      .replace(/\\sum/g, "Σ")
+      .replace(/\\sqrt\{([^}]+)\}/g, "√($1)")
+      .replace(/\\sqrt/g, "√")
+      .replace(/\\text\{([^}]+)\}/g, "$1")
+      .replace(/\\circ/g, "°")
+      .replace(/\\perp/g, "⊥")
+      .replace(/\\parallel/g, "∥")
+      .replace(/\\quad/g, " ")
+      .replace(/\\qquad/g, "  ")
+      .replace(/\\;/g, " ")
+      .replace(/\\,/g, " ")
+      .replace(/\\!/g, "")
+      .replace(/\\log_\{10\}/g, "log₁₀")
+      .replace(/\\log_10/g, "log₁₀")
+      .replace(/\\log/g, "log")
+      .replace(/\\ln/g, "ln")
+      .replace(/\\sin/g, "sin")
+      .replace(/\\cos/g, "cos")
+      .replace(/\\tan/g, "tan")
+      .replace(/\\sec/g, "sec")
+      .replace(/\\csc/g, "csc")
+      .replace(/\\cot/g, "cot")
+      .replace(/\\xrightarrow\[(.*?)\]\{(.*?)\}/g, " ──[$2]──> ")
+      .replace(/\\xrightarrow\{(.*?)\}/g, " ──[$1]──> ")
+      .replace(/\\/g, ""); // remove any leftover backslashes
+
+    // Clean double-parens: ((a / b)) -> (a / b)
+    res = res.replace(/\(\(([^\)]+)\)\)/g, "($1)");
+    return res;
+  };
+
   // Inline Markdown & Citation Tokens Renderer
   const renderInlineTokens = (rawText, citations) => {
     if (!rawText) return null;
@@ -165,14 +244,15 @@ export default function ChatCanvas({
         );
       }
 
-      // Math $text$
+      // Math $text$ -> clean math notation
       if (token.startsWith("$") && token.endsWith("$") && token.length > 2) {
+        const cleanInline = cleanMathText(token.slice(1, -1));
         return (
           <span
             key={idx}
             className="font-mono text-xs text-indigo-600 dark:text-indigo-400 font-semibold px-1.5 py-0.5 bg-indigo-50/90 dark:bg-indigo-950/90 border border-indigo-200/80 dark:border-indigo-800/80 rounded-md shadow-2xs"
           >
-            {token.slice(1, -1)}
+            {cleanInline}
           </span>
         );
       }
@@ -271,7 +351,7 @@ export default function ChatCanvas({
       // Formula block $$ ... $$
       if (trimmed.startsWith("$$") && trimmed.endsWith("$$")) {
         flushParagraph(`p-${lineIdx}`);
-        const formulaContent = trimmed.slice(2, -2).trim();
+        const formulaContent = cleanMathText(trimmed.slice(2, -2).trim());
         elements.push(
           <div
             key={`formula-${lineIdx}`}
@@ -286,7 +366,7 @@ export default function ChatCanvas({
             <button
               onClick={() => handleCopyFormula(formulaContent)}
               className="opacity-80 group-hover:opacity-100 px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-heading font-bold flex items-center gap-1 transition-all cursor-pointer shrink-0 shadow-xs"
-              title="Copy Formula LaTeX"
+              title="Copy Formula Text"
             >
               <span className="material-symbols-outlined text-xs">
                 {copiedFormula ? "check" : "content_copy"}

@@ -786,27 +786,6 @@ export default function ChatCanvas({
           </div>
         )}
 
-        {/* Quick Question Chips */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2.5 mb-2 scrollbar-none">
-          <span className="text-[11px] font-heading font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1 shrink-0">
-            <span className="material-symbols-outlined text-xs">auto_awesome</span>
-            High-Yield:
-          </span>
-          {suggestions.map((sugg, idx) => (
-            <button
-              key={idx}
-              onClick={() => onSendMessage(sugg.query, aiMode)}
-              className="px-3 py-1.5 rounded-xl text-xs font-heading font-semibold bg-[var(--surface-soft)] hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 border border-[var(--border)] hover:border-indigo-300 transition-all shrink-0 cursor-pointer flex items-center gap-1.5 shadow-2xs hover:scale-102"
-              title={sugg.query}
-            >
-              <span>{sugg.label}</span>
-              <span className="text-[10px] font-bold px-1.5 py-0.2 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
-                {sugg.badge}
-              </span>
-            </button>
-          ))}
-        </div>
-
         {/* Input Form */}
         <form
           onSubmit={handleSubmit}

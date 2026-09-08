@@ -1,8 +1,8 @@
 {
   "package.json": {
-    "mtime": 1788449611.4210966,
-    "ast_hash": "4a6fd583092d2128f69da423234fcdaa",
-    "semantic_hash": "4a6fd583092d2128f69da423234fcdaa"
+    "mtime": 1788841572.8890088,
+    "ast_hash": "be611ee30bfe2887a37ee41e5890914d",
+    "semantic_hash": ""
   },
   "postcss.config.js": {
     "mtime": 1788449611.4213185,
@@ -10,89 +10,89 @@
     "semantic_hash": "c735540bb63936a123bc867d950c9f69"
   },
   "src/App.jsx": {
-    "mtime": 1788449611.418029,
-    "ast_hash": "ad9770b2ed4a3fd053ae53f77126ea8e",
-    "semantic_hash": "ad9770b2ed4a3fd053ae53f77126ea8e"
+    "mtime": 1788884702.5105808,
+    "ast_hash": "bd53e3039d33912b6e82e1cf0d27c53b",
+    "semantic_hash": ""
   },
   "src/components/Chat/ChatCanvas.jsx": {
-    "mtime": 1788449611.4185288,
-    "ast_hash": "eeff27058a17a34e4a6afc3e909fad64",
-    "semantic_hash": "eeff27058a17a34e4a6afc3e909fad64"
+    "mtime": 1788887658.9616563,
+    "ast_hash": "c56437bc26e2159661ba4e78e0552d50",
+    "semantic_hash": ""
   },
   "src/components/Chat/RagQueryTester.jsx": {
-    "mtime": 1788449611.4185786,
-    "ast_hash": "e91bb0ef2ea9f231575dfb60addc200b",
-    "semantic_hash": "e91bb0ef2ea9f231575dfb60addc200b"
+    "mtime": 1788764121.5237162,
+    "ast_hash": "b378edccef8c70d36ac6f2a1a1c48ed7",
+    "semantic_hash": ""
   },
   "src/components/Library/ArchivePage.jsx": {
-    "mtime": 1788449611.4190607,
-    "ast_hash": "c52f7cc2ddc9d0399ceb1960f07882be",
-    "semantic_hash": "c52f7cc2ddc9d0399ceb1960f07882be"
+    "mtime": 1788849289.4277217,
+    "ast_hash": "8d6a807f89adbfbe26123d52aa230a99",
+    "semantic_hash": ""
   },
   "src/components/Library/Extractor/ExtractedRecordsTable.jsx": {
-    "mtime": 1788449611.4189303,
-    "ast_hash": "2378be0b91d1f7cfa8b322aa5ca8ad1b",
-    "semantic_hash": "2378be0b91d1f7cfa8b322aa5ca8ad1b"
+    "mtime": 1788764121.5241249,
+    "ast_hash": "d0c1c04725953fdc5e7261188b0c332a",
+    "semantic_hash": ""
   },
   "src/components/Library/Extractor/ExtractionLogConsole.jsx": {
-    "mtime": 1788449611.418899,
-    "ast_hash": "7bb99afde56214fc64059313d0a73c8e",
-    "semantic_hash": "7bb99afde56214fc64059313d0a73c8e"
+    "mtime": 1788764121.5241249,
+    "ast_hash": "41fd5e6f9a4c412622949627bbf7c731",
+    "semantic_hash": ""
   },
   "src/components/Library/Extractor/ExtractorHeader.jsx": {
-    "mtime": 1788449611.4188015,
-    "ast_hash": "2c838025eff4b1d050cb281fd5f7e592",
-    "semantic_hash": "2c838025eff4b1d050cb281fd5f7e592"
+    "mtime": 1788764121.5241249,
+    "ast_hash": "2360910ed43941a8bf9c0c77a21f9d88",
+    "semantic_hash": ""
   },
   "src/components/Library/Extractor/ModelSelectorStep.jsx": {
-    "mtime": 1788449611.4188676,
-    "ast_hash": "4c39d580f406f31bd3fcf30489cbb040",
-    "semantic_hash": "4c39d580f406f31bd3fcf30489cbb040"
+    "mtime": 1788764121.5241249,
+    "ast_hash": "816cafdf32c184dcc4d63346d22a986e",
+    "semantic_hash": ""
   },
   "src/components/Library/Extractor/PdfPageViewer.jsx": {
-    "mtime": 1788449611.4188335,
-    "ast_hash": "cad46f9d4380d6caa776e5bf3aa0eebb",
-    "semantic_hash": "cad46f9d4380d6caa776e5bf3aa0eebb"
+    "mtime": 1788764121.5241249,
+    "ast_hash": "99139b0cc8359ab09cd21dc704dca63c",
+    "semantic_hash": ""
   },
   "src/components/Library/KnowledgeExtractorPage.jsx": {
-    "mtime": 1788449611.418968,
-    "ast_hash": "0a2fbe8f66b9e24bc1711e692d641243",
-    "semantic_hash": "0a2fbe8f66b9e24bc1711e692d641243"
+    "mtime": 1788764121.5241249,
+    "ast_hash": "dc0d500e41a55b4a9cd3f989b2d02865",
+    "semantic_hash": ""
   },
   "src/components/Library/LibraryPage.jsx": {
-    "mtime": 1788449611.4190226,
-    "ast_hash": "b6bf0f144e4d2b18231d1ef8c31b8efd",
-    "semantic_hash": "b6bf0f144e4d2b18231d1ef8c31b8efd"
+    "mtime": 1788887686.8437345,
+    "ast_hash": "7783fb757e509f283b1f22530003ceca",
+    "semantic_hash": ""
   },
   "src/components/Navigation/SideNav.jsx": {
-    "mtime": 1788449611.418406,
-    "ast_hash": "7db8ce246aca9fea0bb793af01ec78a8",
-    "semantic_hash": "7db8ce246aca9fea0bb793af01ec78a8"
+    "mtime": 1788887670.3026881,
+    "ast_hash": "1ae15f69275dc4c0ffa1b51c39796c24",
+    "semantic_hash": ""
   },
   "src/components/Navigation/SupportModal.jsx": {
-    "mtime": 1788449611.4183714,
-    "ast_hash": "8653d5e034f10cc029d749b396a7fea9",
-    "semantic_hash": "8653d5e034f10cc029d749b396a7fea9"
+    "mtime": 1788845662.6392097,
+    "ast_hash": "555b05010bf120f2d32e89f789a1a35d",
+    "semantic_hash": ""
   },
   "src/components/Navigation/TopHeader.jsx": {
-    "mtime": 1788449611.4184551,
-    "ast_hash": "7764bb05361e17ae34ce0693c0a0af66",
-    "semantic_hash": "7764bb05361e17ae34ce0693c0a0af66"
+    "mtime": 1788885453.7875881,
+    "ast_hash": "b8b39f409716a463d522041d85365be8",
+    "semantic_hash": ""
   },
   "src/components/Settings/SettingsModal.jsx": {
-    "mtime": 1788449611.419203,
-    "ast_hash": "a4343d197222828782f9a9e635b545a6",
-    "semantic_hash": "a4343d197222828782f9a9e635b545a6"
+    "mtime": 1788845642.6271882,
+    "ast_hash": "75e481e81b957ecf54adda1117bccfd3",
+    "semantic_hash": ""
   },
   "src/components/Sources/SourceRail.jsx": {
-    "mtime": 1788449611.418666,
-    "ast_hash": "43c866000ca7ac1aa295ebf3f69e5f74",
-    "semantic_hash": "43c866000ca7ac1aa295ebf3f69e5f74"
+    "mtime": 1788850426.9130182,
+    "ast_hash": "026cff58fa0de126332a46bcfb6b74c1",
+    "semantic_hash": ""
   },
   "src/components/Subject/AddSubjectModal.jsx": {
-    "mtime": 1788449611.4191256,
-    "ast_hash": "51b6b08ba334e262a9e87f6dfe3f9439",
-    "semantic_hash": "51b6b08ba334e262a9e87f6dfe3f9439"
+    "mtime": 1788845654.1932006,
+    "ast_hash": "f7d01222678a234ce348bd143c1e5def",
+    "semantic_hash": ""
   },
   "src/data/goldenTestSuite.js": {
     "mtime": 1788449611.4182339,
@@ -100,8 +100,8 @@
     "semantic_hash": "486a588094adbedaee912782e1cf8191"
   },
   "src/data/mockData.js": {
-    "mtime": 1788450590.48865,
-    "ast_hash": "f76c186ea6355a2c8a56f71979ff7b05",
+    "mtime": 1788845469.0809999,
+    "ast_hash": "86d961d18b80f958d73cacdc6697007c",
     "semantic_hash": ""
   },
   "src/data/ragRetriever.js": {
@@ -110,9 +110,9 @@
     "semantic_hash": ""
   },
   "src/hooks/useCourseState.js": {
-    "mtime": 1788449611.4195101,
-    "ast_hash": "43adea6a0b2562178d0e1af6c7d3d623",
-    "semantic_hash": "43adea6a0b2562178d0e1af6c7d3d623"
+    "mtime": 1788764121.524169,
+    "ast_hash": "5b9cecd56b338d180da717d40c0c4362",
+    "semantic_hash": ""
   },
   "src/main.jsx": {
     "mtime": 1788449611.4179642,
@@ -145,9 +145,9 @@
     "semantic_hash": "ba17a8875a931313d8de6c543044c565"
   },
   "tailwind.config.js": {
-    "mtime": 1788449611.4213047,
-    "ast_hash": "1db9f7ef581a161dd856f4e5f29becbf",
-    "semantic_hash": "1db9f7ef581a161dd856f4e5f29becbf"
+    "mtime": 1788885363.2752306,
+    "ast_hash": "8c822d0e3cc7e66276175db8ac31bea7",
+    "semantic_hash": ""
   },
   "vite.config.js": {
     "mtime": 1788449640.2493148,
@@ -195,8 +195,48 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1788449611.421062,
-    "ast_hash": "bd1c6bb9ef70a7b496f86fd862818114",
+    "mtime": 1788764121.522169,
+    "ast_hash": "444297375600f8800b91e6e3cbcd1e6b",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/FormulaModal.jsx": {
+    "mtime": 1788764121.5237162,
+    "ast_hash": "cd4884addc43585d3cb539c952e8ee7b",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/PyqModal.jsx": {
+    "mtime": 1788764121.5237162,
+    "ast_hash": "3faf4882278bcc693050ed8c91b65fcb",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/QuizModal.jsx": {
+    "mtime": 1788764121.5237162,
+    "ast_hash": "f3f6992ec74746bf93e669e3be1dcd4d",
+    "semantic_hash": ""
+  },
+  "NOVELTY.md": {
+    "mtime": 1788764121.522169,
+    "ast_hash": "95440179ac1e5c5ea8ba9e79ed678f73",
+    "semantic_hash": ""
+  },
+  "design.md": {
+    "mtime": 1788843542.6157663,
+    "ast_hash": "c992e421dd888518a4a054695ef1a409",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/QuestionBankPage.jsx": {
+    "mtime": 1788887707.2897918,
+    "ast_hash": "c187376f5f45ee02b4b4241ea1c57718",
+    "semantic_hash": ""
+  },
+  "src/components/Quiz/QuizPage.jsx": {
+    "mtime": 1788887695.8197598,
+    "ast_hash": "fbd58375ce5fa664f048d3271e100c89",
+    "semantic_hash": ""
+  },
+  "UI.md": {
+    "mtime": 1788848995.9315925,
+    "ast_hash": "98f296967ea60a5bd20bc4f9dffb51d4",
     "semantic_hash": ""
   }
 }

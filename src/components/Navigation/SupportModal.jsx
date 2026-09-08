@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { HelpCircle, X, CheckCircle2, ExternalLink, Terminal, Shield } from "lucide-react";
 
 export default function SupportModal({ isOpen, onClose }) {
   useEffect(() => {
@@ -20,131 +21,88 @@ export default function SupportModal({ isOpen, onClose }) {
       aria-modal="true"
       aria-labelledby="support-title"
     >
-      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl max-w-lg w-full p-6 shadow-2xl overflow-hidden">
-        {/* Modal Header */}
-        <div className="flex justify-between items-center pb-4 border-b border-[var(--border)]">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-xl overflow-hidden font-sans">
+        {/* Header */}
+        <div className="flex justify-between items-center pb-4 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-xl text-[var(--accent)]">
-              help_outline
-            </span>
-            <h3 id="support-title" className="font-sans font-semibold text-lg text-[var(--ink)]">
-              EduRAG Support & System Status
+            <HelpCircle className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+            <h3 id="support-title" className="font-heading font-bold text-base text-slate-900 dark:text-white">
+              EduRAG Diagnostics & Help
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition-colors cursor-pointer"
+            className="p-1 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
             aria-label="Close Support Dialog"
           >
-            <span className="material-symbols-outlined text-xl">close</span>
+            <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="py-4 space-y-5 text-xs font-sans">
-          {/* Section 1: System Diagnostics */}
+        <div className="py-4 space-y-4 text-xs font-sans">
+          {/* Live System Diagnostics */}
           <div>
-            <h4 className="font-mono font-semibold text-[11px] text-[var(--muted)] uppercase tracking-wider mb-2.5">
-              Live System Diagnostics
+            <h4 className="font-mono font-semibold text-[11px] text-slate-400 uppercase tracking-wider mb-2">
+              System Diagnostics
             </h4>
             <div className="grid grid-cols-2 gap-2 font-mono text-[11px]">
-              <div className="flex items-center justify-between p-2.5 rounded-lg bg-[var(--surface-soft)] border border-[var(--border)]">
-                <span className="text-[var(--ink-soft)]">Ollama LLM Engine</span>
-                <span className="text-[var(--verified)] font-semibold flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--verified)]" />
-                  Connected
-                </span>
-              </div>
-              <div className="flex items-center justify-between p-2.5 rounded-lg bg-[var(--surface-soft)] border border-[var(--border)]">
-                <span className="text-[var(--ink-soft)]">Local Vector Store</span>
-                <span className="text-[var(--verified)] font-semibold flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--verified)]" />
+              <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <span className="text-slate-600 dark:text-slate-400">Ollama Engine</span>
+                <span className="text-emerald-600 font-semibold flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
                   Ready
                 </span>
               </div>
-              <div className="flex items-center justify-between p-2.5 rounded-lg bg-[var(--surface-soft)] border border-[var(--border)]">
-                <span className="text-[var(--ink-soft)]">Textbook Index</span>
-                <span className="text-[var(--verified)] font-semibold flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--verified)]" />
+              <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <span className="text-slate-600 dark:text-slate-400">Vector Store</span>
+                <span className="text-emerald-600 font-semibold flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
                   Indexed
                 </span>
               </div>
-              <div className="flex items-center justify-between p-2.5 rounded-lg bg-[var(--surface-soft)] border border-[var(--border)]">
-                <span className="text-[var(--ink-soft)]">Hybrid Retriever</span>
-                <span className="text-[var(--verified)] font-semibold flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--verified)]" />
-                  Available
+              <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <span className="text-slate-600 dark:text-slate-400">NCERT Corpus</span>
+                <span className="text-emerald-600 font-semibold flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  Grounded
+                </span>
+              </div>
+              <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <span className="text-slate-600 dark:text-slate-400">Offline Cache</span>
+                <span className="text-emerald-600 font-semibold flex items-center gap-1">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  Cached
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Section 2: Keyboard Shortcuts */}
+          {/* Keyboard Shortcuts */}
           <div>
-            <h4 className="font-mono font-semibold text-[11px] text-[var(--muted)] uppercase tracking-wider mb-2.5">
+            <h4 className="font-mono font-semibold text-[11px] text-slate-400 uppercase tracking-wider mb-2">
               Keyboard Shortcuts
             </h4>
             <div className="space-y-1.5">
-              <div className="flex justify-between items-center p-2 rounded-lg bg-[var(--surface-soft)] border border-[var(--border)]">
-                <span className="text-[var(--ink-soft)]">Send message</span>
-                <kbd className="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)] font-semibold">
+              <div className="flex justify-between items-center p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <span className="text-slate-700 dark:text-slate-300">Submit doubt</span>
+                <kbd className="font-mono text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-semibold">
                   Enter
                 </kbd>
               </div>
-              <div className="flex justify-between items-center p-2 rounded-lg bg-[var(--surface-soft)] border border-[var(--border)]">
-                <span className="text-[var(--ink-soft)]">Insert new line in prompt</span>
-                <kbd className="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)] font-semibold">
+              <div className="flex justify-between items-center p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                <span className="text-slate-700 dark:text-slate-300">New line in prompt</span>
+                <kbd className="font-mono text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-semibold">
                   Shift + Enter
                 </kbd>
               </div>
-              <div className="flex justify-between items-center p-2 rounded-lg bg-[var(--surface-soft)] border border-[var(--border)]">
-                <span className="text-[var(--ink-soft)]">Search knowledge library</span>
-                <kbd className="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)] font-semibold">
-                  Ctrl + K
-                </kbd>
-              </div>
-              <div className="flex justify-between items-center p-2 rounded-lg bg-[var(--surface-soft)] border border-[var(--border)]">
-                <span className="text-[var(--ink-soft)]">Close modal dialog</span>
-                <kbd className="font-mono text-[11px] px-2 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--ink)] font-semibold">
-                  Esc
-                </kbd>
-              </div>
-            </div>
-          </div>
-
-          {/* Section 3: Documentation & Help */}
-          <div>
-            <h4 className="font-mono font-semibold text-[11px] text-[var(--muted)] uppercase tracking-wider mb-2">
-              Documentation & Guides
-            </h4>
-            <p className="text-[var(--ink-soft)] leading-relaxed mb-2">
-              EduRAG synchronizes question answering with exact page-level textbook passages to ensure absolute academic rigor.
-            </p>
-            <div className="flex gap-2">
-              <a
-                href="https://github.com/GIRIBALANMA/EduRag-SIH"
-                target="_blank"
-                rel="noreferrer"
-                className="text-xs text-[var(--accent)] hover:underline font-medium inline-flex items-center gap-1"
-              >
-                GitHub Repository
-                <span className="material-symbols-outlined text-xs">open_in_new</span>
-              </a>
-              <span className="text-[var(--muted)]">•</span>
-              <a
-                href="#docs"
-                onClick={(e) => { e.preventDefault(); alert("EduRAG documentation is bundled locally."); }}
-                className="text-xs text-[var(--accent)] hover:underline font-medium inline-flex items-center gap-1"
-              >
-                Local Architecture Guide
-              </a>
             </div>
           </div>
         </div>
 
-        <div className="pt-4 border-t border-[var(--border)] flex justify-end">
+        <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end">
           <button
             onClick={onClose}
-            className="btn-secondary px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer"
+            className="btn-secondary px-4 py-1.5 rounded-xl text-xs font-semibold cursor-pointer"
           >
             Close
           </button>

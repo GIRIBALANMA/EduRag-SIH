@@ -1,94 +1,95 @@
-import React, { useEffect, useState } from "react";
-
-const CONFIDENCE_CONFIG = {
-  high: {
-    label: "NCERT VERIFIED",
-    icon: "verified",
-    badgeClass: "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
-  },
-  partial: {
-    label: "PARTIAL EXCERPT",
-    icon: "check_circle",
-    badgeClass: "bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800",
-  },
-  not_found: {
-    label: "UNVERIFIED",
-    icon: "cancel",
-    badgeClass: "bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800",
-  },
-};
+import React, { useState, useEffect } from "react";
+import {
+  FileText,
+  CheckCircle2,
+  ChevronRight,
+  ChevronLeft,
+  X,
+  BookOpen
+} from "lucide-react";
+import { GLOSSARY_KEYWORDS } from "../../data/mockData";
 
 export default function SourceRail({
   sources = [],
   activeCitationId,
   onSelectCitation,
-  isOpen = true,
+  activeKeyword,
+  onSelectKeyword,
+  isOpen = false,
   onToggleOpen,
   isMobileOpen,
   onCloseMobile
 }) {
-  const [filterConfidence, setFilterConfidence] = useState("all");
+  const [activeRailTab, setActiveRailTab] = useState("citations"); // "citations" | "glossary"
 
-  // Synchronize auto-scroll when active citation changes
+  // Automatically switch to glossary tab when activeKeyword is set
   useEffect(() => {
-    if (!activeCitationId) return;
-
-    const matchingSource = sources?.find(
-      (src) => src.id === activeCitationId || src.citationNum === activeCitationId
-    );
-
-    if (matchingSource) {
-      const el = document.getElementById(`source-card-${matchingSource.id}`);
+    if (activeKeyword) {
+      setActiveRailTab("glossary");
+      const el = document.getElementById(`keyword-card-${activeKeyword.replace(/\s+/g, "-")}`);
       if (el) {
         el.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
     }
-  }, [activeCitationId, sources]);
+  }, [activeKeyword]);
 
-  const filteredSources = sources?.filter((src) => {
-    if (filterConfidence === "all") return true;
-    return src.confidence === filterConfidence;
-  });
+  // Synchronize tab when activeCitationId changes
+  useEffect(() => {
+    if (activeCitationId) {
+      setActiveRailTab("citations");
+    }
+  }, [activeCitationId]);
+
+  // Selected single citation
+  const selectedSource =
+    sources?.find(
+      (src) =>
+        src.id === activeCitationId ||
+        src.citationNum === activeCitationId ||
+        String(src.id) === String(activeCitationId) ||
+        String(src.citationNum) === String(activeCitationId)
+    ) ||
+    sources?.[0] ||
+    null;
 
   // Collapsed desktop strip
   if (!isOpen && !isMobileOpen) {
     return (
       <aside
-        className="hidden md:flex flex-col items-center justify-between w-12 h-full bg-[var(--surface-soft)] border-l border-[var(--border)] py-4 shrink-0 transition-all duration-200 select-none"
-        aria-label="Collapsed Grounded Sources Sidebar"
+        className="hidden md:flex flex-col items-center justify-between w-10 h-full bg-slate-50 dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 py-4 shrink-0 select-none transition-all"
+        aria-label="Collapsed Citations Bar"
       >
         <button
           onClick={onToggleOpen}
-          className="p-1.5 rounded-xl text-slate-400 hover:text-[var(--ink)] hover:bg-[var(--surface)] transition-colors cursor-pointer"
-          title="Expand Grounded Sources Sidebar"
-          aria-label="Expand Grounded Sources Sidebar"
+          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          title="Expand Evidence Panel"
         >
-          <span className="material-symbols-outlined text-xl">chevron_left</span>
+          <ChevronLeft className="w-4 h-4" />
         </button>
 
         <div
           onClick={onToggleOpen}
           className="flex-1 flex flex-col items-center justify-center cursor-pointer group"
-          title="Click to expand NCERT Grounded Sources"
+          title="Click to view Citation Evidence"
         >
-          <span className="font-heading text-[11px] font-bold text-slate-400 group-hover:text-indigo-600 [writing-mode:vertical-rl] tracking-wider uppercase flex items-center gap-2 transition-colors">
-            NCERT Passages
-            <span className="w-5 h-5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-[10px] font-mono [writing-mode:horizontal-tb] font-bold border border-indigo-200 dark:border-indigo-800">
-              {sources?.length || 0}
-            </span>
+          <span className="font-heading text-[10px] font-bold text-slate-400 group-hover:text-indigo-600 [writing-mode:vertical-rl] tracking-wider uppercase flex items-center gap-2">
+            Citation Evidence
           </span>
         </div>
 
         <button
           onClick={onToggleOpen}
-          className="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center transition-transform hover:scale-110 cursor-pointer border border-indigo-200/60 dark:border-indigo-800/60"
-          title="Open NCERT Sources"
+          className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center cursor-pointer border border-indigo-200 dark:border-indigo-800"
+          title="Open Citations"
         >
-          <span className="material-symbols-outlined text-base">auto_stories</span>
+          <FileText className="w-3.5 h-3.5" />
         </button>
       </aside>
     );
   }
+
+  // Keywords list available in glossary
+  const glossaryEntries = Object.values(GLOSSARY_KEYWORDS);
 
   return (
     <>
@@ -96,177 +97,230 @@ export default function SourceRail({
       {isMobileOpen && (
         <div
           onClick={onCloseMobile}
-          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-xs md:hidden"
+          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-xs md:hidden"
         />
       )}
 
-      {/* Main Grounded Sources Sidebar */}
+      {/* Main Compact Panel (Width ~ 300px, sleek, compact, low cognitive load) */}
       <aside
-        className={`w-[var(--source-width)] bg-[var(--surface)] border-l border-[var(--border)] flex flex-col h-full shrink-0 overflow-hidden transition-all duration-200 ${
+        className={`w-72 sm:w-80 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 flex flex-col h-full shrink-0 overflow-hidden transition-all duration-200 ${
           isMobileOpen
-            ? "fixed inset-y-0 right-0 z-50 bg-[var(--surface)] shadow-2xl flex"
+            ? "fixed inset-y-0 right-0 z-50 bg-white dark:bg-slate-900 shadow-2xl flex"
             : "flex"
         }`}
-        aria-label="Grounded Source Evidence Rail"
+        aria-label="Compact Citation and Concept Glossary Rail"
       >
-        {/* Sticky Sidebar Header */}
-        <div className="p-4 border-b border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-sm sticky top-0 z-10 space-y-2.5">
+        {/* Sticky Compact Header */}
+        <div className="p-3 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md sticky top-0 z-10 space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                <span className="material-symbols-outlined text-base">
-                  auto_stories
-                </span>
-              </div>
-              <div>
-                <h3 className="font-heading font-bold text-xs text-[var(--ink)] tracking-tight uppercase">
-                  NCERT Citations
-                </h3>
-                <p className="text-[10px] text-slate-400">Class 10th–12th Textbooks</p>
-              </div>
-              <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-bold border border-indigo-200 dark:border-indigo-800">
-                {sources?.length || 0}
-              </span>
+              <FileText className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              <h3 className="font-heading font-bold text-xs text-slate-900 dark:text-white uppercase tracking-wider">
+                {activeRailTab === "citations" ? "Selected Citation" : "Glossary Terms"}
+              </h3>
             </div>
 
             <div className="flex items-center gap-1">
-              {/* Desktop Collapse Button */}
               {onToggleOpen && (
                 <button
                   onClick={onToggleOpen}
-                  className="hidden md:flex p-1.5 rounded-lg text-slate-400 hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition-colors cursor-pointer"
-                  title="Collapse Sidebar"
-                  aria-label="Collapse Grounded Sources Sidebar"
+                  className="hidden md:flex p-1 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+                  title="Collapse Panel"
                 >
-                  <span className="material-symbols-outlined text-lg">chevron_right</span>
+                  <ChevronRight className="w-4 h-4" />
                 </button>
               )}
-
-              {/* Mobile Close Button */}
               {isMobileOpen && (
                 <button
                   onClick={onCloseMobile}
-                  className="p-1 rounded-lg text-slate-400 hover:text-[var(--ink)]"
-                  aria-label="Close Source Drawer"
+                  className="p-1 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-lg">close</span>
+                  <X className="w-4 h-4" />
                 </button>
               )}
             </div>
           </div>
 
-          {/* Quick Confidence Filter Pills */}
-          <div className="flex items-center gap-1.5 pt-1 text-[10px] font-heading">
+          {/* Clean Segmented Tab Control */}
+          <div className="flex items-center gap-1 p-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-heading font-medium">
             <button
-              onClick={() => setFilterConfidence("all")}
-              className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer font-bold ${
-                filterConfidence === "all"
-                  ? "bg-indigo-600 text-white shadow-xs"
-                  : "bg-[var(--surface-soft)] text-slate-500 hover:text-[var(--ink)] border border-[var(--border)]"
+              onClick={() => setActiveRailTab("citations")}
+              className={`flex-1 py-1 rounded-md transition-colors cursor-pointer text-center font-bold ${
+                activeRailTab === "citations"
+                  ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs"
+                  : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
-              All ({sources?.length || 0})
+              Citation {selectedSource ? `[${selectedSource.citationNum || 1}]` : ""}
             </button>
             <button
-              onClick={() => setFilterConfidence("high")}
-              className={`px-2.5 py-1 rounded-lg transition-colors cursor-pointer font-bold ${
-                filterConfidence === "high"
-                  ? "bg-emerald-600 text-white shadow-xs"
-                  : "bg-[var(--surface-soft)] text-slate-500 hover:text-[var(--ink)] border border-[var(--border)]"
+              onClick={() => setActiveRailTab("glossary")}
+              className={`flex-1 py-1 rounded-md transition-colors cursor-pointer text-center font-bold ${
+                activeRailTab === "glossary"
+                  ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs"
+                  : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
-              Verified ({sources?.filter((s) => s.confidence === "high").length || 0})
+              Glossary Terms
             </button>
           </div>
         </div>
 
-        {/* Evidence Cards List */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/50 dark:bg-[#0B1120]">
-          {(!filteredSources || filteredSources.length === 0) ? (
-            <div className="text-center py-12 px-4 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)]">
-              <span className="material-symbols-outlined text-3xl text-slate-400 mb-2">
-                menu_book
-              </span>
-              <h4 className="font-heading font-semibold text-xs text-[var(--ink)]">
-                No supporting passages yet
-              </h4>
-              <p className="text-[11px] text-slate-400 mt-1">
-                Ask a subject doubt to inspect exact NCERT textbook page references and citations.
-              </p>
-            </div>
-          ) : (
-            filteredSources.map((src) => {
-              const isFocused =
-                activeCitationId === src.id || activeCitationId === src.citationNum;
-              const conf = CONFIDENCE_CONFIG[src.confidence] || CONFIDENCE_CONFIG.high;
-
-              return (
-                <div
-                  key={src.id}
-                  id={`source-card-${src.id}`}
-                  onClick={() => onSelectCitation(src.id)}
-                  className={`group p-4 rounded-2xl border transition-all duration-200 cursor-pointer glow-card ${
-                    isFocused
-                      ? "source-card-active shadow-lg bg-[var(--surface)] ring-2 ring-indigo-500"
-                      : "bg-[var(--surface)] border-[var(--border)] hover:border-indigo-300 shadow-2xs"
-                  }`}
-                  role="button"
-                  tabIndex={0}
-                  aria-pressed={isFocused}
-                >
-                  {/* Top Row: Citation chip + Confidence Badge */}
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span
-                      className={`font-mono font-bold text-xs px-2.5 py-0.5 rounded-lg ${
-                        isFocused
-                          ? "bg-indigo-600 text-white shadow-xs"
-                          : "bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-800/60"
-                      }`}
-                    >
-                      [{src.citationNum}]
-                    </span>
-
-                    <span
-                      className={`inline-flex items-center gap-1 font-heading text-[10px] font-bold px-2 py-0.5 rounded-full border ${conf.badgeClass}`}
-                    >
-                      <span className="material-symbols-outlined text-[12px]">
-                        {conf.icon}
-                      </span>
-                      {conf.label}
-                    </span>
-                  </div>
-
-                  {/* Book, Chapter & Page Metadata */}
-                  <h4 className="font-heading font-bold text-xs text-[var(--ink)] leading-snug mb-1">
-                    {src.book || "NCERT Textbook"}
+        {/* Content Body */}
+        <div className="flex-1 overflow-y-auto p-3.5 space-y-3 bg-white dark:bg-slate-900">
+          {/* TAB 1: COMPACT SINGLE SELECTED CITATION */}
+          {activeRailTab === "citations" && (
+            <div className="space-y-3">
+              {!selectedSource ? (
+                <div className="text-center py-12 px-3 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900">
+                  <BookOpen className="w-6 h-6 text-slate-400 mx-auto mb-2" />
+                  <h4 className="font-heading font-medium text-xs text-slate-900 dark:text-white">
+                    No citation selected
                   </h4>
-
-                  <div className="flex items-center gap-2 font-sans text-[11px] text-slate-500 mb-2">
-                    <span className="truncate font-medium">{src.chapter || "Chapter 1"}</span>
-                    <span>•</span>
-                    <span className="font-bold text-indigo-600 dark:text-indigo-400 shrink-0 font-mono">
-                      {src.page?.startsWith("pg") || src.page?.startsWith("Page") ? src.page : `Page ${src.page}`}
-                    </span>
-                  </div>
-
-                  {/* Verbatim Excerpt Quote */}
-                  <blockquote className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed italic border-l-2 border-indigo-500 pl-2.5 py-1 my-2 bg-indigo-50/30 dark:bg-indigo-950/30 rounded-r-lg font-sans">
-                    "{src.excerpt}"
-                  </blockquote>
-
-                  {/* Similarity Score & Context Header */}
-                  <div className="flex items-center justify-between pt-2 mt-2 border-t border-[var(--border)] text-[11px] font-sans text-slate-500">
-                    <span className="flex items-center gap-1 font-medium">
-                      <span className="material-symbols-outlined text-xs text-emerald-500">verified</span>
-                      NCERT Match:
-                    </span>
-                    <span className="font-bold font-mono text-emerald-600 dark:text-emerald-400">
-                      {src.similarityScore ? `${Math.round(src.similarityScore * 100)}%` : "95%"}
-                    </span>
-                  </div>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                    Click any citation chip like [1] in the assistant's answer to view its grounded textbook reference.
+                  </p>
                 </div>
-              );
-            })
+              ) : (
+                <>
+                  {/* Quick Citation Switcher Row (if multiple citations exist) */}
+                  {sources && sources.length > 1 && (
+                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                      <span className="text-[11px] text-slate-400 font-medium">Switch Citation:</span>
+                      <div className="flex items-center gap-1 overflow-x-auto">
+                        {sources.map((src, idx) => {
+                          const isCurrent = selectedSource.id === src.id;
+                          const num = src.citationNum || idx + 1;
+                          return (
+                            <button
+                              key={src.id || idx}
+                              onClick={() => onSelectCitation(src.id)}
+                              className={`px-2 py-0.5 rounded text-xs font-mono font-medium transition-colors cursor-pointer ${
+                                isCurrent
+                                  ? "bg-indigo-600 text-white shadow-2xs"
+                                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                              }`}
+                              title={`View Citation [${num}]`}
+                            >
+                              [{num}]
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ONLY the Single Selected Citation Card */}
+                  <div
+                    id={`source-card-${selectedSource.id}`}
+                    className="card-flat p-4 rounded-xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 space-y-3.5 animate-entrance"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono font-semibold text-xs px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-800/60">
+                        Citation [{selectedSource.citationNum || 1}]
+                      </span>
+
+                      <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200/60 dark:border-emerald-800/60">
+                        <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
+                        NCERT Verified
+                      </span>
+                    </div>
+
+                    <div>
+                      <h4 className="font-heading font-semibold text-xs text-slate-900 dark:text-white">
+                        {selectedSource.book || "NCERT Textbook"}
+                      </h4>
+
+                      <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 font-mono">
+                        <span>{selectedSource.chapter || "Chapter 1"}</span>
+                        <span>•</span>
+                        <span className="text-indigo-600 dark:text-indigo-400 font-medium">
+                          {selectedSource.page}
+                        </span>
+                      </div>
+                    </div>
+
+                    <blockquote className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed italic border-l-2 border-indigo-500 pl-3 py-1 bg-slate-50 dark:bg-slate-800/50 rounded-r">
+                      "{selectedSource.excerpt}"
+                    </blockquote>
+
+                    {selectedSource.fullText && selectedSource.fullText !== selectedSource.excerpt && (
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed bg-slate-50/50 dark:bg-slate-800/30 p-2.5 rounded-lg border border-slate-100 dark:border-slate-800">
+                        {selectedSource.fullText}
+                      </div>
+                    )}
+
+                    <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 font-mono">
+                      <span>Similarity Score</span>
+                      <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+                        {selectedSource.similarityScore
+                          ? `${Math.round(selectedSource.similarityScore * 100)}% Match`
+                          : "96% Match"}
+                      </span>
+                    </div>
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+
+          {/* TAB 2: STANDALONE KEYWORD EXPLANATIONS */}
+          {activeRailTab === "glossary" && (
+            <div className="space-y-2.5">
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                Click any highlighted keyword in the response to inspect its definition.
+              </div>
+
+              {glossaryEntries.map((item) => {
+                const isSelected =
+                  activeKeyword &&
+                  activeKeyword.toLowerCase() === item.term.toLowerCase();
+
+                return (
+                  <div
+                    key={item.term}
+                    id={`keyword-card-${item.term.replace(/\s+/g, "-")}`}
+                    onClick={() => onSelectKeyword && onSelectKeyword(item.term)}
+                    className={`card-flat p-3 rounded-xl transition-all cursor-pointer ${
+                      isSelected
+                        ? "border-indigo-500 ring-1 ring-indigo-500 shadow-2xs"
+                        : "hover:border-slate-300 dark:hover:border-slate-700"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1 mb-1">
+                      <span className="font-heading font-semibold text-xs text-slate-900 dark:text-white">
+                        {item.term}
+                      </span>
+                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">
+                        {item.subject}
+                      </span>
+                    </div>
+
+                    <p className="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed font-sans mb-2">
+                      {item.definition}
+                    </p>
+
+                    {item.explanation && (
+                      <div className="text-[10.5px] text-slate-600 dark:text-slate-400 leading-relaxed bg-slate-50 dark:bg-slate-800/60 p-2 rounded border border-slate-100 dark:border-slate-800 mb-2">
+                        {item.explanation}
+                      </div>
+                    )}
+
+                    {item.formula && (
+                      <div className="font-mono text-[11px] font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/40 p-1.5 rounded border border-indigo-200/60 dark:border-indigo-800/60 mb-2">
+                        {item.formula}
+                      </div>
+                    )}
+
+                    {item.cbseKey && (
+                      <div className="text-[10px] text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 p-1.5 rounded border border-amber-200/80 dark:border-amber-900 font-medium">
+                        {item.cbseKey}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           )}
         </div>
       </aside>

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Settings, X, Sliders } from "lucide-react";
 
 export default function SettingsModal({ isOpen, onClose }) {
   const [ollamaUrl, setOllamaUrl] = useState("http://localhost:11434");
@@ -39,63 +40,60 @@ export default function SettingsModal({ isOpen, onClose }) {
       aria-modal="true"
       aria-labelledby="settings-title"
     >
-      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl max-w-lg w-full p-6 shadow-2xl overflow-hidden font-sans">
-        <div className="flex justify-between items-center pb-4 border-b border-[var(--border)]">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-xl overflow-hidden font-sans">
+        <div className="flex justify-between items-center pb-4 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-xl text-[var(--accent)]">
-              settings
-            </span>
-            <h3 id="settings-title" className="font-semibold text-base text-[var(--ink)]">
-              EduRAG Settings
+            <Settings className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+            <h3 id="settings-title" className="font-heading font-bold text-base text-slate-900 dark:text-white">
+              EduRAG Configuration
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition-colors cursor-pointer"
+            className="p-1 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
             aria-label="Close settings"
           >
-            <span className="material-symbols-outlined text-xl">close</span>
+            <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSave} className="py-5 space-y-5 text-xs">
-          {/* Section 1: Local LLM Configuration */}
+        <form onSubmit={handleSave} className="py-4 space-y-4 text-xs">
           <div className="space-y-3">
-            <h4 className="font-mono font-semibold text-[11px] text-[var(--muted)] uppercase tracking-wider">
-              Local LLM Configuration
+            <h4 className="font-mono font-semibold text-[11px] text-slate-400 uppercase tracking-wider">
+              Local LLM & Inference
             </h4>
 
             <div>
-              <label className="block text-[var(--ink-soft)] font-medium mb-1">
-                Ollama Server URL
+              <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
+                Ollama Endpoint URL
               </label>
               <input
                 type="text"
                 value={ollamaUrl}
                 onChange={(e) => setOllamaUrl(e.target.value)}
-                className="w-full bg-[var(--surface-soft)] border border-[var(--border)] rounded-lg p-2.5 font-mono text-xs text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[var(--verified)]"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2 font-mono text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-[var(--ink-soft)] font-medium mb-1">
+                <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                   Default Model
                 </label>
                 <select
                   value={defaultModel}
                   onChange={(e) => setDefaultModel(e.target.value)}
-                  className="w-full bg-[var(--surface-soft)] border border-[var(--border)] rounded-lg p-2 text-xs font-mono text-[var(--ink)] focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2 text-xs font-mono text-slate-900 dark:text-white focus:outline-none"
                 >
-                  <option value="qwen2.5:3b">qwen2.5:3b (Fast)</option>
+                  <option value="qwen2.5:3b">qwen2.5:3b (Recommended)</option>
                   <option value="deepseek-r1:1.5b">deepseek-r1:1.5b (Reasoning)</option>
                 </select>
               </div>
 
               <div>
-                <div className="flex justify-between text-[var(--ink-soft)] font-medium mb-1">
+                <div className="flex justify-between text-slate-700 dark:text-slate-300 font-medium mb-1">
                   <span>Temperature</span>
-                  <span className="font-mono text-[var(--ink)]">{temperature}</span>
+                  <span className="font-mono text-slate-900 dark:text-white">{temperature}</span>
                 </div>
                 <input
                   type="range"
@@ -104,56 +102,53 @@ export default function SettingsModal({ isOpen, onClose }) {
                   step="0.05"
                   value={temperature}
                   onChange={(e) => setTemperature(parseFloat(e.target.value))}
-                  className="w-full accent-[var(--verified)] cursor-pointer"
+                  className="w-full accent-indigo-600 cursor-pointer"
                 />
               </div>
             </div>
           </div>
 
-          {/* Section 2: Retrieval Settings */}
-          <div className="space-y-3 pt-3 border-t border-[var(--border)]">
-            <h4 className="font-mono font-semibold text-[11px] text-[var(--muted)] uppercase tracking-wider">
-              Retrieval & Grounding
+          <div className="space-y-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+            <h4 className="font-mono font-semibold text-[11px] text-slate-400 uppercase tracking-wider">
+              Textbook Vector Grounding
             </h4>
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-[var(--ink-soft)] font-medium mb-1">
+                <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                   Top-K Passages
                 </label>
                 <select
                   value={topK}
                   onChange={(e) => setTopK(Number(e.target.value))}
-                  className="w-full bg-[var(--surface-soft)] border border-[var(--border)] rounded-lg p-2 text-xs font-mono text-[var(--ink)] focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2 text-xs font-mono text-slate-900 dark:text-white focus:outline-none"
                 >
                   <option value="3">3 passages</option>
                   <option value="5">5 passages (Default)</option>
-                  <option value="8">8 passages</option>
                 </select>
               </div>
 
               <div>
-                <label className="block text-[var(--ink-soft)] font-medium mb-1">
-                  Retriever Engine
+                <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
+                  Retrieval Strategy
                 </label>
                 <select
                   value={retrieverEngine}
                   onChange={(e) => setRetrieverEngine(e.target.value)}
-                  className="w-full bg-[var(--surface-soft)] border border-[var(--border)] rounded-lg p-2 text-xs font-mono text-[var(--ink)] focus:outline-none"
+                  className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-2 text-xs font-mono text-slate-900 dark:text-white focus:outline-none"
                 >
-                  <option value="hybrid">BM25 + Vector (Hybrid)</option>
+                  <option value="hybrid">Dense Vector + BM25</option>
                   <option value="vector">Dense Vector Only</option>
-                  <option value="bm25">Lexical BM25 Only</option>
                 </select>
               </div>
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between">
+          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <button
               type="button"
               onClick={handleReset}
-              className="text-xs text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
+              className="text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
             >
               Reset Defaults
             </button>
@@ -162,15 +157,15 @@ export default function SettingsModal({ isOpen, onClose }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="btn-secondary px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer"
+                className="btn-secondary px-4 py-1.5 rounded-lg text-xs font-semibold cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="btn-accent px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer shadow-xs"
+                className="btn-primary px-4 py-1.5 rounded-lg text-xs font-heading font-bold cursor-pointer"
               >
-                Save Changes
+                Save
               </button>
             </div>
           </div>

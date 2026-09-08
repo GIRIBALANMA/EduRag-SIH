@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { PlusCircle, X } from "lucide-react";
 
 export default function AddSubjectModal({ isOpen, onClose, onAddCourse }) {
   const [title, setTitle] = useState("");
@@ -24,20 +25,25 @@ export default function AddSubjectModal({ isOpen, onClose, onAddCourse }) {
 
     const newCourse = {
       id: `course-${Date.now()}`,
+      grade: "12",
+      gradeLabel: "Class 12th",
       courseId: `course.${code.toLowerCase()}`,
       unitId: `u1-${code.toLowerCase()}`,
       title: title.trim(),
       code: code.trim().toUpperCase(),
       topic: topic.trim() || "Foundational Concepts & Principles",
-      icon: "school",
-      textbook: textbook.trim() || "Course Textbook & Primary Syllabus",
+      icon: "BookOpen",
+      textbook: textbook.trim() || "NCERT Textbook & Primary Syllabus",
       pagesIndexed: Math.floor(Math.random() * 250) + 150,
       chunkCount: Math.floor(Math.random() * 1500) + 800,
       status: "Indexed",
       lastIndexed: "Just now",
+      materials: [
+        { id: `m-${Date.now()}`, title: `${title} Textbook PDF`, type: "textbook", pages: "1-200", size: "15.0 MB" }
+      ],
       chapters: [
-        { title: "Unit 1 — Course Introduction & Fundamentals", startPage: 1, endPage: 50 },
-        { title: "Unit 2 — Core Theoretical Principles", startPage: 51, endPage: 120 }
+        { title: "Unit 1 — Course Introduction & Fundamentals", startPage: 1, endPage: 50, weightage: "6 Marks" },
+        { title: "Unit 2 — Core Theoretical Principles", startPage: 51, endPage: 120, weightage: "8 Marks" }
       ],
       messages: [
         {
@@ -81,29 +87,27 @@ export default function AddSubjectModal({ isOpen, onClose, onAddCourse }) {
       aria-modal="true"
       aria-labelledby="add-subject-title"
     >
-      <div className="bg-[var(--surface)] border border-[var(--border)] rounded-2xl max-w-lg w-full p-6 shadow-2xl overflow-hidden font-sans">
-        <div className="flex justify-between items-center pb-4 border-b border-[var(--border)]">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-xl overflow-hidden font-sans">
+        <div className="flex justify-between items-center pb-4 border-b border-slate-200 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-xl text-[var(--accent)]">
-              add_circle
-            </span>
-            <h3 id="add-subject-title" className="font-semibold text-base text-[var(--ink)]">
-              Add New Subject & Course
+            <PlusCircle className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+            <h3 id="add-subject-title" className="font-heading font-bold text-base text-slate-900 dark:text-white">
+              Add New Subject & NCERT Book
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--surface-soft)] transition-colors cursor-pointer"
+            className="p-1 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
             aria-label="Close dialog"
           >
-            <span className="material-symbols-outlined text-xl">close</span>
+            <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="py-5 space-y-4 text-xs">
+        <form onSubmit={handleSubmit} className="py-4 space-y-3.5 text-xs">
           <div>
-            <label className="block text-[var(--ink-soft)] font-medium mb-1.5">
-              Subject Title <span className="text-[var(--missing)]">*</span>
+            <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
+              Subject Title <span className="text-rose-500">*</span>
             </label>
             <input
               type="text"
@@ -111,64 +115,64 @@ export default function AddSubjectModal({ isOpen, onClose, onAddCourse }) {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Computer Science"
-              className="w-full bg-[var(--surface-soft)] border border-[var(--border)] rounded-lg p-2.5 text-xs text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[var(--verified)]"
+              className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[var(--ink-soft)] font-medium mb-1.5">
-                Course Code <span className="text-[var(--missing)]">*</span>
+              <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
+                Subject Code <span className="text-rose-500">*</span>
               </label>
               <input
                 type="text"
                 required
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
-                placeholder="e.g. CS101"
-                className="w-full bg-[var(--surface-soft)] border border-[var(--border)] rounded-lg p-2.5 text-xs font-mono font-bold text-[var(--ink)] uppercase focus:outline-none focus:ring-1 focus:ring-[var(--verified)]"
+                placeholder="e.g. CS-12"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs font-mono font-bold text-slate-900 dark:text-white uppercase focus:outline-none focus:ring-1 focus:ring-indigo-500"
               />
             </div>
             <div>
-              <label className="block text-[var(--ink-soft)] font-medium mb-1.5">
-                Primary Topic
+              <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
+                Primary Focus Topic
               </label>
               <input
                 type="text"
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
-                placeholder="e.g. Data Structures"
-                className="w-full bg-[var(--surface-soft)] border border-[var(--border)] rounded-lg p-2.5 text-xs text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[var(--verified)]"
+                placeholder="e.g. Python & SQL Data Structures"
+                className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-[var(--ink-soft)] font-medium mb-1.5">
-              Textbook Name
+            <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
+              NCERT Textbook Title
             </label>
             <input
               type="text"
               value={textbook}
               onChange={(e) => setTextbook(e.target.value)}
-              placeholder="e.g. Introduction to Computer Science"
-              className="w-full bg-[var(--surface-soft)] border border-[var(--border)] rounded-lg p-2.5 text-xs text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[var(--verified)]"
+              placeholder="e.g. NCERT Computer Science with Python"
+              className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
             />
           </div>
 
-          <div className="pt-4 border-t border-[var(--border)] flex justify-end gap-2.5">
+          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="btn-secondary px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer"
+              className="btn-secondary px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="btn-accent px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer shadow-xs"
+              className="btn-primary px-4 py-2 rounded-xl text-xs font-heading font-bold cursor-pointer"
             >
-              Create Subject
+              Add Subject to Library
             </button>
           </div>
         </form>

@@ -3,86 +3,174 @@
 @tailwind utilities;
 
 /* ═════════════════════════════════════════════════
-   10-12TH STANDARD EDURAG DESIGN SYSTEM & PALETTE
+   EDURAG DESIGN SYSTEM: MINIMALIST & HYBRID GLASS
+   Zero Gradients • True White Light Theme • Lucide Icons
    ═════════════════════════════════════════════════ */
 :root {
   --ink: #0F172A;
   --ink-soft: #334155;
   --muted: #64748B;
-  --background: #F8FAFC;
+  --background: #FFFFFF;
   --surface: #FFFFFF;
-  --surface-soft: #F1F5F9;
+  --surface-soft: #F8FAFC;
+  --surface-hover: #F1F5F9;
   --border: #E2E8F0;
-  --border-subtle: #EDF2F7;
+  --border-subtle: #F1F5F9;
   
   /* Status & Verification */
-  --verified: #10B981;
-  --verified-soft: #D1FAE5;
-  --partial: #F59E0B;
-  --partial-soft: #FEF3C7;
-  --missing: #EF4444;
-  --missing-soft: #FEE2E2;
+  --verified: #059669;
+  --verified-soft: #ECFDF5;
+  --partial: #D97706;
+  --partial-soft: #FFFBEB;
+  --missing: #DC2626;
+  --missing-soft: #FEF2F2;
   --accent: #4F46E5;
   --accent-soft: #EEF2FF;
   
-  /* High School Subject Identifiers */
+  /* Subject Solid Identifiers (Zero Gradients) */
   --physics: #0284C7;
-  --physics-soft: #E0F2FE;
+  --physics-soft: #F0F9FF;
   --chemistry: #059669;
-  --chemistry-soft: #D1FAE5;
+  --chemistry-soft: #ECFDF5;
   --maths: #7C3AED;
-  --maths-soft: #EDE9FE;
+  --maths-soft: #F5F3FF;
   --biology: #E11D48;
-  --biology-soft: #FFE4E6;
+  --biology-soft: #FFF1F2;
   --cs: #D97706;
-  --cs-soft: #FEF3C7;
+  --cs-soft: #FFFBEB;
   
+  --surface-elevated: #FFFFFF;
+  --surface-modal: #FFFFFF;
+  --border-strong: #CBD5E1;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 20px;
   --radius-2xl: 24px;
-  --sidebar-width: 88px;
-  --source-width: 320px;
-  --header-height: 66px;
+  --sidebar-width: 80px;
+  --header-height: 64px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ═════════════════════════════════════════════════
+   MATERIAL DESIGN 2 & KAREN YING REAL DARK THEME
+   Baseline Canvas: #121212 • Elevation via Lightness
+   Text Opacity: 87% (High) / 60% (Medium) / 38% (Low)
+   Desaturated 200-Tone Accents • Translucent Borders
+   ═════════════════════════════════════════════════ */
 html.dark {
-  --background: #090D16;
-  --surface: #0F172A;
-  --surface-soft: #1E293B;
-  --border: #334155;
-  --border-subtle: #1E293B;
-  --ink: #F8FAFC;
-  --ink-soft: #CBD5E1;
-  --muted: #94A3B8;
+  /* Surface Elevation Scale (Base #121212) */
+  --background: #121212;        /* 00dp: Canvas Base (0% overlay) */
+  --surface: #1E1E1E;           /* 01dp: Main Cards, Panels, Rail (5% overlay) */
+  --surface-elevated: #242424;  /* 03dp: Raised Cards, Active Containers (8% overlay) */
+  --surface-soft: #282828;      /* 04dp: Top Header, Inputs, Badges (9% overlay) */
+  --surface-hover: #2E2E2E;     /* 08dp: Hovered Items, Menus (12% overlay) */
+  --surface-modal: #343434;     /* 16dp: Modals, Dialogs, Floating Sheets (15% overlay) */
+  --surface-top: #383838;       /* 24dp: Highest Elevation Overlays (16% overlay) */
   
-  --verified: #10B981;
-  --verified-soft: rgba(16, 185, 129, 0.16);
-  --partial: #F59E0B;
-  --partial-soft: rgba(245, 158, 11, 0.16);
-  --missing: #EF4444;
-  --missing-soft: rgba(239, 68, 68, 0.16);
-  --accent: #6366F1;
-  --accent-soft: rgba(99, 102, 241, 0.16);
+  /* Borders & Dividers: Subtle translucent lines */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Typography Hierarchy (M2 WCAG AA Contrast Ratios) */
+  --ink: rgba(255, 255, 255, 0.87);      /* High emphasis: titles & primary text */
+  --ink-soft: rgba(255, 255, 255, 0.60); /* Medium emphasis: body & secondary text */
+  --muted: rgba(255, 255, 255, 0.38);    /* Low emphasis: hints, icons, disabled */
   
-  --physics: #38BDF8;
-  --physics-soft: rgba(56, 189, 248, 0.15);
-  --chemistry: #34D399;
-  --chemistry-soft: rgba(52, 211, 153, 0.15);
-  --maths: #A78BFA;
-  --maths-soft: rgba(167, 139, 250, 0.15);
-  --biology: #FB7185;
-  --biology-soft: rgba(251, 113, 133, 0.15);
-  --cs: #FBBF24;
-  --cs-soft: rgba(251, 191, 36, 0.15);
+  /* Desaturated Status & Verification (M2 200 tones, 4.5:1 compliant) */
+  --verified: #6EE7B7;          /* Mint Emerald */
+  --verified-soft: rgba(110, 231, 183, 0.14);
+  --partial: #FCD34D;           /* Warm Amber */
+  --partial-soft: rgba(252, 211, 77, 0.14);
+  --missing: #FCA5A5;           /* Soft Coral */
+  --missing-soft: rgba(252, 165, 165, 0.14);
+  --accent: #A5B4FC;            /* Desaturated Pastel Indigo (200 tone) */
+  --accent-soft: rgba(165, 180, 252, 0.14);
+  
+  /* Desaturated Subject Identifiers */
+  --physics: #7DD3FC;          /* Soft Sky */
+  --physics-soft: rgba(125, 211, 252, 0.14);
+  --chemistry: #6EE7B7;        /* Soft Mint */
+  --chemistry-soft: rgba(110, 231, 183, 0.14);
+  --maths: #C4B5FD;            /* Soft Lavender */
+  --maths-soft: rgba(196, 181, 253, 0.14);
+  --biology: #FDA4AF;          /* Soft Rose */
+  --biology-soft: rgba(253, 164, 175, 0.14);
+  --cs: #FDE68A;               /* Soft Gold */
+  --cs-soft: rgba(253, 230, 138, 0.14);
+}
+
+/* Material 2 Elevation Slate Overrides for Seamless Migration */
+html.dark .dark\:bg-slate-950,
+html.dark .dark\:bg-slate-900,
+html.dark [class*="dark:bg-slate-900"] {
+  background-color: #121212 !important;
+}
+
+html.dark .dark\:bg-slate-900\/95,
+html.dark .dark\:bg-slate-900\/90,
+html.dark .dark\:bg-slate-900\/80 {
+  background-color: rgba(18, 18, 18, 0.95) !important;
+}
+
+html.dark .dark\:bg-slate-800 {
+  background-color: #1E1E1E !important;
+}
+
+html.dark .dark\:bg-slate-800\/80,
+html.dark .dark\:bg-slate-800\/60,
+html.dark .dark\:bg-slate-800\/50 {
+  background-color: #242424 !important;
+}
+
+html.dark .dark\:bg-slate-700 {
+  background-color: #2E2E2E !important;
+}
+
+html.dark .dark\:hover\:bg-slate-800:hover,
+html.dark .dark\:hover\:bg-slate-800\/50:hover,
+html.dark .dark\:hover\:bg-slate-800\/60:hover {
+  background-color: #2C2C2C !important;
+}
+
+html.dark .dark\:hover\:bg-slate-700:hover {
+  background-color: #343434 !important;
+}
+
+html.dark .dark\:border-slate-800,
+html.dark .dark\:border-slate-700 {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .dark\:border-slate-600 {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+html.dark .dark\:text-white,
+html.dark .dark\:text-slate-100,
+html.dark .dark\:text-slate-200 {
+  color: rgba(255, 255, 255, 0.87) !important;
+}
+
+html.dark .dark\:text-slate-300,
+html.dark .dark\:text-slate-400 {
+  color: rgba(255, 255, 255, 0.60) !important;
+}
+
+html.dark .dark\:text-slate-500 {
+  color: rgba(255, 255, 255, 0.38) !important;
 }
 
 *, *::before, *::after {
   box-sizing: border-box;
 }
 
+/* ═════════════════════════════════════════════════
+   TYPOGRAPHY & TEXT SPACING ENHANCEMENTS
+   Material Design 2: Relaxed tracking & leading
+   eliminates dark-mode optical halation / character bleeding
+   ═════════════════════════════════════════════════ */
 body {
   margin: 0;
   padding: 0;
@@ -92,14 +180,59 @@ body {
   font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  line-height: 1.65;
+  letter-spacing: 0.012em;
 }
 
+html.dark body {
+  letter-spacing: 0.018em;
+}
+
+/* Headings: Clean, confident breathing room */
 h1, h2, h3, h4, .font-heading {
   font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
   color: var(--ink);
+  letter-spacing: 0.012em;
+  line-height: 1.38;
 }
 
-/* Glassmorphism & Modern Card Styling */
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark .font-heading {
+  letter-spacing: 0.022em;
+}
+
+/* Paragraphs & Prose */
+p {
+  line-height: 1.72;
+  letter-spacing: 0.012em;
+}
+
+html.dark p {
+  letter-spacing: 0.018em;
+}
+
+/* Neutralize legacy squishing from tracking-tight */
+.tracking-tight {
+  letter-spacing: 0.01em !important;
+}
+
+html.dark .tracking-tight {
+  letter-spacing: 0.02em !important;
+}
+
+.tracking-wider,
+.uppercase {
+  letter-spacing: 0.06em !important;
+}
+
+.tracking-widest {
+  letter-spacing: 0.1em !important;
+}
+
+/* Glassmorphism: Clean, Minimalist, Non-intrusive */
 .glass-panel {
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
@@ -108,34 +241,36 @@ h1, h2, h3, h4, .font-heading {
 }
 
 html.dark .glass-panel {
-  background: rgba(15, 23, 42, 0.85);
-  border-color: rgba(51, 65, 85, 0.8);
+  background: rgba(30, 30, 30, 0.88);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
-.glow-card {
-  transition: all 0.25s var(--ease);
-}
-.glow-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 24px -8px rgba(99, 102, 241, 0.18);
-}
-
-/* Action Buttons */
+/* Minimalist Clean Action Buttons (Zero Gradients) */
 .btn-primary {
-  background: linear-gradient(135deg, #4F46E5 0%, #3730A3 100%);
+  background-color: var(--accent);
   color: #FFFFFF;
-  box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.35);
-  transition: all 0.2s var(--ease);
+  border: 1px solid var(--accent);
+  transition: all 0.18s var(--ease);
 }
-.btn-primary:hover {
-  background: linear-gradient(135deg, #4338CA 0%, #312E81 100%);
+.btn-primary:hover:not(:disabled) {
+  background-color: #4338CA;
+  border-color: #4338CA;
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px 0 rgba(79, 70, 229, 0.45);
 }
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 html.dark .btn-primary {
-  background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
-  color: #FFFFFF !important;
-  box-shadow: 0 4px 14px 0 rgba(99, 102, 241, 0.3);
+  background-color: var(--accent);
+  color: #121212; /* Dark text on desaturated accent ensures crystal clarity (M2 guideline) */
+  font-weight: 600;
+  border-color: var(--accent);
+}
+html.dark .btn-primary:hover:not(:disabled) {
+  background-color: #818CF8;
+  border-color: #818CF8;
 }
 
 .btn-secondary {
@@ -149,55 +284,155 @@ html.dark .btn-primary {
   border-color: var(--muted);
 }
 html.dark .btn-secondary {
-  background-color: #1E293B;
-  border-color: #334155;
-  color: #F8FAFC;
+  background-color: var(--surface);
+  border-color: var(--border);
+  color: var(--ink);
 }
 html.dark .btn-secondary:hover {
-  background-color: #273549;
-  border-color: #475569;
+  background-color: var(--surface-elevated);
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
-/* Grade Pills & Badges */
-.grade-badge-10 {
-  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
-  color: #ffffff;
+/* Minimalist Card (Flat, Breathable, Low Cognitive Load) */
+.minimal-card {
+  transition: all 0.15s var(--ease);
+  border: 1px solid var(--border);
+  background-color: var(--surface);
 }
-.grade-badge-11 {
-  background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
-  color: #ffffff;
+.minimal-card:hover {
+  border-color: var(--muted);
 }
-.grade-badge-12 {
-  background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
-  color: #ffffff;
+html.dark .minimal-card {
+  background-color: var(--surface);
+  border-color: var(--border);
+}
+html.dark .minimal-card:hover {
+  background-color: var(--surface-elevated);
+  border-color: rgba(255, 255, 255, 0.16);
 }
 
-/* Material Symbols Protection */
-.material-symbols-outlined {
-  font-family: 'Material Symbols Outlined';
-  font-weight: normal;
-  font-style: normal;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  display: inline-block;
-  white-space: nowrap;
-  word-wrap: normal;
-  direction: ltr;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  font-feature-settings: 'liga';
-  overflow: hidden;
-  max-width: 1.5em;
-  max-height: 1.5em;
-  vertical-align: middle;
+.card-flat {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+/* Subtle Tab Pill */
+.tab-pill {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.15s var(--ease);
+  cursor: pointer;
+}
+.tab-pill-active {
+  background-color: var(--ink);
+  color: var(--surface);
+}
+html.dark .tab-pill-active {
+  background-color: var(--surface-hover);
+  color: rgba(255, 255, 255, 0.87);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.tab-pill-inactive {
+  color: var(--muted);
+  background-color: transparent;
+}
+.tab-pill-inactive:hover {
+  color: var(--ink);
+  background-color: var(--surface-soft);
+}
+
+/* Grounded Citation Chip - Elegant Academic Tag */
+.citation-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6.5px;
+  margin: 0 3px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 17px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  cursor: pointer;
+  vertical-align: baseline;
+  transition: all 0.15s var(--ease);
+}
+.citation-chip:hover {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.citation-chip-active {
+  background: var(--accent) !important;
+  color: #FFFFFF !important;
+  border-color: var(--accent) !important;
+}
+
+html.dark .citation-chip {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: rgba(165, 180, 252, 0.25);
+}
+html.dark .citation-chip:hover,
+html.dark .citation-chip-active {
+  background: var(--accent) !important;
+  color: #121212 !important;
+  border-color: var(--accent) !important;
+}
+
+/* Keyword Highlighting in Assistant Answers */
+.keyword-highlight {
+  display: inline;
+  padding: 1px 4px;
+  margin: 0 1.5px;
+  border-radius: 4px;
+  background-color: rgba(79, 70, 229, 0.08);
+  color: #3730A3;
+  font-weight: 600;
+  border-bottom: 1.5px solid #818CF8;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: normal;
+}
+.keyword-highlight:hover {
+  background-color: #EEF2FF;
+  color: #312E81;
+  border-bottom-color: #4F46E5;
+}
+html.dark .keyword-highlight {
+  background-color: rgba(165, 180, 252, 0.12);
+  color: #C7D2FE;
+  border-bottom-color: rgba(165, 180, 252, 0.40);
+}
+html.dark .keyword-highlight:hover {
+  background-color: var(--accent);
+  color: #121212;
+  border-bottom-color: var(--accent);
+}
+
+.keyword-highlight-active {
+  background-color: #4F46E5 !important;
+  color: #FFFFFF !important;
+  border-bottom-color: #4F46E5 !important;
+}
+html.dark .keyword-highlight-active {
+  background-color: var(--accent) !important;
+  color: #121212 !important;
+  border-bottom-color: var(--accent) !important;
 }
 
 /* Animations */
 @keyframes fadeInSlide {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(6px);
   }
   to {
     opacity: 1;
@@ -205,79 +440,11 @@ html.dark .btn-secondary:hover {
   }
 }
 
-@keyframes pulseGlow {
-  0%, 100% {
-    box-shadow: 0 0 0 2px var(--accent);
-  }
-  50% {
-    box-shadow: 0 0 0 4px var(--accent-soft), 0 0 16px rgba(99, 102, 241, 0.3);
-  }
-}
-
-@keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
 .animate-entrance {
-  animation: fadeInSlide 0.35s var(--ease) both;
+  animation: fadeInSlide 0.25s var(--ease) both;
 }
 
-.gradient-animated {
-  background-size: 200% 200%;
-  animation: gradientShift 6s ease infinite;
-}
-
-/* Grounded Citation Chip */
-.citation-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2px 8px;
-  margin: 0 3px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 700;
-  border-radius: 6px;
-  background: var(--surface-soft);
-  color: var(--accent);
-  border: 1px solid var(--border);
-  cursor: pointer;
-  vertical-align: baseline;
-  transition: all 0.18s var(--ease);
-}
-
-.citation-chip:hover {
-  background: var(--accent);
-  color: #ffffff;
-  border-color: var(--accent);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.35);
-}
-
-.citation-chip-active {
-  background: var(--accent) !important;
-  color: #ffffff !important;
-  border-color: var(--accent) !important;
-  animation: pulseGlow 2.5s infinite var(--ease);
-}
-
-/* Formula Callout Box */
-.formula-card {
-  border-left: 4px solid var(--accent);
-  background: linear-gradient(to right, var(--accent-soft), transparent);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-}
-
-/* Source Card Active */
-.source-card-active {
-  border-color: var(--accent) !important;
-  background-color: var(--surface) !important;
-  box-shadow: 0 0 0 2px var(--accent), 0 8px 20px -4px rgba(99, 102, 241, 0.25);
-}
-
-/* Custom Scrollbar */
+/* Custom Minimalist Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -289,6 +456,30 @@ html.dark .btn-secondary:hover {
   background: var(--border);
   border-radius: 999px;
 }
+html.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+}
 ::-webkit-scrollbar-thumb:hover {
   background: var(--muted);
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+/* Dialog & Modal Elevation (Material 2 16dp: #2C2C2C, 24dp: #343434) */
+html.dark [role="dialog"] {
+  background-color: rgba(0, 0, 0, 0.65) !important;
+}
+
+html.dark [role="dialog"] > div {
+  background-color: #2C2C2C !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Ensure form controls conform to dark color scheme */
+html.dark input,
+html.dark textarea,
+html.dark select {
+  color-scheme: dark;
 }

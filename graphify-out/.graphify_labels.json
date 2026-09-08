@@ -3,14 +3,20 @@
   "1": "ragRetriever.js",
   "2": "package.json",
   "3": "devDependencies",
-  "4": "queryVectorStore",
+  "4": "RagQueryTester.jsx",
   "5": "KnowledgeExtractorPage.jsx",
-  "6": "mockData.js",
+  "6": "seedDataset.js",
   "7": "start.sh",
   "8": "postcss.config.js",
   "9": "tailwind.config.js",
   "10": "EduRAG Frontend — AI Educational Study Assistant",
   "11": "1. Graphify Mandatory Graph-First Policy",
   "12": "Graphify Mandatory Graph-First Investigation Rule",
-  "13": "workflows/graphify.md"
+  "13": "workflows/graphify.md",
+  "14": "🌟 The 6 Core Technical & Pedagogical Novelties",
+  "15": "EduRAG — Frontend Visual & UX Design Specification (`design.md`)",
+  "16": "textFormatter.js",
+  "17": "UI.md",
+  "18": "QuizModal.jsx",
+  "19": "REDESIGN PROCESS"
 }

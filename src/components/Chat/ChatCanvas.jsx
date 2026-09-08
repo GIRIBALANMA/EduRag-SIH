@@ -28,10 +28,10 @@ function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation, onCardMous
     <div
       onMouseEnter={onCardMouseEnter}
       onMouseLeave={onCardMouseLeave}
-      className="w-full xl:w-96 2xl:w-[420px] shrink-0 sticky top-2 self-start animate-entrance"
+      className="w-full min-[860px]:w-[285px] lg:w-[320px] xl:w-[360px] 2xl:w-[400px] shrink-0 sticky top-2 self-start animate-entrance"
     >
       {/* The White Box Card Container */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-3.5 transition-all text-left">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5 transition-all text-left">
         
         {/* Header with Grounded Badge */}
         <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
@@ -670,7 +670,7 @@ export default function ChatCanvas({
   return (
     <section className="flex-1 flex flex-col h-full bg-white dark:bg-slate-900 relative overflow-hidden select-none">
       {/* ─── Scrollable Message Stage: Full width, no artificial max-w-6xl cap ─── */}
-      <div className="flex-1 overflow-y-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 bg-white dark:bg-slate-900">
+      <div className="flex-1 overflow-y-auto px-3.5 sm:px-5 lg:px-7 py-5 space-y-6 bg-white dark:bg-slate-900">
         <div className="w-full space-y-6">
           
           {/* Empty State: Calm, Obvious, Minimalist */}
@@ -755,7 +755,7 @@ export default function ChatCanvas({
                 className="w-full animate-entrance my-4"
               >
                 {/* ─── Dual Column Layout: [ Extended Response Bubble ] + [ Right White Box Area ] ─── */}
-                <div className="flex flex-col xl:flex-row items-start gap-4 lg:gap-6 w-full">
+                <div className="flex flex-col min-[860px]:flex-row items-start gap-3.5 lg:gap-5 w-full">
                   
                   {/* 1. Extended Left Response Bubble: stretches across to the right */}
                   <div className="flex-1 min-w-0 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs transition-all duration-200">

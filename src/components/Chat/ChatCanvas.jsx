@@ -904,9 +904,9 @@ export default function ChatCanvas({
               </button>
             </div>
           ) : (
-            /* 2. Expanded Transparent Input Bar (Centered) */
+            /* 2. Expanded Solid Opacity Input Bar (Centered) */
             <div className="w-full pointer-events-auto animate-entrance max-w-4xl mx-auto">
-              <div className="relative rounded-2xl p-2.5 bg-white/30 dark:bg-[#1E1E1E]/35 backdrop-blur-md border border-slate-200/70 dark:border-white/10 shadow-2xl transition-all">
+              <div className="relative rounded-2xl p-2.5 bg-white dark:bg-[#1E1E1E] border border-slate-200 dark:border-white/15 shadow-2xl transition-all">
                 <form
                   onSubmit={handleSubmit}
                   className={`flex items-end gap-2 bg-transparent rounded-xl p-1 transition-all ${
@@ -966,11 +966,11 @@ export default function ChatCanvas({
                   </div>
                 )}
 
-                {/* Shrink Button at the Bottom Center of the Input Bubble */}
+                {/* Shrink Button at the Bottom Center of the Input Bubble (100% Opacity) */}
                 <button
                   type="button"
                   onClick={() => setIsInputExpanded(false)}
-                  className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-white/90 dark:bg-[#242424] border border-slate-200/90 dark:border-white/20 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white text-[11px] font-medium shadow-md cursor-pointer hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 z-10"
+                  className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-white dark:bg-[#242424] border border-slate-200 dark:border-white/20 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white text-[11px] font-medium shadow-md cursor-pointer hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 z-10"
                   title="Shrink back to circle button"
                   aria-label="Shrink input"
                 >

@@ -868,15 +868,16 @@ export default function ChatCanvas({
             </div>
           )}
 
+          <div className="h-20" />
           <div ref={messagesEndRef} />
         </div>
       </div>
 
       {/* ─── Expandable Floating Transparent Chat Input ─── */}
-      <div className="absolute bottom-5 left-0 right-0 px-4 sm:px-6 pointer-events-none z-30">
-        <div className="w-full flex items-end justify-end">
+      <div className="absolute bottom-6 left-0 right-0 px-4 sm:px-6 pointer-events-none z-30">
+        <div className="w-full flex items-end justify-center">
           {!isInputExpanded ? (
-            /* 1. Shrunk Circular Button with Message Logo */
+            /* 1. Shrunk Circular Button with Message Logo (Centered) */
             <div className="pointer-events-auto animate-entrance">
               <button
                 type="button"
@@ -896,28 +897,16 @@ export default function ChatCanvas({
                   <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-white dark:border-[#121212]"></span>
                 </span>
 
-                {/* Tooltip on hover */}
-                <span className="absolute right-16 px-3 py-1.5 rounded-xl bg-slate-900/90 dark:bg-[#242424]/95 backdrop-blur-md text-white dark:text-white/90 text-xs font-heading font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-150 pointer-events-none shadow-xl border border-white/10">
+                {/* Tooltip on hover (Centered on top) */}
+                <span className="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-xl bg-slate-900/90 dark:bg-[#242424]/95 backdrop-blur-md text-white dark:text-white/90 text-xs font-heading font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-150 pointer-events-none shadow-xl border border-white/10">
                   Ask a Doubt
                 </span>
               </button>
             </div>
           ) : (
-            /* 2. Expanded Transparent Input Bar */
-            <div className="w-full pointer-events-auto animate-entrance max-w-4xl mr-auto">
-              <div className="relative rounded-2xl p-2 bg-white/30 dark:bg-[#1E1E1E]/35 backdrop-blur-md border border-slate-200/70 dark:border-white/10 shadow-2xl transition-all">
-                {/* Minimize Button */}
-                <button
-                  type="button"
-                  onClick={() => setIsInputExpanded(false)}
-                  className="absolute -top-3.5 right-3 px-2 py-0.5 rounded-full bg-white dark:bg-[#242424] border border-slate-200 dark:border-white/15 text-slate-400 hover:text-slate-700 dark:hover:text-white text-[11px] font-medium shadow-xs cursor-pointer hover:scale-105 transition-all flex items-center gap-1 z-10"
-                  title="Shrink back to circle button"
-                  aria-label="Shrink input"
-                >
-                  <Minimize2 className="w-3 h-3" />
-                  <span>Shrink</span>
-                </button>
-
+            /* 2. Expanded Transparent Input Bar (Centered) */
+            <div className="w-full pointer-events-auto animate-entrance max-w-4xl mx-auto">
+              <div className="relative rounded-2xl p-2.5 bg-white/30 dark:bg-[#1E1E1E]/35 backdrop-blur-md border border-slate-200/70 dark:border-white/10 shadow-2xl transition-all">
                 <form
                   onSubmit={handleSubmit}
                   className={`flex items-end gap-2 bg-transparent rounded-xl p-1 transition-all ${
@@ -976,6 +965,18 @@ export default function ChatCanvas({
                     <span>Send button frozen until current NCERT grounded answer completes generation.</span>
                   </div>
                 )}
+
+                {/* Shrink Button at the Bottom Center of the Input Bubble */}
+                <button
+                  type="button"
+                  onClick={() => setIsInputExpanded(false)}
+                  className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-white/90 dark:bg-[#242424] border border-slate-200/90 dark:border-white/20 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white text-[11px] font-medium shadow-md cursor-pointer hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 z-10"
+                  title="Shrink back to circle button"
+                  aria-label="Shrink input"
+                >
+                  <Minimize2 className="w-3 h-3 text-slate-500 dark:text-slate-400" />
+                  <span>Shrink</span>
+                </button>
               </div>
             </div>
           )}

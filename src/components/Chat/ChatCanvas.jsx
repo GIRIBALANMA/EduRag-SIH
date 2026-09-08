@@ -12,7 +12,6 @@ import {
   Sparkles,
   CheckCircle2,
   BrainCircuit,
-  Lock,
   ExternalLink,
   MessageSquare,
   Minimize2
@@ -947,7 +946,7 @@ export default function ChatCanvas({
                         ? "bg-slate-200 dark:bg-slate-700 text-slate-400 cursor-not-allowed"
                         : "bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer shadow-xs"
                     }`}
-                    title={isLoading ? "Locked: Waiting for AI response" : "Send Doubt"}
+                    title={isLoading ? "Formulating answer..." : "Send Doubt"}
                     aria-label="Send Doubt"
                   >
                     {isLoading ? (
@@ -957,14 +956,6 @@ export default function ChatCanvas({
                     )}
                   </button>
                 </form>
-
-                {/* Status notice when frozen */}
-                {isLoading && (
-                  <div className="flex items-center gap-1.5 text-[10px] text-amber-700 dark:text-amber-400 mt-1 font-medium px-2">
-                    <Lock className="w-3 h-3" />
-                    <span>Send button frozen until current NCERT grounded answer completes generation.</span>
-                  </div>
-                )}
 
                 {/* Shrink Button at the Bottom Center of the Input Bubble (100% Opacity) */}
                 <button

@@ -13,7 +13,9 @@ import {
   CheckCircle2,
   BrainCircuit,
   Lock,
-  ExternalLink
+  ExternalLink,
+  MessageSquare,
+  Minimize2
 } from "lucide-react";
 import { HIGH_SCHOOL_FORMULAS, GLOSSARY_KEYWORDS } from "../../data/mockData";
 
@@ -177,6 +179,7 @@ export default function ChatCanvas({
   onSelectChapter
 }) {
   const [inputText, setInputText] = useState("");
+  const [isInputExpanded, setIsInputExpanded] = useState(false);
   const [copiedMessageId, setCopiedMessageId] = useState(null);
   const [copiedFormula, setCopiedFormula] = useState(false);
   const [isSpeakingId, setIsSpeakingId] = useState(null);
@@ -687,7 +690,10 @@ export default function ChatCanvas({
                 {suggestions.map((sugg, i) => (
                   <button
                     key={i}
-                    onClick={() => onSendMessage(sugg.query)}
+                    onClick={() => {
+                      setIsInputExpanded(true);
+                      onSendMessage(sugg.query);
+                    }}
                     className="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 transition-colors cursor-pointer text-left"
                   >
                     <span className="font-medium">{sugg.label}</span>
@@ -866,59 +872,111 @@ export default function ChatCanvas({
         </div>
       </div>
 
-      {/* ─── Chat Input Area Aligned Cleanly ─── */}
-      <div className="p-4 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md">
-        <div className="w-full">
-          <form
-            onSubmit={handleSubmit}
-            className={`flex items-end gap-2 bg-slate-50 dark:bg-slate-800/80 border rounded-2xl p-2 transition-all max-w-4xl mr-auto ${
-              isLoading
-                ? "border-amber-300 dark:border-amber-700 bg-amber-50/20"
-                : "border-slate-200 dark:border-slate-700 focus-within:border-indigo-500 focus-within:ring-1 focus-within:ring-indigo-500"
-            }`}
-          >
-            <textarea
-              ref={textareaRef}
-              rows={1}
-              value={inputText}
-              disabled={isLoading}
-              onChange={handleTextareaChange}
-              onKeyDown={handleKeyDown}
-              placeholder={
-                isLoading
-                  ? "EduRAG is formulating your answer... Input is temporarily locked."
-                  : `Ask any ${course?.title || "Chemistry"} doubt, derivation, formula, or board question...`
-              }
-              className="flex-1 bg-transparent border-0 focus:outline-none text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 resize-none py-2 px-2 max-h-36 font-sans disabled:opacity-60"
-            />
+      {/* ─── Expandable Floating Transparent Chat Input ─── */}
+      <div className="absolute bottom-5 left-0 right-0 px-4 sm:px-6 pointer-events-none z-30">
+        <div className="w-full flex items-end justify-end">
+          {!isInputExpanded ? (
+            /* 1. Shrunk Circular Button with Message Logo */
+            <div className="pointer-events-auto animate-entrance">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsInputExpanded(true);
+                  setTimeout(() => textareaRef.current?.focus(), 150);
+                }}
+                className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer border border-indigo-400/40 dark:border-white/20"
+                title="Ask a Doubt (Click to expand input)"
+                aria-label="Open doubt input"
+              >
+                <MessageSquare className="w-6 h-6 transition-transform group-hover:scale-110" />
 
-            {/* Freeze Send Button until Response Arrives */}
-            <button
-              type="submit"
-              disabled={!inputText.trim() || isLoading}
-              className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all ${
-                isLoading
-                  ? "bg-slate-300 dark:bg-slate-700 text-slate-500 cursor-not-allowed border border-slate-300 dark:border-slate-600"
-                  : !inputText.trim()
-                  ? "bg-slate-200 dark:bg-slate-700 text-slate-400 cursor-not-allowed"
-                  : "bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer shadow-xs"
-              }`}
-              title={isLoading ? "Locked: Waiting for AI response" : "Send Doubt"}
-              aria-label="Send Doubt"
-            >
-              {isLoading ? (
-                <Loader2 className="w-4 h-4 animate-spin text-indigo-600 dark:text-indigo-400" />
-              ) : (
-                <Send className="w-4 h-4" />
-              )}
-            </button>
-          </form>
+                {/* Live Indicator Dot */}
+                <span className="absolute top-0 right-0 flex h-3.5 w-3.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-white dark:border-[#121212]"></span>
+                </span>
 
-          {/* Status notice when frozen */}
-          {isLoading && (
-            <div className="flex items-center gap-1.5 text-[10px] text-amber-700 dark:text-amber-400 mt-1.5 font-medium px-2">
-              <Lock className="w-3 h-3" />
-              <span>Send button frozen until current NCERT grounded answer completes generation.</span>
+                {/* Tooltip on hover */}
+                <span className="absolute right-16 px-3 py-1.5 rounded-xl bg-slate-900/90 dark:bg-[#242424]/95 backdrop-blur-md text-white dark:text-white/90 text-xs font-heading font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-150 pointer-events-none shadow-xl border border-white/10">
+                  Ask a Doubt
+                </span>
+              </button>
+            </div>
+          ) : (
+            /* 2. Expanded Transparent Input Bar */
+            <div className="w-full pointer-events-auto animate-entrance max-w-4xl mr-auto">
+              <div className="relative rounded-2xl p-2 bg-white/30 dark:bg-[#1E1E1E]/35 backdrop-blur-md border border-slate-200/70 dark:border-white/10 shadow-2xl transition-all">
+                {/* Minimize Button */}
+                <button
+                  type="button"
+                  onClick={() => setIsInputExpanded(false)}
+                  className="absolute -top-3.5 right-3 px-2 py-0.5 rounded-full bg-white dark:bg-[#242424] border border-slate-200 dark:border-white/15 text-slate-400 hover:text-slate-700 dark:hover:text-white text-[11px] font-medium shadow-xs cursor-pointer hover:scale-105 transition-all flex items-center gap-1 z-10"
+                  title="Shrink back to circle button"
+                  aria-label="Shrink input"
+                >
+                  <Minimize2 className="w-3 h-3" />
+                  <span>Shrink</span>
+                </button>
+
+                <form
+                  onSubmit={handleSubmit}
+                  className={`flex items-end gap-2 bg-transparent rounded-xl p-1 transition-all ${
+                    isLoading
+                      ? "opacity-60"
+                      : "focus-within:border-transparent"
+                  }`}
+                >
+                  <textarea
+                    ref={textareaRef}
+                    rows={1}
+                    value={inputText}
+                    disabled={isLoading}
+                    onChange={handleTextareaChange}
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape" && !inputText.trim()) {
+                        setIsInputExpanded(false);
+                      } else {
+                        handleKeyDown(e);
+                      }
+                    }}
+                    placeholder={
+                      isLoading
+                        ? "EduRAG is formulating your answer... Input is temporarily locked."
+                        : `Ask any ${course?.title || "Chemistry"} doubt, derivation, formula, or board question...`
+                    }
+                    className="flex-1 bg-transparent border-0 focus:outline-none text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 resize-none py-2.5 px-3 max-h-36 font-sans disabled:opacity-60 leading-relaxed tracking-[0.015em]"
+                  />
+
+                  {/* Send Button */}
+                  <button
+                    type="submit"
+                    disabled={!inputText.trim() || isLoading}
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all ${
+                      isLoading
+                        ? "bg-slate-300 dark:bg-slate-700 text-slate-500 cursor-not-allowed border border-slate-300 dark:border-slate-600"
+                        : !inputText.trim()
+                        ? "bg-slate-200 dark:bg-slate-700 text-slate-400 cursor-not-allowed"
+                        : "bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer shadow-xs"
+                    }`}
+                    title={isLoading ? "Locked: Waiting for AI response" : "Send Doubt"}
+                    aria-label="Send Doubt"
+                  >
+                    {isLoading ? (
+                      <Loader2 className="w-4 h-4 animate-spin text-indigo-600 dark:text-indigo-400" />
+                    ) : (
+                      <Send className="w-4 h-4" />
+                    )}
+                  </button>
+                </form>
+
+                {/* Status notice when frozen */}
+                {isLoading && (
+                  <div className="flex items-center gap-1.5 text-[10px] text-amber-700 dark:text-amber-400 mt-1 font-medium px-2">
+                    <Lock className="w-3 h-3" />
+                    <span>Send button frozen until current NCERT grounded answer completes generation.</span>
+                  </div>
+                )}
+              </div>
             </div>
           )}
         </div>

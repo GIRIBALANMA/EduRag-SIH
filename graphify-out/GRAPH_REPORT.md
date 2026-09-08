@@ -1,7 +1,7 @@
 # Graph Report - EduRag-SIH  (2026-09-08)
 
 ## Corpus Check
-- 47 files · ~42,057 words
+- 47 files · ~42,285 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `56d1b070`
+- Built from commit: `1a131382`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

@@ -31,11 +31,11 @@ function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation }) {
     <div
       className="w-full min-[860px]:w-[285px] lg:w-[320px] xl:w-[360px] 2xl:w-[400px] shrink-0 sticky top-2 self-start animate-entrance"
     >
-      {/* The White Box Card Container */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5 transition-all text-left">
+      {/* The Contextual Evidence Floating Card Container */}
+      <div className="bg-slate-50/80 dark:bg-[#1E1E1E] rounded-2xl p-4 sm:p-5 shadow-sm space-y-3.5 transition-all text-left">
         
-        {/* Header with Grounded Badge */}
-        <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+        {/* Header with Grounded Badge (No border divider) */}
+        <div className="flex items-center justify-between gap-2 pb-1">
           <div className="flex items-center gap-2">
             <div
               className={`w-6 h-6 rounded-lg flex items-center justify-center text-white shrink-0 ${
@@ -59,7 +59,7 @@ function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation }) {
 
           </div>
 
-          <span className="inline-flex items-center gap-1 text-[10px] font-heading font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-200/60 dark:border-emerald-800/60 shrink-0">
+          <span className="inline-flex items-center gap-1 text-[10px] font-heading font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-100/60 dark:bg-emerald-950/50 px-2 py-0.5 rounded-full shrink-0">
             <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
             Verified
           </span>
@@ -67,7 +67,7 @@ function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation }) {
 
         {/* Citation Selector Tabs (Quick switcher between citations in the answer) */}
         {msg?.citations && msg.citations.length > 0 && (
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 overflow-x-auto">
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-200/50 dark:bg-white/[0.06] overflow-x-auto">
             <span className="text-[10px] font-heading font-medium text-slate-600 dark:text-slate-300 px-1 shrink-0">
               Evidence:
             </span>
@@ -78,10 +78,10 @@ function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation }) {
                   key={c.id}
                   type="button"
                   onClick={() => onSelectCitation(c.id)}
-                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono text-[10px] font-bold transition-all cursor-pointer shrink-0 ${
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-mono text-[10px] font-bold transition-all cursor-pointer shrink-0 ${
                     isSelected
                       ? "bg-indigo-600 text-white shadow-xs"
-                      : "text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-700"
+                      : "text-slate-600 dark:text-slate-400 hover:bg-slate-300/40 dark:hover:bg-white/10"
                   }`}
                   title={`View Citation ${c.id} (Page ${c.page || "N/A"})`}
                 >
@@ -100,7 +100,7 @@ function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation }) {
             <div className="space-y-0.5">
               <div className="flex items-center justify-between text-xs font-heading font-bold text-slate-900 dark:text-white">
                 <span className="truncate pr-2">{data?.book || "NCERT Textbook"}</span>
-                <span className="shrink-0 px-2 py-0.5 rounded bg-indigo-50 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300 font-mono text-[10px] font-bold border border-indigo-200/60 dark:border-indigo-800/60">
+                <span className="shrink-0 px-2 py-0.5 rounded-md bg-indigo-100/70 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-mono text-[10px] font-bold">
                   {data?.page || "Page 282"}
                 </span>
               </div>
@@ -110,19 +110,19 @@ function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation }) {
             </div>
 
             {/* Verbatim Excerpt Quote Box */}
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border-l-2 border-indigo-600 dark:border-indigo-400 text-[12.5px] text-slate-700 dark:text-slate-200 leading-[1.75] tracking-[0.015em] font-sans italic">
+            <div className="p-3.5 rounded-xl bg-white dark:bg-[#252525] border-l-2 border-indigo-600 dark:border-indigo-400 text-[12px] text-slate-700 dark:text-slate-200 leading-[1.7] tracking-[0.012em] font-sans italic shadow-2xs">
               "{data?.excerpt || data?.fullText || "Verified NCERT textbook passage grounded in official CBSE syllabus standards."}"
             </div>
 
             {/* Grounding Context */}
             {data?.contextHeader && (
-              <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate bg-slate-50 dark:bg-slate-800/40 px-2 py-1 rounded border border-slate-100 dark:border-slate-800">
+              <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate bg-slate-200/40 dark:bg-white/[0.04] px-2.5 py-1 rounded-md">
                 {data.contextHeader}
               </div>
             )}
 
             {/* Authority & Match Footer */}
-            <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-slate-800 font-sans">
+            <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 pt-1 font-sans">
               <span>{data?.author || "NCERT Editorial Board"}</span>
               <span className="font-mono text-indigo-600 dark:text-indigo-400 font-semibold">
                 {Math.round((data?.similarityScore || 0.96) * 100)}% Match
@@ -141,8 +141,8 @@ function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation }) {
               </div>
             </div>
 
-            {/* Formula box */}
-            <div className="p-3 rounded-xl bg-indigo-50/80 dark:bg-slate-800 border border-indigo-200/80 dark:border-slate-700 text-sm font-mono font-bold text-indigo-700 dark:text-indigo-300 text-center tracking-wide">
+            {/* Formula box (Zero rigid border) */}
+            <div className="p-3 rounded-xl bg-indigo-100/60 dark:bg-indigo-950/40 text-sm font-mono font-bold text-indigo-700 dark:text-indigo-300 text-center tracking-wide">
               {data?.formula || activePreview.formula}
             </div>
 
@@ -159,7 +159,7 @@ function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation }) {
                 </span>
                 <div className="space-y-1">
                   {data.variables.map((v, vIdx) => (
-                    <div key={vIdx} className="flex items-center justify-between text-[11px] bg-slate-50 dark:bg-slate-800/60 px-2 py-1 rounded border border-slate-100 dark:border-slate-800">
+                    <div key={vIdx} className="flex items-center justify-between text-[11px] bg-white dark:bg-[#252525] px-2.5 py-1.5 rounded-lg shadow-2xs">
                       <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">{v.symbol}</span>
                       <span className="text-slate-600 dark:text-slate-300 truncate max-w-[140px]">{v.name}</span>
                       <span className="font-mono text-[10px] text-slate-400 shrink-0">{v.unit}</span>
@@ -171,7 +171,7 @@ function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation }) {
 
             {/* Exam Tip */}
             {data?.examTip && (
-              <div className="p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/50 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed font-sans">
+              <div className="p-2.5 rounded-xl bg-amber-100/60 dark:bg-amber-950/30 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed font-sans">
                 <div className="flex items-center gap-1 font-heading font-bold text-[10px] uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-0.5">
                   <Lightbulb className="w-3 h-3 text-amber-600 shrink-0" />
                   CBSE Numerical Tip
@@ -197,13 +197,13 @@ function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation }) {
             </div>
 
             {data?.formula && (
-              <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-xs font-mono font-semibold text-indigo-700 dark:text-indigo-300 text-center">
+              <div className="p-2 rounded-xl bg-indigo-100/60 dark:bg-indigo-950/40 text-xs font-mono font-semibold text-indigo-700 dark:text-indigo-300 text-center">
                 {data.formula}
               </div>
             )}
 
             {data?.cbseKey && (
-              <div className="p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/50 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed font-sans">
+              <div className="p-2.5 rounded-xl bg-amber-100/60 dark:bg-amber-950/30 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed font-sans">
                 <div className="flex items-center gap-1 font-heading font-bold text-[10px] uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-0.5">
                   <Lightbulb className="w-3 h-3 text-amber-600 shrink-0" />
                   CBSE Marking Scheme
@@ -713,11 +713,11 @@ export default function ChatCanvas({
         elements.push(
           <div
             key={`formula-${lineIdx}`}
-            className={`my-3.5 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border ${
+            className={`my-3.5 px-4 py-3 rounded-2xl bg-slate-100/70 dark:bg-[#252525] border-0 ${
               isFormulaSelected
-                ? "border-indigo-500 dark:border-indigo-400 ring-2 ring-indigo-400/50 bg-indigo-50/40 dark:bg-indigo-950/30"
-                : "border-slate-200/80 dark:border-slate-700/80"
-            } flex items-center justify-between gap-3 font-mono text-[13px] text-indigo-700 dark:text-indigo-300 transition-all`}
+                ? "ring-2 ring-indigo-500/50 shadow-sm"
+                : "shadow-xs"
+            } flex items-center justify-between gap-3 font-mono text-[13px] text-indigo-700 dark:text-[#A5B4FC] transition-all`}
           >
             <button
               type="button"
@@ -725,7 +725,7 @@ export default function ChatCanvas({
               className="flex items-center gap-3 overflow-x-auto text-left cursor-pointer hover:opacity-90 min-w-0"
               title={`Click to explain "${formulaContent}" in side panel`}
             >
-              <span className="text-[10px] font-sans font-semibold px-2 py-0.5 rounded bg-indigo-100/70 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 uppercase tracking-wider shrink-0">
+              <span className="text-[10px] font-sans font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100/80 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 uppercase tracking-wider shrink-0">
                 Formula
               </span>
               <span className="font-semibold tracking-[0.03em] truncate">{formulaContent}</span>
@@ -734,7 +734,7 @@ export default function ChatCanvas({
               <button
                 type="button"
                 onClick={() => handleSelectFormula(formulaContent, messageId)}
-                className="px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/80 text-indigo-600 dark:text-indigo-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer border border-indigo-200/60 dark:border-indigo-800/60"
+                className="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-white/10 hover:bg-indigo-100 dark:hover:bg-white/15 text-indigo-600 dark:text-indigo-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer border-0"
                 title="Explain formula breakdown and SI units in side panel"
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -761,7 +761,7 @@ export default function ChatCanvas({
         flushParagraph(`p-${lineIdx}`);
         elements.push(
           <div key={`li-${lineIdx}`} className="flex items-start gap-3 py-1 pl-0.5">
-            <span className="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5 border border-slate-200/60 dark:border-slate-700/60">
+            <span className="w-5 h-5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 font-mono text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5 border-0">
               {listMatch[1]}
             </span>
             <div className="text-[14.5px] text-slate-700 dark:text-slate-300 leading-[1.62] flex-1 font-sans message-prose">
@@ -820,7 +820,7 @@ export default function ChatCanvas({
                       setIsInputExpanded(true);
                       onSendMessage(sugg.query);
                     }}
-                    className="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700/80 border border-slate-200/80 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 transition-colors cursor-pointer text-left"
+                    className="px-4 py-2 rounded-full bg-slate-100/80 dark:bg-white/10 hover:bg-slate-200/80 dark:hover:bg-white/15 text-xs text-slate-700 dark:text-slate-200 transition-all cursor-pointer text-left border-0 shadow-xs"
                   >
                     <span className="font-medium">{sugg.label}</span>
                   </button>
@@ -838,20 +838,20 @@ export default function ChatCanvas({
               return (
                 <div
                   key={msg.id}
-                  className="flex flex-col items-end max-w-2xl ml-auto animate-entrance my-2 pr-1"
+                  className="flex flex-col items-end max-w-[78%] ml-auto animate-entrance my-2.5 pr-1"
                 >
-                  <div className="flex items-center gap-1.5 mb-1 pr-1 text-[11px] font-heading font-medium text-slate-400">
+                  <div className="flex items-center gap-1.5 mb-1 pr-1.5 text-[11px] font-heading font-medium text-slate-400">
                     <span className="font-semibold text-slate-600 dark:text-slate-300">You</span>
                     <span>•</span>
                     <span className="font-mono text-[10px]">{msg.timestamp}</span>
                   </div>
-                  <div className="group relative bg-indigo-50/80 dark:bg-slate-800 text-slate-900 dark:text-slate-100 px-5 py-4 rounded-2xl rounded-tr-xs border border-indigo-200/80 dark:border-slate-700 shadow-xs">
-                    <p className="text-[14px] font-sans leading-[1.75] font-normal message-prose">
+                  <div className="group relative user-pill px-5 py-3.5">
+                    <p className="text-[14px] font-sans leading-[1.7] font-normal message-prose text-slate-900 dark:text-slate-100">
                       {msg.text}
                     </p>
                     <button
                       onClick={() => handleCopyText(msg.id, msg.text)}
-                      className="absolute -left-8 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 p-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 shadow-xs transition-all cursor-pointer"
+                      className="absolute -left-7 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 p-1 rounded-md bg-white/80 dark:bg-[#282828]/80 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-all cursor-pointer border-0"
                       title="Copy question"
                     >
                       {copiedMessageId === msg.id ? (
@@ -887,21 +887,21 @@ export default function ChatCanvas({
                 {/* ─── Dual Column Layout: [ Extended Response Bubble ] + [ Right White Box Area ] ─── */}
                 <div className="flex flex-col min-[860px]:flex-row items-start gap-3.5 lg:gap-5 w-full">
                   
-                  {/* 1. Extended Left Response Bubble: stretches across to the right */}
-                  <div className="flex-1 min-w-0 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs transition-all duration-200">
+                  {/* 1. Editorial Response Flow: seamless on canvas, zero rigid box borders */}
+                  <div className="flex-1 min-w-0 bg-transparent border-0 p-1 sm:p-2 transition-all duration-200">
                     {/* Content with click-interactive tokens */}
-                    <div className="text-slate-800 dark:text-slate-200 text-sm leading-relaxed message-prose text-pretty break-words">
+                    <div className="text-slate-900 dark:text-slate-100 text-sm leading-relaxed message-prose text-pretty break-words">
                       {renderMessageContent(msg.text, msg.citations, msg.id, activeDisplayPreview)}
                     </div>
 
-                    {/* Bottom of Bubble Actions: Speaker, Copy & Timestamp */}
-                    <div className="flex items-center justify-end gap-1.5 mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+                    {/* Inline Ghost Actions: Speaker, Copy & Timestamp (Zero Dividing Border) */}
+                    <div className="flex items-center justify-end gap-1.5 mt-3.5 pt-1 text-[11px] text-slate-500 dark:text-slate-400">
                       <button
                         onClick={() => handleSpeak(msg.id, msg.text)}
                         className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                           isSpeaking
                             ? "bg-indigo-600 text-white"
-                            : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                            : "hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                         }`}
                         title={isSpeaking ? "Stop Voice" : "Listen to Explanation"}
                       >
@@ -910,7 +910,7 @@ export default function ChatCanvas({
 
                       <button
                         onClick={() => handleCopyText(msg.id, msg.text)}
-                        className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
                         title="Copy full response"
                       >
                         {copiedMessageId === msg.id ? (
@@ -920,7 +920,7 @@ export default function ChatCanvas({
                         )}
                       </button>
 
-                      <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono ml-1">
+                      <span className="text-[10px] text-slate-400 dark:text-slate-500 font-mono ml-1">
                         {msg.timestamp}
                       </span>
                     </div>
@@ -941,24 +941,24 @@ export default function ChatCanvas({
           {/* ─── Claude-Style Status Preview on Receiver Side ─── */}
           {isLoading && (
             <div className="w-full max-w-3xl mr-auto animate-entrance my-2">
-              <div className="rounded-2xl p-4.5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-2.5">
+              <div className="rounded-3xl p-5 bg-slate-50/70 dark:bg-[#1f1f1f] shadow-xs space-y-3 border-0">
                 {/* Thinking Header with integrated loader icon */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/60 dark:border-indigo-800/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                    <div className="w-7 h-7 rounded-full bg-indigo-50 dark:bg-white/10 text-indigo-600 dark:text-[#A5B4FC] flex items-center justify-center shrink-0 border-0">
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
                     </div>
                     <span className="font-heading font-bold text-xs text-slate-900 dark:text-white">
                       EduRAG is Thinking & Grounding
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950 px-2 py-0.5 rounded-full font-bold">
+                  <span className="text-[10px] font-mono text-indigo-600 dark:text-[#A5B4FC] bg-indigo-50 dark:bg-white/10 px-2.5 py-0.5 rounded-full font-bold">
                     Stage {Math.min(thinkingStage + 1, 4)} of 4
                   </span>
                 </div>
 
                 {/* Status Preview Bar */}
-                <div className="text-xs text-slate-600 dark:text-slate-300 font-sans flex items-center gap-2 bg-slate-50 dark:bg-slate-800/60 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-700/60">
+                <div className="text-xs text-slate-700 dark:text-slate-200 font-sans flex items-center gap-2.5 bg-white/70 dark:bg-white/5 p-3 rounded-2xl border-0">
                   <span className="w-2 h-2 rounded-full bg-indigo-600 animate-ping" />
                   <span className="font-medium">
                     {thinkingStages[thinkingStage] || thinkingStages[0]}
@@ -977,7 +977,7 @@ export default function ChatCanvas({
                         ) : isCurrent ? (
                           <Loader2 className="w-3.5 h-3.5 text-indigo-600 animate-spin shrink-0" />
                         ) : (
-                          <span className="w-3.5 h-3.5 rounded-full border border-slate-300 dark:border-slate-700 shrink-0" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-white/20 shrink-0 mx-0.5" />
                         )}
                         <span className={isCurrent ? "font-bold text-indigo-600 dark:text-indigo-400" : isDone ? "line-through opacity-70" : "opacity-60"}>
                           {stg}
@@ -1007,7 +1007,7 @@ export default function ChatCanvas({
                   setIsInputExpanded(true);
                   setTimeout(() => textareaRef.current?.focus(), 150);
                 }}
-                className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer border border-indigo-400/40 dark:border-white/20"
+                className="group relative flex items-center justify-center w-14 h-14 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer border-0"
                 title="Ask a Doubt (Click to expand input)"
                 aria-label="Open doubt input"
               >
@@ -1020,18 +1020,18 @@ export default function ChatCanvas({
                 </span>
 
                 {/* Tooltip on hover (Centered on top) */}
-                <span className="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-xl bg-slate-900/90 dark:bg-[#242424]/95 backdrop-blur-md text-white dark:text-white text-xs font-heading font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-150 pointer-events-none shadow-xl border border-white/20">
+                <span className="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-xl bg-slate-900/90 dark:bg-[#242424]/95 backdrop-blur-md text-white dark:text-white text-xs font-heading font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-150 pointer-events-none shadow-lg">
                   Ask a Doubt
                 </span>
               </button>
             </div>
           ) : (
-            /* 2. Expanded Solid Opacity Input Bar (Centered) */
-            <div className="w-full pointer-events-auto animate-entrance max-w-4xl mx-auto">
-              <div className="relative rounded-2xl p-2.5 bg-white dark:bg-[#1E1E1E] border border-slate-300 dark:border-white/25 shadow-2xl transition-all">
+            /* 2. Expanded Floating Composer (Centered Editorial Style) */
+            <div className="w-full pointer-events-auto animate-entrance max-w-3xl mx-auto">
+              <div className="relative p-2 sm:p-2.5 floating-composer transition-all">
                 <form
                   onSubmit={handleSubmit}
-                  className={`flex items-end gap-2 bg-transparent rounded-xl p-1 transition-all ${
+                  className={`flex items-end gap-2 bg-transparent rounded-2xl p-1 transition-all ${
                     isLoading
                       ? "opacity-60"
                       : "focus-within:border-transparent"
@@ -1062,12 +1062,12 @@ export default function ChatCanvas({
                   <button
                     type="submit"
                     disabled={!inputText.trim() || isLoading}
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all ${
+                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 transition-all ${
                       isLoading
-                        ? "bg-slate-300 dark:bg-slate-700 text-slate-500 cursor-not-allowed border border-slate-300 dark:border-slate-600"
+                        ? "bg-slate-200 dark:bg-white/10 text-slate-500 cursor-not-allowed"
                         : !inputText.trim()
-                        ? "bg-slate-200 dark:bg-slate-700 text-slate-400 cursor-not-allowed"
-                        : "bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer shadow-xs"
+                        ? "bg-black/5 dark:bg-white/10 text-slate-400 dark:text-slate-500 cursor-not-allowed"
+                        : "bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer shadow-sm hover:scale-105 active:scale-95"
                     }`}
                     title={isLoading ? "Formulating answer..." : "Send Doubt"}
                     aria-label="Send Doubt"
@@ -1080,15 +1080,15 @@ export default function ChatCanvas({
                   </button>
                 </form>
 
-                {/* Shrink Button at the Bottom Center of the Input Bubble (100% Opacity) */}
+                {/* Shrink Button at the Bottom Center of the Input Bubble (Low Cognitive Ghost Pill) */}
                 <button
                   type="button"
                   onClick={() => setIsInputExpanded(false)}
-                  className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-white dark:bg-[#242424] border border-slate-300 dark:border-white/30 text-slate-700 hover:text-slate-900 dark:text-slate-200 dark:hover:text-white text-[11px] font-medium shadow-md cursor-pointer hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 z-10"
+                  className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-white dark:bg-[#202020] text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white text-[11px] font-medium shadow-sm hover:shadow-md cursor-pointer hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 z-10 border-0"
                   title="Shrink back to circle button"
                   aria-label="Shrink input"
                 >
-                  <Minimize2 className="w-3 h-3 text-slate-600 dark:text-slate-300" />
+                  <Minimize2 className="w-3 h-3 text-slate-500 dark:text-slate-400" />
                   <span>Shrink</span>
                 </button>
               </div>

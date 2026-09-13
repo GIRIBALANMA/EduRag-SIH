@@ -50,6 +50,11 @@
   --sidebar-width: 80px;
   --header-height: 64px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  
+  /* Low-Cognitive Borderless & Floating Tokens */
+  --composer-bg: #FFFFFF;
+  --composer-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 2px 10px rgba(0, 0, 0, 0.04), 0 8px 30px rgba(0, 0, 0, 0.06);
+  --ring-ambient: 0 0 0 1px rgba(0, 0, 0, 0.05);
 }
 
 /* ═════════════════════════════════════════════════
@@ -99,6 +104,11 @@ html.dark {
   --biology-soft: rgba(253, 164, 175, 0.14);
   --cs: #FDE68A;               /* Soft Gold */
   --cs-soft: rgba(253, 230, 138, 0.14);
+
+  /* Low-Cognitive Borderless & Floating Tokens */
+  --composer-bg: #1E1E1E;
+  --composer-shadow: 0 0 0 1px rgba(255, 255, 255, 0.10), 0 2px 10px rgba(0, 0, 0, 0.4), 0 8px 30px rgba(0, 0, 0, 0.5);
+  --ring-ambient: 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 /* Material 2 Elevation Slate Overrides for Seamless Migration */
@@ -238,6 +248,53 @@ html.dark [class*="dark:placeholder:text-"]::placeholder {
 
 *, *::before, *::after {
   box-sizing: border-box;
+}
+
+/* ═════════════════════════════════════════════════
+   LOW-COGNITIVE LOAD: BORDERLESS & FLOATING PRIMITIVES
+   Inspired by edge-free editorial layout
+   ═════════════════════════════════════════════════ */
+
+/* Floating Composer Capsule */
+.floating-composer {
+  background: var(--composer-bg);
+  box-shadow: var(--composer-shadow);
+  border-radius: 26px;
+  border: 1px solid transparent;
+  transition: box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.floating-composer:focus-within {
+  box-shadow: 0 0 0 1.5px rgba(99, 102, 241, 0.5), 0 4px 20px rgba(0, 0, 0, 0.08), 0 12px 36px rgba(0, 0, 0, 0.06);
+}
+html.dark .floating-composer:focus-within {
+  box-shadow: 0 0 0 1.5px rgba(165, 180, 252, 0.5), 0 4px 20px rgba(0, 0, 0, 0.5), 0 12px 36px rgba(0, 0, 0, 0.6);
+}
+
+/* User Prompt Superellipse Pill */
+.user-pill {
+  border-radius: 22px;
+  background-color: #EEF2FF;
+  color: #1E1B4B;
+  border: 0 !important;
+  transition: all 0.15s ease;
+}
+html.dark .user-pill {
+  background-color: #242424;
+  color: #F8FAFC;
+}
+
+/* Assistant Message Editorial Flow */
+.editorial-canvas {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  width: 100%;
+}
+
+/* Bottom Scrim / Fade Mask for Floating Composer */
+.composer-scrim {
+  background: linear-gradient(to top, var(--background) 70%, transparent 100%);
+  pointer-events: none;
 }
 
 /* ═════════════════════════════════════════════════

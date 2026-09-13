@@ -1,16 +1,16 @@
-# Graph Report - EduRag-SIH  (2026-09-08)
+# Graph Report - EduRag-SIH  (2026-09-09)
 
 ## Corpus Check
-- 47 files · ~42,271 words
+- 47 files · ~43,006 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 241 nodes · 315 edges · 20 communities (17 shown, 3 thin omitted)
+- 241 nodes · 316 edges · 20 communities (17 shown, 3 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.7)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2331e95a`
+- Built from commit: `0be19732`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -53,8 +53,8 @@
   src/services/rag/retrievalScorer.js → src/services/rag/queryParser.js
 - `App()` --calls--> `useCourseState()`  [EXTRACTED]
   src/App.jsx → src/hooks/useCourseState.js
-- `RagQueryTester()` --calls--> `runGoldenSuite()`  [EXTRACTED]
-  src/components/Chat/RagQueryTester.jsx → src/data/goldenTestSuite.js
+- `ChatCanvas()` --references--> `HIGH_SCHOOL_FORMULAS`  [EXTRACTED]
+  src/components/Chat/ChatCanvas.jsx → src/data/mockData.js
 
 ## Import Cycles
 - None detected.
@@ -62,7 +62,7 @@
 ## Communities (20 total, 3 thin omitted)
 
 ### Community 0 - "App.jsx"
-Cohesion: 0.08
+Cohesion: 0.09
 Nodes (19): App(), ChatCanvas(), ArchivePage(), LibraryPage(), SideNav(), SupportModal(), TopHeader(), QuestionBankPage() (+11 more)
 
 ### Community 1 - "ragRetriever.js"
@@ -130,7 +130,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `name`, `version`, `private` to the rest of the system?**
   _101 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `App.jsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.08461538461538462 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.0858974358974359 - nodes in this community are weakly interconnected._
 - **Should `package.json` be split into smaller, more focused modules?**
   _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
 - **Should `devDependencies` be split into smaller, more focused modules?**

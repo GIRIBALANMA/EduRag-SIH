@@ -15,8 +15,8 @@
     "semantic_hash": ""
   },
   "src/components/Chat/ChatCanvas.jsx": {
-    "mtime": 1788890032.8811097,
-    "ast_hash": "a49e7dd5656ca6aaa2b20ed6ed4dffcc",
+    "mtime": 1789281436.3438778,
+    "ast_hash": "3e65360d424443756a174b422406a7e2",
     "semantic_hash": ""
   },
   "src/components/Chat/RagQueryTester.jsx": {
@@ -65,8 +65,8 @@
     "semantic_hash": ""
   },
   "src/components/Navigation/SideNav.jsx": {
-    "mtime": 1788887670.3026881,
-    "ast_hash": "1ae15f69275dc4c0ffa1b51c39796c24",
+    "mtime": 1789281379.9788258,
+    "ast_hash": "ec7ff214f0ebeb21b535ee5a6f9c7a45",
     "semantic_hash": ""
   },
   "src/components/Navigation/SupportModal.jsx": {
@@ -75,8 +75,8 @@
     "semantic_hash": ""
   },
   "src/components/Navigation/TopHeader.jsx": {
-    "mtime": 1788885453.7875881,
-    "ast_hash": "b8b39f409716a463d522041d85365be8",
+    "mtime": 1789281357.1448045,
+    "ast_hash": "718cc178a654f0fb3fc7b979e25b6c99",
     "semantic_hash": ""
   },
   "src/components/Settings/SettingsModal.jsx": {
@@ -85,8 +85,8 @@
     "semantic_hash": ""
   },
   "src/components/Sources/SourceRail.jsx": {
-    "mtime": 1788850426.9130182,
-    "ast_hash": "026cff58fa0de126332a46bcfb6b74c1",
+    "mtime": 1789281496.6249323,
+    "ast_hash": "2c4933b83817224bc853ecc2e9462e63",
     "semantic_hash": ""
   },
   "src/components/Subject/AddSubjectModal.jsx": {
@@ -195,8 +195,8 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1788764121.522169,
-    "ast_hash": "444297375600f8800b91e6e3cbcd1e6b",
+    "mtime": 1789282016.541544,
+    "ast_hash": "a917a9e11d58ba4d343db3819a795f39",
     "semantic_hash": ""
   },
   "src/components/Chat/FormulaModal.jsx": {

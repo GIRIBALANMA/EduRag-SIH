@@ -64,7 +64,7 @@ export default function TopHeader({
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 h-[var(--header-height)] bg-white/90 dark:bg-[#1E1E1E]/95 backdrop-blur-md border-b border-slate-200 dark:border-white/10 z-30 flex items-center justify-between px-4 sm:px-6 transition-all duration-150 select-none"
+      className="fixed top-0 left-0 right-0 h-[var(--header-height)] bg-white/90 dark:bg-[#1E1E1E]/95 backdrop-blur-md border-b border-slate-200 dark:border-white/20 z-30 flex items-center justify-between px-4 sm:px-6 transition-all duration-150 select-none"
       aria-label="Workspace Header Controls"
     >
       {/* ─── LEFT ZONE: Menu Toggle + Subject Switcher & Chapter Switcher ─── */}
@@ -74,8 +74,8 @@ export default function TopHeader({
           onClick={onToggleNav}
           className={`flex items-center justify-center w-9 h-9 rounded-lg border transition-colors cursor-pointer shrink-0 ${
             isNavOpen
-              ? "bg-slate-100 dark:bg-[#2C2C2C] border-slate-300 dark:border-white/20 text-indigo-600 dark:text-[#A5B4FC]"
-              : "bg-slate-50 dark:bg-[#242424] hover:bg-slate-100 dark:hover:bg-[#2C2C2C] border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/70"
+              ? "bg-slate-100 dark:bg-[#2C2C2C] border-slate-300 dark:border-white/25 text-indigo-600 dark:text-[#A5B4FC]"
+              : "bg-slate-50 dark:bg-[#242424] hover:bg-slate-100 dark:hover:bg-[#2C2C2C] border-slate-200 dark:border-white/20 text-slate-700 dark:text-slate-200"
           }`}
           title={isNavOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-label={isNavOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -88,21 +88,21 @@ export default function TopHeader({
         <div className="relative" ref={subjectMenuRef}>
           <button
             onClick={() => setShowSubjectMenu(!showSubjectMenu)}
-            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#242424] hover:bg-slate-100 dark:hover:bg-[#2C2C2C] border border-slate-200 dark:border-white/10 transition-colors cursor-pointer group text-xs"
+            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#242424] hover:bg-slate-100 dark:hover:bg-[#2C2C2C] border border-slate-200 dark:border-white/20 transition-colors cursor-pointer group text-xs"
           >
-            <span className="font-heading font-semibold text-slate-900 dark:text-white/87">
+            <span className="font-heading font-semibold text-slate-900 dark:text-white">
               {currentCourse?.title || "Physics"}
             </span>
-            <span className="text-[10px] text-slate-400 dark:text-white/38 font-mono">
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
               {currentCourse?.gradeLabel || "Class 12"}
             </span>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-white/87" />
+            <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-white" />
           </button>
 
           {/* Subject Dropdown Menu (08dp Elevation) */}
           {showSubjectMenu && (
-            <div className="absolute left-0 top-10 w-64 bg-white dark:bg-[#282828] border border-slate-200 dark:border-white/15 rounded-xl shadow-xl p-1.5 z-50 animate-entrance">
-              <div className="px-2.5 py-1.5 text-[10px] text-slate-400 dark:text-white/38 uppercase tracking-wider">
+            <div className="absolute left-0 top-10 w-64 bg-white dark:bg-[#282828] border border-slate-200 dark:border-white/20 rounded-xl shadow-xl p-1.5 z-50 animate-entrance">
+              <div className="px-2.5 py-1.5 text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Select Subject
               </div>
               <div className="space-y-0.5 max-h-64 overflow-y-auto">
@@ -118,12 +118,12 @@ export default function TopHeader({
                       className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left text-xs transition-colors cursor-pointer ${
                         isSelected
                           ? "bg-indigo-50 dark:bg-[#A5B4FC]/15 text-indigo-600 dark:text-[#A5B4FC] font-medium"
-                          : "text-slate-700 dark:text-white/87 hover:bg-slate-50 dark:hover:bg-[#303030]"
+                          : "text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-[#303030]"
                       }`}
                     >
                       <div className="truncate">
                         <div className="font-medium">{c.title}</div>
-                        <div className="text-[10px] text-slate-400 dark:text-white/38 truncate">
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
                           {c.code} • {c.chapters?.length || 8} Chapters
                         </div>
                       </div>
@@ -136,27 +136,27 @@ export default function TopHeader({
           )}
         </div>
 
-        <span className="text-slate-300 dark:text-white/15 font-light">/</span>
+        <span className="text-slate-400 dark:text-white/30 font-light">/</span>
 
         {/* Chapter Dropdown */}
         <div className="relative" ref={chapterMenuRef}>
           <button
             onClick={() => setShowChapterMenu(!showChapterMenu)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#242424] hover:bg-slate-100 dark:hover:bg-[#2C2C2C] border border-slate-200 dark:border-white/10 transition-colors cursor-pointer group text-xs max-w-[260px]"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#242424] hover:bg-slate-100 dark:hover:bg-[#2C2C2C] border border-slate-200 dark:border-white/20 transition-colors cursor-pointer group text-xs max-w-[260px]"
           >
             <BookOpen className="w-3.5 h-3.5 text-indigo-600 dark:text-[#A5B4FC] shrink-0" />
-            <span className="font-heading font-medium text-slate-800 dark:text-white/87 truncate">
+            <span className="font-heading font-medium text-slate-900 dark:text-white truncate">
               {selectedChapter && selectedChapter !== "all"
                 ? selectedChapter
                 : "All Chapters"}
             </span>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-white/87 shrink-0" />
+            <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-white shrink-0" />
           </button>
 
           {/* Chapter Dropdown Menu (08dp Elevation) */}
           {showChapterMenu && (
-            <div className="absolute left-0 top-10 w-80 bg-white dark:bg-[#282828] border border-slate-200 dark:border-white/15 rounded-xl shadow-xl p-1.5 z-50 animate-entrance">
-              <div className="px-2.5 py-1.5 text-[10px] text-slate-400 dark:text-white/38 uppercase tracking-wider">
+            <div className="absolute left-0 top-10 w-80 bg-white dark:bg-[#282828] border border-slate-200 dark:border-white/20 rounded-xl shadow-xl p-1.5 z-50 animate-entrance">
+              <div className="px-2.5 py-1.5 text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                 Select Chapter ({currentCourse?.title})
               </div>
               <div className="space-y-0.5 max-h-72 overflow-y-auto">
@@ -168,7 +168,7 @@ export default function TopHeader({
                   className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-left text-xs transition-colors cursor-pointer ${
                     !selectedChapter || selectedChapter === "all"
                       ? "bg-indigo-50 dark:bg-[#A5B4FC]/15 text-indigo-600 dark:text-[#A5B4FC] font-medium"
-                      : "text-slate-700 dark:text-white/87 hover:bg-slate-50 dark:hover:bg-[#303030]"
+                      : "text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-[#303030]"
                   }`}
                 >
                   <span>All Chapters ({currentCourse?.chapters?.length || 8})</span>
@@ -189,13 +189,13 @@ export default function TopHeader({
                       className={`w-full flex items-start justify-between px-2.5 py-2 rounded-lg text-left text-xs transition-colors cursor-pointer ${
                         isSelected
                           ? "bg-indigo-50 dark:bg-[#A5B4FC]/15 text-indigo-600 dark:text-[#A5B4FC] font-medium"
-                          : "text-slate-700 dark:text-white/87 hover:bg-slate-50 dark:hover:bg-[#303030]"
+                          : "text-slate-700 dark:text-white hover:bg-slate-50 dark:hover:bg-[#303030]"
                       }`}
                     >
                       <div className="truncate pr-2">
                         <div className="truncate font-medium">{ch.title}</div>
                         {ch.weightage && (
-                          <div className="text-[10px] text-slate-400 dark:text-white/38">
+                          <div className="text-[10px] text-slate-500 dark:text-slate-400">
                             Weightage: {ch.weightage}
                           </div>
                         )}
@@ -216,7 +216,7 @@ export default function TopHeader({
           <div className="relative hidden md:block" ref={formulaMenuRef}>
             <button
               onClick={() => setShowFormulaMenu(!showFormulaMenu)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#242424] hover:bg-slate-100 dark:hover:bg-[#2C2C2C] border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/87 text-xs font-medium transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-[#242424] hover:bg-slate-100 dark:hover:bg-[#2C2C2C] border border-slate-200 dark:border-white/20 text-slate-700 dark:text-white text-xs font-medium transition-colors cursor-pointer"
               title="High-Yield Formulae Dropdown"
             >
               <Variable className="w-3.5 h-3.5 text-indigo-600 dark:text-[#A5B4FC]" />
@@ -226,8 +226,8 @@ export default function TopHeader({
 
             {/* Formula Dropdown List (08dp Elevation) */}
             {showFormulaMenu && (
-              <div className="absolute left-0 top-10 w-96 bg-white dark:bg-[#282828] border border-slate-200 dark:border-white/15 rounded-xl shadow-xl p-2 z-50 animate-entrance">
-                <div className="px-2.5 py-1.5 text-[10px] text-slate-400 dark:text-white/38 uppercase tracking-wider flex items-center justify-between">
+              <div className="absolute left-0 top-10 w-96 bg-white dark:bg-[#282828] border border-slate-200 dark:border-white/20 rounded-xl shadow-xl p-2 z-50 animate-entrance">
+                <div className="px-2.5 py-1.5 text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center justify-between">
                   <span>{currentCourse?.title} NCERT Formulae</span>
                   <span className="text-[9px] text-indigo-600 dark:text-[#A5B4FC]">
                     Click to explain
@@ -241,17 +241,17 @@ export default function TopHeader({
                         onExplainFormula(f);
                         setShowFormulaMenu(false);
                       }}
-                      className="w-full text-left p-2.5 rounded-lg bg-slate-50 dark:bg-[#202020] hover:bg-indigo-50 dark:hover:bg-[#2C2C2C] border border-slate-200/70 dark:border-white/10 transition-colors cursor-pointer group"
+                      className="w-full text-left p-2.5 rounded-lg bg-slate-50 dark:bg-[#202020] hover:bg-indigo-50 dark:hover:bg-[#2C2C2C] border border-slate-200/70 dark:border-white/20 transition-colors cursor-pointer group"
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <span className="font-medium text-xs text-slate-900 dark:text-white/87 group-hover:text-indigo-600 dark:group-hover:text-[#A5B4FC]">
+                        <span className="font-medium text-xs text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-[#A5B4FC]">
                           {f.title}
                         </span>
-                        <span className="text-[10px] font-mono text-slate-400 dark:text-white/38">
+                        <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">
                           {f.ncertPage}
                         </span>
                       </div>
-                      <div className="font-mono text-xs text-indigo-700 dark:text-[#C4B5FD] bg-white dark:bg-[#181818] p-1.5 rounded border border-slate-200 dark:border-white/10">
+                      <div className="font-mono text-xs text-indigo-700 dark:text-[#C4B5FD] bg-white dark:bg-[#181818] p-1.5 rounded border border-slate-200 dark:border-white/20">
                         {f.formula}
                       </div>
                     </button>
@@ -278,18 +278,18 @@ export default function TopHeader({
 
           {/* Grounding Popover (08dp Elevation) */}
           {showGroundingPopover && (
-            <div className="absolute right-0 top-10 w-72 bg-white dark:bg-[#282828] border border-slate-200 dark:border-white/15 rounded-xl shadow-xl p-4 z-50 animate-entrance text-xs">
-              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-white/10 mb-2">
-                <span className="font-medium text-slate-900 dark:text-white/87 flex items-center gap-1.5">
+            <div className="absolute right-0 top-10 w-72 bg-white dark:bg-[#282828] border border-slate-200 dark:border-white/20 rounded-xl shadow-xl p-4 z-50 animate-entrance text-xs">
+              <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-white/20 mb-2">
+                <span className="font-medium text-slate-900 dark:text-white flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-[#6EE7B7]" />
                   Grounded Pipeline
                 </span>
                 <span className="text-[10px] text-emerald-600 dark:text-[#6EE7B7] font-medium">Active</span>
               </div>
-              <p className="text-slate-600 dark:text-white/60 leading-relaxed mb-2 text-xs">
+              <p className="text-slate-700 dark:text-slate-200 leading-relaxed mb-2 text-xs">
                 Answers and formulas are strictly grounded in indexed NCERT textbooks.
               </p>
-              <div className="font-mono text-[11px] bg-slate-50 dark:bg-[#202020] p-2.5 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 dark:text-white/60 space-y-1">
+              <div className="font-mono text-[11px] bg-slate-50 dark:bg-[#202020] p-2.5 rounded-lg border border-slate-200 dark:border-white/20 text-slate-600 dark:text-slate-300 space-y-1">
                 <div>Subject: {currentCourse?.title}</div>
                 <div>Textbook: {currentCourse?.textbook}</div>
                 <div className="text-emerald-600 dark:text-[#6EE7B7] font-medium">Match Confidence: &gt; 94%</div>

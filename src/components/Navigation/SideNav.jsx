@@ -80,7 +80,7 @@ export default function SideNav({
       />
 
       <nav
-        className={`fixed left-0 top-0 h-screen w-20 bg-white dark:bg-[#1E1E1E] border-r border-slate-200 dark:border-white/10 flex flex-col justify-between py-3 items-center z-50 transition-all duration-200 ease-in-out select-none shadow-xl ${
+        className={`fixed left-0 top-0 h-screen w-20 bg-white dark:bg-[#1E1E1E] border-r border-slate-200 dark:border-white/20 flex flex-col justify-between py-3 items-center z-50 transition-all duration-200 ease-in-out select-none shadow-xl ${
           isOpen ? "translate-x-0" : "-translate-x-full pointer-events-none"
         }`}
         aria-label="Application Navigation Drawer"
@@ -93,7 +93,7 @@ export default function SideNav({
             </div>
             <button
               onClick={onClose}
-              className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-slate-100 dark:hover:bg-[#282828] text-slate-400 hover:text-slate-700 dark:text-white/40 dark:hover:text-white/87 transition-colors cursor-pointer"
+              className="w-7 h-7 flex items-center justify-center rounded-[6px] hover:bg-slate-100 dark:hover:bg-[#282828] text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
               title="Close menu"
               aria-label="Close navigation menu"
             >
@@ -103,7 +103,7 @@ export default function SideNav({
 
           {/* Study Streak Badge */}
           <div
-            className="w-full py-1 rounded-[6px] bg-slate-50 dark:bg-[#242424] border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 text-[10px] font-medium flex items-center justify-center gap-1 cursor-default"
+            className="w-full py-1 rounded-[6px] bg-slate-50 dark:bg-[#242424] border border-slate-200 dark:border-white/20 text-slate-700 dark:text-slate-200 text-[10px] font-medium flex items-center justify-center gap-1 cursor-default"
             title={`${userProfile?.streakDays || 14} Day Study Streak`}
           >
             <Flame className="w-3 h-3 text-amber-500 fill-amber-500" />
@@ -125,8 +125,8 @@ export default function SideNav({
                 }}
                 className={`group relative w-full h-[54px] flex flex-col items-center justify-center gap-1 rounded-[10px] transition-all cursor-pointer ${
                   isActive
-                    ? "bg-slate-100 dark:bg-[#282828] text-indigo-600 dark:text-[#A5B4FC] font-semibold border border-slate-200 dark:border-white/10 shadow-xs"
-                    : "text-slate-500 dark:text-white/60 hover:text-slate-900 dark:hover:text-white/87 hover:bg-slate-50 dark:hover:bg-[#242424] border border-transparent"
+                    ? "bg-slate-100 dark:bg-[#282828] text-indigo-600 dark:text-[#A5B4FC] font-semibold border border-slate-200 dark:border-white/20 shadow-xs"
+                    : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-[#242424] border border-transparent"
                 }`}
                 title={item.title}
                 aria-label={item.label}
@@ -145,11 +145,11 @@ export default function SideNav({
         </div>
 
         {/* Bottom Controls */}
-        <div className="flex flex-col items-center gap-1.5 w-full px-2 pt-2.5 border-t border-slate-100 dark:border-white/10">
+        <div className="flex flex-col items-center gap-1.5 w-full px-2 pt-2.5 border-t border-slate-200 dark:border-white/20">
           {/* Dark / Light Mode Toggle */}
           <button
             onClick={onToggleDarkMode}
-            className="w-full h-8 rounded-[8px] hover:bg-slate-100 dark:hover:bg-[#282828] text-slate-500 dark:text-white/60 dark:hover:text-white/87 flex items-center justify-center transition-colors cursor-pointer"
+            className="w-full h-8 rounded-[8px] hover:bg-slate-100 dark:hover:bg-[#282828] text-slate-600 dark:text-slate-300 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
             title={isDarkMode ? "Light Mode" : "Dark Mode"}
             aria-label="Toggle theme"
           >
@@ -166,7 +166,7 @@ export default function SideNav({
               if (onClose) onClose();
               onOpenAddSubject();
             }}
-            className="w-full h-8 rounded-[8px] hover:bg-slate-100 dark:hover:bg-[#282828] text-slate-500 dark:text-white/60 dark:hover:text-white/87 flex items-center justify-center transition-colors cursor-pointer"
+            className="w-full h-8 rounded-[8px] hover:bg-slate-100 dark:hover:bg-[#282828] text-slate-600 dark:text-slate-300 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
             title="Add Subject"
             aria-label="Add Subject"
           >
@@ -179,7 +179,7 @@ export default function SideNav({
               if (onClose) onClose();
               onOpenSettings();
             }}
-            className="w-full h-8 rounded-[8px] hover:bg-slate-100 dark:hover:bg-[#282828] text-slate-500 dark:text-white/60 dark:hover:text-white/87 flex items-center justify-center transition-colors cursor-pointer"
+            className="w-full h-8 rounded-[8px] hover:bg-slate-100 dark:hover:bg-[#282828] text-slate-600 dark:text-slate-300 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
             title="Settings"
             aria-label="Settings"
           >
@@ -188,7 +188,7 @@ export default function SideNav({
 
           {/* User Profile Avatar */}
           <div
-            className="relative w-8 h-8 rounded-[8px] overflow-hidden mt-0.5 cursor-pointer border border-slate-200 dark:border-white/15"
+            className="relative w-8 h-8 rounded-[8px] overflow-hidden mt-0.5 cursor-pointer border border-slate-200 dark:border-white/20"
             title={`${userProfile?.name || "Student"} • ${userProfile?.grade || "Class 12"}`}
           >
             <img

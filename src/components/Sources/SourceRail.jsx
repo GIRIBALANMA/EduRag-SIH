@@ -61,7 +61,7 @@ export default function SourceRail({
       >
         <button
           onClick={onToggleOpen}
-          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
           title="Expand Evidence Panel"
         >
           <ChevronLeft className="w-4 h-4" />
@@ -72,7 +72,7 @@ export default function SourceRail({
           className="flex-1 flex flex-col items-center justify-center cursor-pointer group"
           title="Click to view Citation Evidence"
         >
-          <span className="font-heading text-[10px] font-bold text-slate-400 group-hover:text-indigo-600 [writing-mode:vertical-rl] tracking-wider uppercase flex items-center gap-2">
+          <span className="font-heading text-[10px] font-bold text-slate-500 dark:text-slate-300 group-hover:text-indigo-600 [writing-mode:vertical-rl] tracking-wider uppercase flex items-center gap-2">
             Citation Evidence
           </span>
         </div>
@@ -124,7 +124,7 @@ export default function SourceRail({
               {onToggleOpen && (
                 <button
                   onClick={onToggleOpen}
-                  className="hidden md:flex p-1 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
+                  className="hidden md:flex p-1 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
                   title="Collapse Panel"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -133,7 +133,7 @@ export default function SourceRail({
               {isMobileOpen && (
                 <button
                   onClick={onCloseMobile}
-                  className="p-1 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  className="p-1 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -148,7 +148,7 @@ export default function SourceRail({
               className={`flex-1 py-1 rounded-md transition-colors cursor-pointer text-center font-bold ${
                 activeRailTab === "citations"
                   ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs"
-                  : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
               }`}
             >
               Citation {selectedSource ? `[${selectedSource.citationNum || 1}]` : ""}
@@ -158,7 +158,7 @@ export default function SourceRail({
               className={`flex-1 py-1 rounded-md transition-colors cursor-pointer text-center font-bold ${
                 activeRailTab === "glossary"
                   ? "bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-2xs"
-                  : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
+                  : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
               }`}
             >
               Glossary Terms
@@ -178,15 +178,15 @@ export default function SourceRail({
                     No citation selected
                   </h4>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                    Click any citation chip like [1] in the assistant's answer to view its grounded textbook reference.
+                    Click any citation arrow ↗ in the assistant's answer to view its grounded textbook reference.
                   </p>
                 </div>
               ) : (
                 <>
                   {/* Quick Citation Switcher Row (if multiple citations exist) */}
                   {sources && sources.length > 1 && (
-                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                      <span className="text-[11px] text-slate-400 font-medium">Switch Citation:</span>
+                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+                      <span className="text-[11px] text-slate-600 dark:text-slate-300 font-medium">Switch Citation:</span>
                       <div className="flex items-center gap-1 overflow-x-auto">
                         {sources.map((src, idx) => {
                           const isCurrent = selectedSource.id === src.id;
@@ -198,11 +198,11 @@ export default function SourceRail({
                               className={`px-2 py-0.5 rounded text-xs font-mono font-medium transition-colors cursor-pointer ${
                                 isCurrent
                                   ? "bg-indigo-600 text-white shadow-2xs"
-                                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                                  : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white"
                               }`}
-                              title={`View Citation [${num}]`}
+                              title={`View Citation ${num}`}
                             >
-                              [{num}]
+                              #{num}
                             </button>
                           );
                         })}
@@ -217,7 +217,7 @@ export default function SourceRail({
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono font-semibold text-xs px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 border border-indigo-200/60 dark:border-indigo-800/60">
-                        Citation [{selectedSource.citationNum || 1}]
+                        Citation #{selectedSource.citationNum || 1}
                       </span>
 
                       <span className="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-200/60 dark:border-emerald-800/60">
@@ -250,7 +250,7 @@ export default function SourceRail({
                       </div>
                     )}
 
-                    <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 font-mono">
+                    <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-300 font-mono">
                       <span>Similarity Score</span>
                       <span className="text-emerald-600 dark:text-emerald-400 font-medium">
                         {selectedSource.similarityScore

@@ -14,21 +14,21 @@ import {
   BrainCircuit,
   ExternalLink,
   MessageSquare,
-  Minimize2
+  Minimize2,
+  ArrowUpRight
 } from "lucide-react";
 import { HIGH_SCHOOL_FORMULAS, GLOSSARY_KEYWORDS } from "../../data/mockData";
 
 // ─── Right Side White Box Area: Dedicated Grounded Citation & Concept Panel ───
-function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation, onCardMouseEnter, onCardMouseLeave }) {
+function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation }) {
   if (!activePreview) return null;
 
   const isCitation = activePreview.type === "citation";
+  const isFormula = activePreview.type === "formula";
   const data = activePreview.data;
 
   return (
     <div
-      onMouseEnter={onCardMouseEnter}
-      onMouseLeave={onCardMouseLeave}
       className="w-full min-[860px]:w-[285px] lg:w-[320px] xl:w-[360px] 2xl:w-[400px] shrink-0 sticky top-2 self-start animate-entrance"
     >
       {/* The White Box Card Container */}
@@ -39,19 +39,21 @@ function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation, onCardMous
           <div className="flex items-center gap-2">
             <div
               className={`w-6 h-6 rounded-lg flex items-center justify-center text-white shrink-0 ${
-                isCitation ? "bg-indigo-600" : "bg-amber-500"
+                isCitation ? "bg-indigo-600" : isFormula ? "bg-indigo-600" : "bg-amber-500"
               }`}
             >
-              {isCitation ? <BookOpen className="w-3.5 h-3.5" /> : <Sparkles className="w-3.5 h-3.5" />}
+              {isCitation ? <BookOpen className="w-3.5 h-3.5" /> : isFormula ? <Sparkles className="w-3.5 h-3.5" /> : <Lightbulb className="w-3.5 h-3.5" />}
             </div>
             <div>
               <span className="font-heading font-bold text-xs text-slate-900 dark:text-white block leading-snug tracking-wide">
                 {isCitation
-                  ? `NCERT Evidence [${activePreview.citeNum || 1}]`
+                  ? `NCERT Evidence #${activePreview.citeNum || 1}`
+                  : isFormula
+                  ? (data?.title || "NCERT Formula Breakdown")
                   : "NCERT Concept Definition"}
               </span>
-              <span className="text-[10.5px] text-slate-400 font-sans block leading-normal mt-0.5 tracking-normal">
-                {isCitation ? "Direct Textbook Grounding" : "CBSE Core Syllabus"}
+              <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-sans block leading-normal mt-0.5 tracking-normal">
+                {isCitation ? "Direct Textbook Grounding" : isFormula ? "CBSE Equation & Variables" : "CBSE Core Syllabus"}
               </span>
             </div>
 
@@ -66,7 +68,7 @@ function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation, onCardMous
         {/* Citation Selector Tabs (Quick switcher between citations in the answer) */}
         {msg?.citations && msg.citations.length > 0 && (
           <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 overflow-x-auto">
-            <span className="text-[10px] font-heading font-medium text-slate-400 px-1 shrink-0">
+            <span className="text-[10px] font-heading font-medium text-slate-600 dark:text-slate-300 px-1 shrink-0">
               Evidence:
             </span>
             {msg.citations.map((c) => {
@@ -76,21 +78,22 @@ function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation, onCardMous
                   key={c.id}
                   type="button"
                   onClick={() => onSelectCitation(c.id)}
-                  className={`px-2 py-0.5 rounded-md font-mono text-[10px] font-bold transition-all cursor-pointer shrink-0 ${
+                  className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md font-mono text-[10px] font-bold transition-all cursor-pointer shrink-0 ${
                     isSelected
                       ? "bg-indigo-600 text-white shadow-xs"
                       : "text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-slate-700"
                   }`}
-                  title={`View Citation [${c.id}] (Page ${c.page || "N/A"})`}
+                  title={`View Citation ${c.id} (Page ${c.page || "N/A"})`}
                 >
-                  [{c.id}] Pg.{c.page}
+                  <ArrowUpRight className="w-2.5 h-2.5 stroke-[2.5]" />
+                  <span>Pg.{c.page}</span>
                 </button>
               );
             })}
           </div>
         )}
 
-        {/* Dynamic Content: Citation or Keyword Explanation */}
+        {/* Dynamic Content: Citation, Formula, or Keyword Explanation */}
         {isCitation ? (
           <div className="space-y-3">
             {/* Textbook & Page Title */}
@@ -111,7 +114,6 @@ function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation, onCardMous
               "{data?.excerpt || data?.fullText || "Verified NCERT textbook passage grounded in official CBSE syllabus standards."}"
             </div>
 
-
             {/* Grounding Context */}
             {data?.contextHeader && (
               <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400 truncate bg-slate-50 dark:bg-slate-800/40 px-2 py-1 rounded border border-slate-100 dark:border-slate-800">
@@ -120,12 +122,63 @@ function CitationWhiteBoxArea({ msg, activePreview, onSelectCitation, onCardMous
             )}
 
             {/* Authority & Match Footer */}
-            <div className="flex items-center justify-between text-[10px] text-slate-400 dark:text-slate-500 pt-2 border-t border-slate-100 dark:border-slate-800 font-sans">
+            <div className="flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-200 dark:border-slate-800 font-sans">
               <span>{data?.author || "NCERT Editorial Board"}</span>
               <span className="font-mono text-indigo-600 dark:text-indigo-400 font-semibold">
                 {Math.round((data?.similarityScore || 0.96) * 100)}% Match
               </span>
             </div>
+          </div>
+        ) : isFormula ? (
+          /* Formula View */
+          <div className="space-y-3">
+            <div className="space-y-0.5">
+              <h4 className="font-heading font-bold text-sm text-slate-900 dark:text-white">
+                {data?.title || `Formula: ${activePreview.formula}`}
+              </h4>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                {data?.chapter || "Class 12 NCERT Syllabus"}
+              </div>
+            </div>
+
+            {/* Formula box */}
+            <div className="p-3 rounded-xl bg-indigo-50/80 dark:bg-slate-800 border border-indigo-200/80 dark:border-slate-700 text-sm font-mono font-bold text-indigo-700 dark:text-indigo-300 text-center tracking-wide">
+              {data?.formula || activePreview.formula}
+            </div>
+
+            {/* Description */}
+            <div className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
+              {data?.description || "Verified formula grounded in official CBSE syllabus standards."}
+            </div>
+
+            {/* Variables breakdown */}
+            {data?.variables && data.variables.length > 0 && (
+              <div className="space-y-1.5 pt-1">
+                <span className="text-[10px] font-heading font-bold text-slate-400 uppercase tracking-wider block">
+                  Variables & Standard SI Units:
+                </span>
+                <div className="space-y-1">
+                  {data.variables.map((v, vIdx) => (
+                    <div key={vIdx} className="flex items-center justify-between text-[11px] bg-slate-50 dark:bg-slate-800/60 px-2 py-1 rounded border border-slate-100 dark:border-slate-800">
+                      <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">{v.symbol}</span>
+                      <span className="text-slate-600 dark:text-slate-300 truncate max-w-[140px]">{v.name}</span>
+                      <span className="font-mono text-[10px] text-slate-400 shrink-0">{v.unit}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Exam Tip */}
+            {data?.examTip && (
+              <div className="p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/50 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed font-sans">
+                <div className="flex items-center gap-1 font-heading font-bold text-[10px] uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-0.5">
+                  <Lightbulb className="w-3 h-3 text-amber-600 shrink-0" />
+                  CBSE Numerical Tip
+                </div>
+                {data.examTip}
+              </div>
+            )}
           </div>
         ) : (
           /* Keyword / Concept View */
@@ -183,12 +236,8 @@ export default function ChatCanvas({
   const [copiedFormula, setCopiedFormula] = useState(false);
   const [isSpeakingId, setIsSpeakingId] = useState(null);
 
-  // Selected citation per message (default is citation 1)
-  const [selectedCitationMap, setSelectedCitationMap] = useState({});
-
-  // Live hover preview state
-  const [hoveredPreview, setHoveredPreview] = useState(null);
-  const hoverTimeoutRef = useRef(null);
+  // Active preview per message (selected citation or keyword concept, updated only on click)
+  const [activePreviewMap, setActivePreviewMap] = useState({});
 
   const messagesEndRef = useRef(null);
   const textareaRef = useRef(null);
@@ -223,28 +272,31 @@ export default function ChatCanvas({
         similarityScore: 0.96 - citeNum * 0.02,
         excerpt: "Official NCERT textbook evidence grounded directly in current CBSE syllabus standards.",
         fullText: "Verified textbook source content for board exam grounding.",
-        contextHeader: `NCERT Grounded Evidence [${citeNum}]`
+        contextHeader: `NCERT Grounded Evidence #${citeNum}`
       };
     }
     return matching;
   };
 
-  // Handle citation hover with messageId
-  const handleHoverCitation = (citeNum, citationObj, messageId) => {
-    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+  // Update preview on citation click
+  const handleSelectCitation = (citeNum, messageId) => {
+    const msg = course?.messages?.find((m) => m.id === messageId);
+    const citationObj = msg?.citations?.find((c) => c.id === citeNum);
     const matchingSource = getResolvedSource(citeNum, citationObj);
 
-    setHoveredPreview({
-      type: "citation",
-      citeNum,
-      messageId,
-      data: matchingSource
-    });
+    setActivePreviewMap((prev) => ({
+      ...prev,
+      [messageId]: {
+        type: "citation",
+        citeNum,
+        messageId,
+        data: matchingSource
+      }
+    }));
   };
 
-  // Handle keyword hover with messageId
-  const handleHoverKeyword = (term, messageId) => {
-    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+  // Update preview on keyword click
+  const handleSelectKeyword = (term, messageId) => {
     const data = GLOSSARY_KEYWORDS[term] || {
       term,
       subject: course?.title || "Curriculum",
@@ -253,32 +305,117 @@ export default function ChatCanvas({
       explanation: `Conceptual understanding of ${term} is essential for CBSE marking criteria.`,
       cbseKey: "Emphasize precise standard NCERT terminology in board answers."
     };
-    setHoveredPreview({
-      type: "keyword",
-      term,
-      messageId,
-      data
-    });
-  };
-
-  // Lock selected citation on click
-  const handleSelectCitation = (citeNum, messageId) => {
-    setSelectedCitationMap((prev) => ({
+    setActivePreviewMap((prev) => ({
       ...prev,
-      [messageId]: citeNum
+      [messageId]: {
+        type: "keyword",
+        term,
+        messageId,
+        data
+      }
     }));
   };
 
-  // Handle mouse leave with brief debounce
-  const handleLeaveHover = () => {
-    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
-    hoverTimeoutRef.current = setTimeout(() => {
-      setHoveredPreview(null);
-    }, 150);
+  // Resolve formula metadata from HIGH_SCHOOL_FORMULAS or syllabus equation knowledge
+  const getResolvedFormula = (cleanFormula) => {
+    const normalized = cleanFormula.toLowerCase().replace(/[\s·*()]/g, "");
+    const match = HIGH_SCHOOL_FORMULAS.find((f) => {
+      const fNorm = f.formula.toLowerCase().replace(/[\s·*()]/g, "");
+      return fNorm.includes(normalized) || normalized.includes(fNorm) || f.title.toLowerCase().includes(normalized);
+    });
+
+    if (match) {
+      return match;
+    }
+
+    if (cleanFormula.includes("I²Rt") || cleanFormula.includes("I^2Rt") || cleanFormula.includes("I²R") || cleanFormula.includes("Rt")) {
+      return {
+        id: "f-joule",
+        title: "Joule's Heating Law",
+        formula: "H = I² · R · t",
+        chapter: "Chapter 3: Current Electricity (Class 12 Physics)",
+        description: "The rate at which electrical energy is converted into thermal energy (heat) in a conductor having resistance R carrying current I for time duration t.",
+        variables: [
+          { symbol: "I", name: "Electric Current", unit: "Amperes (A)" },
+          { symbol: "R", name: "Electrical Resistance", unit: "Ohms (Ω)" },
+          { symbol: "t", name: "Time Duration", unit: "Seconds (s)" },
+          { symbol: "H", name: "Thermal Energy (Heat)", unit: "Joules (J)" }
+        ],
+        examTip: "In CBSE board exams, work done against magnetic repulsive force in electromagnetic induction is dissipated as thermal energy via I²Rt."
+      };
+    }
+
+    if (cleanFormula.includes("dΦ") || cleanFormula.includes("ℰ") || cleanFormula.includes("dt")) {
+      return {
+        id: "f-faraday",
+        title: "Faraday-Lenz Law of EMI",
+        formula: "ℰ = -N · (dΦ_B / dt)",
+        chapter: "Chapter 6: Electromagnetic Induction",
+        description: "The magnitude and polarity of induced EMF are proportional to the negative time rate of change of magnetic flux through the closed loop.",
+        variables: [
+          { symbol: "ℰ", name: "Induced EMF", unit: "Volts (V)" },
+          { symbol: "N", name: "Number of Turns", unit: "Dimensionless" },
+          { symbol: "Φ_B", name: "Magnetic Flux (B · A)", unit: "Webers (Wb)" },
+          { symbol: "t", name: "Time", unit: "Seconds (s)" }
+        ],
+        examTip: "The negative sign carries 0.5 marks in the marking scheme for representing Lenz's law and energy conservation."
+      };
+    }
+
+    if (cleanFormula.includes("V = I") || cleanFormula.includes("I · R")) {
+      return {
+        id: "f-ohm",
+        title: "Ohm's Law",
+        formula: "V = I · R",
+        chapter: "Chapter 3: Current Electricity",
+        description: "Potential difference V across the ends of a conductor is directly proportional to current I passing through it, provided physical conditions and temperature remain constant.",
+        variables: [
+          { symbol: "V", name: "Potential Difference", unit: "Volts (V)" },
+          { symbol: "I", name: "Electric Current", unit: "Amperes (A)" },
+          { symbol: "R", name: "Electrical Resistance", unit: "Ohms (Ω)" }
+        ],
+        examTip: "Always mention 'at constant temperature and physical conditions' for full definition marks."
+      };
+    }
+
+    if (cleanFormula.includes("CH₃CHO") || cleanFormula.includes("NaOH")) {
+      return {
+        id: "f-aldol",
+        title: "Aldol Condensation Mechanism",
+        formula: "2 CH₃CHO ──[dil. NaOH]──> CH₃-CH(OH)-CH₂-CHO ──[Δ, -H₂O]──> CH₃-CH=CH-CHO",
+        chapter: "Chapter 8: Aldehydes, Ketones & Carboxylic Acids",
+        description: "Carbonyl compounds containing at least one α-hydrogen condense in dilute base to yield β-hydroxy aldehydes, then undergo dehydration on heating to form α,β-unsaturated aldehydes.",
+        variables: [
+          { symbol: "CH₃CHO", name: "Acetaldehyde (Ethanal)", unit: "Reactant" },
+          { symbol: "dil. NaOH", name: "Dilute Alkali Catalyst", unit: "Reagent" },
+          { symbol: "But-2-enal", name: "Crotonaldehyde", unit: "Dehydration Product" }
+        ],
+        examTip: "State the requirement for at least one α-hydrogen and the dilute base catalyst condition."
+      };
+    }
+
+    return {
+      id: `f-gen-${Date.now()}`,
+      title: `Formula: ${cleanFormula}`,
+      formula: cleanFormula,
+      chapter: selectedChapter !== "all" ? selectedChapter : (course?.title || "Class 12 Syllabus"),
+      description: "Official NCERT mathematical formula. Applied in CBSE numerical calculations and derivations.",
+      examTip: "Always write the governing formula with variables defined before substituting numerical values to secure step marks."
+    };
   };
 
-  const handleCardMouseEnter = () => {
-    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+  // Update preview on formula click
+  const handleSelectFormula = (cleanFormula, messageId) => {
+    const data = getResolvedFormula(cleanFormula);
+    setActivePreviewMap((prev) => ({
+      ...prev,
+      [messageId]: {
+        type: "formula",
+        formula: cleanFormula,
+        messageId,
+        data
+      }
+    }));
   };
 
   const handleSubmit = (e) => {
@@ -382,8 +519,8 @@ export default function ChatCanvas({
   // Known glossary keys sorted by longest first
   const knownKeywords = Object.keys(GLOSSARY_KEYWORDS).sort((a, b) => b.length - a.length);
 
-  // Parse text into tokens including Highlighted Keywords and Citations with Live Hover Triggers
-  const renderInlineTokens = (rawText, citations, messageId) => {
+  // Parse text into tokens including Highlighted Keywords and Citations (click-only updates)
+  const renderInlineTokens = (rawText, citations, messageId, activeDisplayPreview) => {
     if (!rawText) return null;
 
     // Pattern matching citations [1], bold **text**, math $text$
@@ -398,46 +535,46 @@ export default function ChatCanvas({
       if (citeMatch) {
         const citeNum = parseInt(citeMatch[1], 10);
         const citationObj = citations?.find((c) => c.id === citeNum);
-        const isHovered =
-          hoveredPreview?.type === "citation" &&
-          hoveredPreview?.citeNum === citeNum &&
-          hoveredPreview?.messageId === messageId;
-
-        const isSelected = selectedCitationMap[messageId] === citeNum;
+        const isSelected =
+          activeDisplayPreview?.type === "citation" &&
+          activeDisplayPreview?.citeNum === citeNum;
 
         return (
           <button
             key={`cite-${segIdx}`}
             type="button"
             onClick={() => handleSelectCitation(citeNum, messageId)}
-            onMouseEnter={(e) => {
-              e.stopPropagation();
-              handleHoverCitation(citeNum, citationObj, messageId);
-            }}
-            onMouseLeave={handleLeaveHover}
-            onFocus={() => handleHoverCitation(citeNum, citationObj, messageId)}
-            onBlur={handleLeaveHover}
             className={`citation-chip ${
-              isHovered || isSelected ? "citation-chip-active ring-2 ring-indigo-400" : ""
+              isSelected ? "citation-chip-active ring-2 ring-indigo-400" : ""
             }`}
-            title={`Citation [${citeNum}] • Hover to view in the right white box area`}
-            aria-label={`Citation [${citeNum}]`}
+            title={`Citation ${citeNum} • ${citationObj?.book || "NCERT"} (Page ${citationObj?.page || "N/A"}) • Click to inspect evidence`}
+            aria-label={`Citation ${citeNum}`}
           >
-            [{citeNum}]
+            <ArrowUpRight className="w-3 h-3 stroke-[2.5]" />
           </button>
         );
       }
 
-      // Math token $formula$
+      // Math token $formula$ - Interactive Explainable Equation Button
       if (segment.startsWith("$") && segment.endsWith("$") && segment.length > 2) {
         const cleanInline = cleanMathText(segment.slice(1, -1));
+        const isFormulaSelected =
+          activeDisplayPreview?.type === "formula" &&
+          activeDisplayPreview?.formula === cleanInline;
+
         return (
-          <span
+          <button
             key={`math-${segIdx}`}
-            className="font-mono text-xs text-indigo-700 dark:text-indigo-300 font-semibold px-1.5 py-0.5 bg-indigo-50/70 dark:bg-indigo-950/70 border border-indigo-200/60 dark:border-indigo-800/60 rounded"
+            type="button"
+            onClick={() => handleSelectFormula(cleanInline, messageId)}
+            className={`formula-chip ${
+              isFormulaSelected ? "formula-chip-active ring-2 ring-indigo-400" : ""
+            }`}
+            title={`Formula: "${cleanInline}" • Click to view breakdown in right white box area`}
+            aria-label={`Formula ${cleanInline}`}
           >
             {cleanInline}
-          </span>
+          </button>
         );
       }
 
@@ -453,25 +590,24 @@ export default function ChatCanvas({
         if (!part) return null;
         const matchedKey = knownKeywords.find(k => k.toLowerCase() === part.toLowerCase());
         if (matchedKey) {
-          const isKeywordHovered =
-            hoveredPreview?.type === "keyword" &&
-            hoveredPreview?.term?.toLowerCase() === matchedKey.toLowerCase() &&
-            hoveredPreview?.messageId === messageId;
+          const isKeywordSelected =
+            activeDisplayPreview?.type === "keyword" &&
+            activeDisplayPreview?.term?.toLowerCase() === matchedKey.toLowerCase();
 
           return (
             <span
               key={`kw-${segIdx}-${pIdx}`}
               role="button"
               tabIndex={0}
-              onMouseEnter={(e) => {
-                e.stopPropagation();
-                handleHoverKeyword(matchedKey, messageId);
+              onClick={() => handleSelectKeyword(matchedKey, messageId)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleSelectKeyword(matchedKey, messageId);
+                }
               }}
-              onMouseLeave={handleLeaveHover}
-              onFocus={() => handleHoverKeyword(matchedKey, messageId)}
-              onBlur={handleLeaveHover}
-              className={`keyword-highlight ${isKeywordHovered ? "keyword-highlight-active" : ""}`}
-              title={`Term: "${matchedKey}" • Hover to view definition in right white box area`}
+              className={`keyword-highlight ${isKeywordSelected ? "keyword-highlight-active" : ""}`}
+              title={`Term: "${matchedKey}" • Click to view definition in right white box area`}
             >
               {part}
             </span>
@@ -485,7 +621,7 @@ export default function ChatCanvas({
   };
 
   // Render assistant response with callouts, formulas, and bullet points
-  const renderMessageContent = (text, citations, messageId) => {
+  const renderMessageContent = (text, citations, messageId, activeDisplayPreview) => {
     if (!text) return null;
     const lines = text.split("\n");
     const elements = [];
@@ -494,27 +630,9 @@ export default function ChatCanvas({
     const flushParagraph = (key) => {
       if (currentParagraph.length > 0) {
         const fullText = currentParagraph.join(" ");
-
-        // Check if paragraph contains any citation [X]
-        const citeMatch = fullText.match(/\[(\d+)\]/);
-        let wrapperProps = {};
-        if (citeMatch) {
-          const citeNum = parseInt(citeMatch[1], 10);
-          const citationObj = citations?.find((c) => c.id === citeNum);
-          wrapperProps = {
-            onMouseEnter: () => handleHoverCitation(citeNum, citationObj, messageId),
-            onMouseLeave: handleLeaveHover,
-            className: "text-[14px] text-slate-700 dark:text-slate-200 font-normal leading-[1.75] tracking-[0.015em] rounded-lg p-1.5 -m-1.5 transition-colors duration-150 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 cursor-help"
-          };
-        } else {
-          wrapperProps = {
-            className: "text-[14px] text-slate-700 dark:text-slate-200 font-normal leading-[1.75] tracking-[0.015em]"
-          };
-        }
-
         elements.push(
-          <p key={key} {...wrapperProps}>
-            {renderInlineTokens(fullText, citations, messageId)}
+          <p key={key} className="text-[14.5px] text-slate-700 dark:text-slate-200 font-normal leading-[1.62] message-prose">
+            {renderInlineTokens(fullText, citations, messageId, activeDisplayPreview)}
           </p>
         );
         currentParagraph = [];
@@ -537,11 +655,11 @@ export default function ChatCanvas({
             className="my-3.5 p-4 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40 text-amber-950 dark:text-amber-200 flex items-start gap-3"
           >
             <Lightbulb className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-1" />
-            <div className="flex-1 text-[13px] sm:text-[13.5px] font-sans leading-[1.7] tracking-[0.015em]">
+            <div className="flex-1 text-[13.5px] font-sans leading-[1.6] message-prose">
               <span className="font-heading font-bold uppercase tracking-[0.08em] text-amber-800 dark:text-amber-300 block mb-1.5 text-[11px]">
                 Board Exam Marking Tip
               </span>
-              {renderInlineTokens(trimmed.replace(/^💡\s*(Board Exam Tip:\s*)?/i, ""), citations, messageId)}
+              {renderInlineTokens(trimmed.replace(/^💡\s*(Board Exam Tip:\s*)?/i, ""), citations, messageId, activeDisplayPreview)}
             </div>
           </div>
         );
@@ -557,11 +675,11 @@ export default function ChatCanvas({
             className="my-3.5 p-4 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/60 dark:border-rose-900/40 text-rose-950 dark:text-rose-200 flex items-start gap-3"
           >
             <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-1" />
-            <div className="flex-1 text-[13px] sm:text-[13.5px] font-sans leading-[1.7] tracking-[0.015em]">
+            <div className="flex-1 text-[13.5px] font-sans leading-[1.6] message-prose">
               <span className="font-heading font-bold uppercase tracking-[0.08em] text-rose-800 dark:text-rose-300 block mb-1.5 text-[11px]">
                 Common Student Trap
               </span>
-              {renderInlineTokens(trimmed.replace(/^⚠️\s*/, ""), citations, messageId)}
+              {renderInlineTokens(trimmed.replace(/^⚠️\s*/, ""), citations, messageId, activeDisplayPreview)}
             </div>
           </div>
         );
@@ -584,29 +702,54 @@ export default function ChatCanvas({
         return;
       }
 
-      // Formula block $$ ... $$
+      // Formula block $$ ... $$ - Interactive Explainable Equation Block
       if (trimmed.startsWith("$$") && trimmed.endsWith("$$")) {
         flushParagraph(`p-${lineIdx}`);
         const formulaContent = cleanMathText(trimmed.slice(2, -2).trim());
+        const isFormulaSelected =
+          activeDisplayPreview?.type === "formula" &&
+          activeDisplayPreview?.formula === formulaContent;
+
         elements.push(
           <div
             key={`formula-${lineIdx}`}
-            className="my-3.5 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-3 font-mono text-[13px] text-indigo-700 dark:text-indigo-300"
+            className={`my-3.5 px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border ${
+              isFormulaSelected
+                ? "border-indigo-500 dark:border-indigo-400 ring-2 ring-indigo-400/50 bg-indigo-50/40 dark:bg-indigo-950/30"
+                : "border-slate-200/80 dark:border-slate-700/80"
+            } flex items-center justify-between gap-3 font-mono text-[13px] text-indigo-700 dark:text-indigo-300 transition-all`}
           >
-            <div className="flex items-center gap-3 overflow-x-auto">
-              <span className="text-[10px] font-sans font-semibold px-2 py-0.5 rounded bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300 uppercase tracking-wider shrink-0">
+            <button
+              type="button"
+              onClick={() => handleSelectFormula(formulaContent, messageId)}
+              className="flex items-center gap-3 overflow-x-auto text-left cursor-pointer hover:opacity-90 min-w-0"
+              title={`Click to explain "${formulaContent}" in side panel`}
+            >
+              <span className="text-[10px] font-sans font-semibold px-2 py-0.5 rounded bg-indigo-100/70 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 uppercase tracking-wider shrink-0">
                 Formula
               </span>
-              <span className="font-semibold tracking-[0.03em]">{formulaContent}</span>
-            </div>
-            <button
-              onClick={() => handleCopyFormula(formulaContent)}
-              className="px-2.5 py-1 rounded-md hover:bg-white dark:hover:bg-slate-700 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
-              title="Copy Formula"
-            >
-              {copiedFormula ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-              <span className="text-[11px]">{copiedFormula ? "Copied" : "Copy"}</span>
+              <span className="font-semibold tracking-[0.03em] truncate">{formulaContent}</span>
             </button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => handleSelectFormula(formulaContent, messageId)}
+                className="px-2.5 py-1 rounded-md bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/80 text-indigo-600 dark:text-indigo-300 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer border border-indigo-200/60 dark:border-indigo-800/60"
+                title="Explain formula breakdown and SI units in side panel"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span className="text-[11px] font-semibold">Explain</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleCopyFormula(formulaContent)}
+                className="px-2.5 py-1 rounded-md hover:bg-white dark:hover:bg-slate-700 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
+                title="Copy Formula"
+              >
+                {copiedFormula ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                <span className="text-[11px]">{copiedFormula ? "Copied" : "Copy"}</span>
+              </button>
+            </div>
           </div>
         );
         return;
@@ -616,29 +759,13 @@ export default function ChatCanvas({
       const listMatch = trimmed.match(/^(\d+)\.\s+(.*)$/);
       if (listMatch) {
         flushParagraph(`p-${lineIdx}`);
-        const citeInList = trimmed.match(/\[(\d+)\]/);
-        let listHoverProps = {};
-        if (citeInList) {
-          const citeNum = parseInt(citeInList[1], 10);
-          const citationObj = citations?.find((c) => c.id === citeNum);
-          listHoverProps = {
-            onMouseEnter: () => handleHoverCitation(citeNum, citationObj, messageId),
-            onMouseLeave: handleLeaveHover,
-            className: "flex items-start gap-3 py-1.5 pl-1 rounded-lg transition-colors duration-150 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 p-1.5 -m-1 cursor-help"
-          };
-        } else {
-          listHoverProps = {
-            className: "flex items-start gap-3 py-1.5 pl-0.5"
-          };
-        }
-
         elements.push(
-          <div key={`li-${lineIdx}`} {...listHoverProps}>
+          <div key={`li-${lineIdx}`} className="flex items-start gap-3 py-1 pl-0.5">
             <span className="w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-mono text-[10.5px] font-bold flex items-center justify-center shrink-0 mt-0.5 border border-slate-200/60 dark:border-slate-700/60">
               {listMatch[1]}
             </span>
-            <div className="text-[14px] text-slate-700 dark:text-slate-300 leading-[1.75] tracking-[0.015em] flex-1 font-sans">
-              {renderInlineTokens(listMatch[2], citations, messageId)}
+            <div className="text-[14.5px] text-slate-700 dark:text-slate-300 leading-[1.62] flex-1 font-sans message-prose">
+              {renderInlineTokens(listMatch[2], citations, messageId, activeDisplayPreview)}
             </div>
           </div>
         );
@@ -649,7 +776,7 @@ export default function ChatCanvas({
     });
 
     flushParagraph("p-final");
-    return <div className="space-y-3.5 font-sans leading-[1.75]">{elements}</div>;
+    return <div className="space-y-3 font-sans leading-[1.62] message-prose">{elements}</div>;
   };
 
 
@@ -719,7 +846,7 @@ export default function ChatCanvas({
                     <span className="font-mono text-[10px]">{msg.timestamp}</span>
                   </div>
                   <div className="group relative bg-indigo-50/80 dark:bg-slate-800 text-slate-900 dark:text-slate-100 px-5 py-4 rounded-2xl rounded-tr-xs border border-indigo-200/80 dark:border-slate-700 shadow-xs">
-                    <p className="text-[14px] font-sans leading-[1.7] tracking-[0.015em] font-normal">
+                    <p className="text-[14px] font-sans leading-[1.75] font-normal message-prose">
                       {msg.text}
                     </p>
                     <button
@@ -740,19 +867,17 @@ export default function ChatCanvas({
 
             // Determine active preview for this message
             // 1. If currently hovering on a token in this message, show hovered preview
-            // 2. Else show selected citation (or default to citation 1)
-            const selectedCiteNum = selectedCitationMap[msg.id] || 1;
-            const defaultCitationObj = msg.citations?.find((c) => c.id === selectedCiteNum) || msg.citations?.[0];
-            const defaultSource = getResolvedSource(selectedCiteNum, defaultCitationObj);
+            // Determine active preview for this message (default to citation 1, updated only on click)
+            const defaultCitationObj = msg.citations?.[0];
+            const defaultSource = getResolvedSource(1, defaultCitationObj);
 
             const activeDisplayPreview =
-              hoveredPreview && hoveredPreview.messageId === msg.id
-                ? hoveredPreview
-                : {
-                    type: "citation",
-                    citeNum: selectedCiteNum,
-                    data: defaultSource
-                  };
+              activePreviewMap[msg.id] || {
+                type: "citation",
+                citeNum: 1,
+                messageId: msg.id,
+                data: defaultSource
+              };
 
             return (
               <div
@@ -764,19 +889,19 @@ export default function ChatCanvas({
                   
                   {/* 1. Extended Left Response Bubble: stretches across to the right */}
                   <div className="flex-1 min-w-0 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xs transition-all duration-200">
-                    {/* Content with hover tokens */}
-                    <div className="text-slate-800 dark:text-slate-200 text-sm leading-relaxed">
-                      {renderMessageContent(msg.text, msg.citations, msg.id)}
+                    {/* Content with click-interactive tokens */}
+                    <div className="text-slate-800 dark:text-slate-200 text-sm leading-relaxed message-prose text-pretty break-words">
+                      {renderMessageContent(msg.text, msg.citations, msg.id, activeDisplayPreview)}
                     </div>
 
                     {/* Bottom of Bubble Actions: Speaker, Copy & Timestamp */}
-                    <div className="flex items-center justify-end gap-1.5 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 text-[11px] text-slate-400">
+                    <div className="flex items-center justify-end gap-1.5 mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
                       <button
                         onClick={() => handleSpeak(msg.id, msg.text)}
                         className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
                           isSpeaking
                             ? "bg-indigo-600 text-white"
-                            : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                            : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                         }`}
                         title={isSpeaking ? "Stop Voice" : "Listen to Explanation"}
                       >
@@ -785,7 +910,7 @@ export default function ChatCanvas({
 
                       <button
                         onClick={() => handleCopyText(msg.id, msg.text)}
-                        className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
                         title="Copy full response"
                       >
                         {copiedMessageId === msg.id ? (
@@ -795,7 +920,7 @@ export default function ChatCanvas({
                         )}
                       </button>
 
-                      <span className="text-[10px] text-slate-400 font-mono ml-1">
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono ml-1">
                         {msg.timestamp}
                       </span>
                     </div>
@@ -806,8 +931,6 @@ export default function ChatCanvas({
                     msg={msg}
                     activePreview={activeDisplayPreview}
                     onSelectCitation={(citeId) => handleSelectCitation(citeId, msg.id)}
-                    onCardMouseEnter={handleCardMouseEnter}
-                    onCardMouseLeave={handleLeaveHover}
                   />
 
                 </div>
@@ -897,7 +1020,7 @@ export default function ChatCanvas({
                 </span>
 
                 {/* Tooltip on hover (Centered on top) */}
-                <span className="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-xl bg-slate-900/90 dark:bg-[#242424]/95 backdrop-blur-md text-white dark:text-white/90 text-xs font-heading font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-150 pointer-events-none shadow-xl border border-white/10">
+                <span className="absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-xl bg-slate-900/90 dark:bg-[#242424]/95 backdrop-blur-md text-white dark:text-white text-xs font-heading font-medium whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-150 pointer-events-none shadow-xl border border-white/20">
                   Ask a Doubt
                 </span>
               </button>
@@ -905,7 +1028,7 @@ export default function ChatCanvas({
           ) : (
             /* 2. Expanded Solid Opacity Input Bar (Centered) */
             <div className="w-full pointer-events-auto animate-entrance max-w-4xl mx-auto">
-              <div className="relative rounded-2xl p-2.5 bg-white dark:bg-[#1E1E1E] border border-slate-200 dark:border-white/15 shadow-2xl transition-all">
+              <div className="relative rounded-2xl p-2.5 bg-white dark:bg-[#1E1E1E] border border-slate-300 dark:border-white/25 shadow-2xl transition-all">
                 <form
                   onSubmit={handleSubmit}
                   className={`flex items-end gap-2 bg-transparent rounded-xl p-1 transition-all ${
@@ -932,7 +1055,7 @@ export default function ChatCanvas({
                         ? "EduRAG is formulating your answer... Input is temporarily locked."
                         : `Ask any ${course?.title || "Chemistry"} doubt, derivation, formula, or board question...`
                     }
-                    className="flex-1 bg-transparent border-0 focus:outline-none text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 resize-none py-2.5 px-3 max-h-36 font-sans disabled:opacity-60 leading-relaxed tracking-[0.015em]"
+                    className="flex-1 bg-transparent border-0 focus:outline-none text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 resize-none py-2.5 px-3 max-h-36 font-sans disabled:opacity-60 leading-relaxed tracking-[0.015em]"
                   />
 
                   {/* Send Button */}
@@ -961,11 +1084,11 @@ export default function ChatCanvas({
                 <button
                   type="button"
                   onClick={() => setIsInputExpanded(false)}
-                  className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-white dark:bg-[#242424] border border-slate-200 dark:border-white/20 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white text-[11px] font-medium shadow-md cursor-pointer hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 z-10"
+                  className="absolute -bottom-3.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-white dark:bg-[#242424] border border-slate-300 dark:border-white/30 text-slate-700 hover:text-slate-900 dark:text-slate-200 dark:hover:text-white text-[11px] font-medium shadow-md cursor-pointer hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 z-10"
                   title="Shrink back to circle button"
                   aria-label="Shrink input"
                 >
-                  <Minimize2 className="w-3 h-3 text-slate-500 dark:text-slate-400" />
+                  <Minimize2 className="w-3 h-3 text-slate-600 dark:text-slate-300" />
                   <span>Shrink</span>
                 </button>
               </div>

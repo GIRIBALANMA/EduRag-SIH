@@ -995,7 +995,8 @@ export default function ChatCanvas({
         </div>
       </div>
 
-      {/* ─── Expandable Floating Transparent Chat Input ─── */}
+      {/* ─── Bottom Scrim & Expandable Floating Chat Input ─── */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 composer-scrim pointer-events-none z-20" />
       <div className="absolute bottom-6 left-0 right-0 px-4 sm:px-6 pointer-events-none z-30">
         <div className="w-full flex items-end justify-center">
           {!isInputExpanded ? (

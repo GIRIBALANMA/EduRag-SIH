@@ -105,10 +105,10 @@ html.dark {
   --cs: #FDE68A;               /* Soft Gold */
   --cs-soft: rgba(253, 230, 138, 0.14);
 
-  /* Low-Cognitive Borderless & Floating Tokens */
-  --composer-bg: #1E1E1E;
-  --composer-shadow: 0 0 0 1px rgba(255, 255, 255, 0.10), 0 2px 10px rgba(0, 0, 0, 0.4), 0 8px 30px rgba(0, 0, 0, 0.5);
-  --ring-ambient: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  /* Low-Cognitive Borderless & Floating Tokens (ChatGPT Dark Architecture) */
+  --composer-bg: #212121;
+  --composer-shadow: rgba(255, 255, 255, 0.16) 0px 0px 1px 0px inset, 0 4px 20px rgba(0, 0, 0, 0.4), 0 12px 36px rgba(0, 0, 0, 0.6);
+  --ring-ambient: rgba(255, 255, 255, 0.10);
 }
 
 /* Material 2 Elevation Slate Overrides for Seamless Migration */
@@ -259,7 +259,7 @@ html.dark [class*="dark:placeholder:text-"]::placeholder {
 .floating-composer {
   background: var(--composer-bg);
   box-shadow: var(--composer-shadow);
-  border-radius: 26px;
+  border-radius: 28px;
   border: 1px solid transparent;
   transition: box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
 }
@@ -270,7 +270,7 @@ html.dark .floating-composer:focus-within {
   box-shadow: 0 0 0 1.5px rgba(165, 180, 252, 0.5), 0 4px 20px rgba(0, 0, 0, 0.5), 0 12px 36px rgba(0, 0, 0, 0.6);
 }
 
-/* User Prompt Superellipse Pill */
+/* User Prompt Superellipse Pill (ChatGPT Deep Navy Chromatic Tint in Dark Theme) */
 .user-pill {
   border-radius: 22px;
   background-color: #EEF2FF;
@@ -279,8 +279,12 @@ html.dark .floating-composer:focus-within {
   transition: all 0.15s ease;
 }
 html.dark .user-pill {
-  background-color: #242424;
-  color: #F8FAFC;
+  background-color: #173E76;
+  color: #F6FAFE;
+}
+html.dark .user-pill p,
+html.dark .user-pill span {
+  color: #F6FAFE !important;
 }
 
 /* Assistant Message Editorial Flow */
@@ -295,6 +299,9 @@ html.dark .user-pill {
 .composer-scrim {
   background: linear-gradient(to top, var(--background) 70%, transparent 100%);
   pointer-events: none;
+}
+html.dark .composer-scrim {
+  background: linear-gradient(to top, #121212 65%, transparent 100%);
 }
 
 /* ═════════════════════════════════════════════════

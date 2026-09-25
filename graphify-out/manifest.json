@@ -1,7 +1,7 @@
 {
   "package.json": {
-    "mtime": 1788841572.8890088,
-    "ast_hash": "be611ee30bfe2887a37ee41e5890914d",
+    "mtime": 1789532739.9431863,
+    "ast_hash": "6be3186031d358b7c45af126f7a240df",
     "semantic_hash": ""
   },
   "postcss.config.js": {
@@ -10,13 +10,13 @@
     "semantic_hash": "c735540bb63936a123bc867d950c9f69"
   },
   "src/App.jsx": {
-    "mtime": 1788884702.5105808,
-    "ast_hash": "bd53e3039d33912b6e82e1cf0d27c53b",
+    "mtime": 1789555629.0611656,
+    "ast_hash": "ce39d12c038ae6fb27dbc82b95f91621",
     "semantic_hash": ""
   },
   "src/components/Chat/ChatCanvas.jsx": {
-    "mtime": 1789281436.3438778,
-    "ast_hash": "3e65360d424443756a174b422406a7e2",
+    "mtime": 1789555509.5198014,
+    "ast_hash": "da6010fe89e73996510e159068add72f",
     "semantic_hash": ""
   },
   "src/components/Chat/RagQueryTester.jsx": {
@@ -25,8 +25,8 @@
     "semantic_hash": ""
   },
   "src/components/Library/ArchivePage.jsx": {
-    "mtime": 1788849289.4277217,
-    "ast_hash": "8d6a807f89adbfbe26123d52aa230a99",
+    "mtime": 1789536488.574427,
+    "ast_hash": "189a18b6acc956c6ddd54343b4e14eee",
     "semantic_hash": ""
   },
   "src/components/Library/Extractor/ExtractedRecordsTable.jsx": {
@@ -65,8 +65,8 @@
     "semantic_hash": ""
   },
   "src/components/Navigation/SideNav.jsx": {
-    "mtime": 1789281379.9788258,
-    "ast_hash": "ec7ff214f0ebeb21b535ee5a6f9c7a45",
+    "mtime": 1789554895.21319,
+    "ast_hash": "da07ca5a561ee2b190155c29fecac00c",
     "semantic_hash": ""
   },
   "src/components/Navigation/SupportModal.jsx": {
@@ -75,8 +75,8 @@
     "semantic_hash": ""
   },
   "src/components/Navigation/TopHeader.jsx": {
-    "mtime": 1789281357.1448045,
-    "ast_hash": "718cc178a654f0fb3fc7b979e25b6c99",
+    "mtime": 1789554879.1877322,
+    "ast_hash": "29f773029267b5c2550f5da807e07677",
     "semantic_hash": ""
   },
   "src/components/Settings/SettingsModal.jsx": {
@@ -85,8 +85,8 @@
     "semantic_hash": ""
   },
   "src/components/Sources/SourceRail.jsx": {
-    "mtime": 1789281496.6249323,
-    "ast_hash": "2c4933b83817224bc853ecc2e9462e63",
+    "mtime": 1789283618.3183584,
+    "ast_hash": "5403387bd0faa47abc19b95e4957f96f",
     "semantic_hash": ""
   },
   "src/components/Subject/AddSubjectModal.jsx": {
@@ -115,9 +115,9 @@
     "semantic_hash": ""
   },
   "src/main.jsx": {
-    "mtime": 1788449611.4179642,
-    "ast_hash": "253d4db42a0b217629b29497cec5becb",
-    "semantic_hash": "253d4db42a0b217629b29497cec5becb"
+    "mtime": 1789532785.3045142,
+    "ast_hash": "a9e3e381ddd34af2d56c8e3018eabf4c",
+    "semantic_hash": ""
   },
   "src/services/rag/queryParser.js": {
     "mtime": 1788449611.419392,
@@ -150,9 +150,9 @@
     "semantic_hash": ""
   },
   "vite.config.js": {
-    "mtime": 1788449640.2493148,
-    "ast_hash": "7215f1c169f679b0433de46f0824e5ce",
-    "semantic_hash": "7215f1c169f679b0433de46f0824e5ce"
+    "mtime": 1789494136.8927572,
+    "ast_hash": "af66435b200812d5dc25dae33d7b7c71",
+    "semantic_hash": ""
   },
   "vite/plugins/extractorApiPlugin.js": {
     "mtime": 1788450616.8996863,
@@ -185,8 +185,8 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1788449791.030955,
-    "ast_hash": "9e3d609016722f4c3620d32a2dad7086",
+    "mtime": 1789456106.3836863,
+    "ast_hash": "e66f04a932ea897f7aa55b9ca18fc266",
     "semantic_hash": ""
   },
   "README.md": {
@@ -200,13 +200,13 @@
     "semantic_hash": ""
   },
   "src/components/Chat/FormulaModal.jsx": {
-    "mtime": 1788764121.5237162,
-    "ast_hash": "cd4884addc43585d3cb539c952e8ee7b",
+    "mtime": 1789557223.3467872,
+    "ast_hash": "3cfc37d1e0a29d9dca9b56553fc5e78c",
     "semantic_hash": ""
   },
   "src/components/Chat/PyqModal.jsx": {
-    "mtime": 1788764121.5237162,
-    "ast_hash": "3faf4882278bcc693050ed8c91b65fcb",
+    "mtime": 1789557233.7836256,
+    "ast_hash": "52b54c811620ee52a97ea343d9a56d53",
     "semantic_hash": ""
   },
   "src/components/Chat/QuizModal.jsx": {
@@ -225,18 +225,343 @@
     "semantic_hash": ""
   },
   "src/components/QuestionBank/QuestionBankPage.jsx": {
-    "mtime": 1788887707.2897918,
-    "ast_hash": "c187376f5f45ee02b4b4241ea1c57718",
+    "mtime": 1789536457.0634525,
+    "ast_hash": "9b2c7da3ab510e85a2643c9f0782c046",
     "semantic_hash": ""
   },
   "src/components/Quiz/QuizPage.jsx": {
-    "mtime": 1788887695.8197598,
-    "ast_hash": "fbd58375ce5fa664f048d3271e100c89",
+    "mtime": 1789535481.5622563,
+    "ast_hash": "9b9e3c07e74f9f426495396cf9df5822",
     "semantic_hash": ""
   },
   "UI.md": {
     "mtime": 1788848995.9315925,
     "ast_hash": "98f296967ea60a5bd20bc4f9dffb51d4",
+    "semantic_hash": ""
+  },
+  "src/components/Quiz/QuizAnswerReview.jsx": {
+    "mtime": 1789534813.350354,
+    "ast_hash": "adb5c678bb9c618909426e22da8d8145",
+    "semantic_hash": ""
+  },
+  "src/components/Quiz/QuizDotNavigator.jsx": {
+    "mtime": 1789451122.826892,
+    "ast_hash": "a734159c940d187f4e6fccfb01050f25",
+    "semantic_hash": ""
+  },
+  "src/components/Quiz/QuizHistory.jsx": {
+    "mtime": 1789536332.2505543,
+    "ast_hash": "08a1d5100a05df1d11dfaeab1f769b85",
+    "semantic_hash": ""
+  },
+  "src/components/Quiz/QuizResults.jsx": {
+    "mtime": 1789536322.3825624,
+    "ast_hash": "f55c6d7571ec01c069c9c3a0dd84efa9",
+    "semantic_hash": ""
+  },
+  "src/components/Quiz/QuizReview.jsx": {
+    "mtime": 1789534740.1678362,
+    "ast_hash": "0b8941350436263abdb905174a7cffc8",
+    "semantic_hash": ""
+  },
+  "src/components/Quiz/QuizRunner.jsx": {
+    "mtime": 1789534719.3632836,
+    "ast_hash": "ce8708910e0da13cae35533b10ad57d6",
+    "semantic_hash": ""
+  },
+  "src/components/Quiz/QuizSetup.jsx": {
+    "mtime": 1789536519.151402,
+    "ast_hash": "c6b99d1bc9a4dc199640d26fabafb8c4",
+    "semantic_hash": ""
+  },
+  "src/data/quizDataset.js": {
+    "mtime": 1789536505.3234131,
+    "ast_hash": "60d5c6ca6b52dfa2edaac91a48789e4c",
+    "semantic_hash": ""
+  },
+  "quiz-frontend.md": {
+    "mtime": 1789450805.4676993,
+    "ast_hash": "1e2caeeef7baae91bad1d0647a0b2b10",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/ResponseBubble/CitationWhiteBoxArea.jsx": {
+    "mtime": 1789558201.2482922,
+    "ast_hash": "b6de8b1fe86990beb7d34c9bae991f34",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/ResponseBubble/InlineTokenRenderer.jsx": {
+    "mtime": 1789454920.1755524,
+    "ast_hash": "b2df1ca68809fa0a322b9f8fe287eb76",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/ResponseBubble/MessageContentRenderer.jsx": {
+    "mtime": 1789454944.7317984,
+    "ast_hash": "ca378175fd0a15653ee2b20610de57c0",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/ResponseBubble/ResponseActionButtons.jsx": {
+    "mtime": 1789454930.3676546,
+    "ast_hash": "afa62bf7f25acd6c12734066520ae68d",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/ResponseBubble/ResponseBubble.jsx": {
+    "mtime": 1789557655.0270941,
+    "ast_hash": "4137d6e0e869cf36a97149c45ee0ce1d",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/ResponseBubble/index.js": {
+    "mtime": 1789455127.3336265,
+    "ast_hash": "9c4a2c7cc1ce354cadec45d483977976",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/ResponseBubble/mathUtils.js": {
+    "mtime": 1789454898.6313367,
+    "ast_hash": "9207748e446ffcc147b9ed059229437e",
+    "semantic_hash": ""
+  },
+  ".agents/rules/ui_map_bridge.md": {
+    "mtime": 1789456085.2773411,
+    "ast_hash": "74fbeb9cc0fb230612d3fd1d57e3fbcd",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/Composer/ChatComposer.jsx": {
+    "mtime": 1789556655.3626864,
+    "ast_hash": "8728d1918617e549310f54f9be8a30d6",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/Composer/InputMenuPanel.jsx": {
+    "mtime": 1789557247.7534091,
+    "ast_hash": "7697f5d2d4b4946e6be7b60a9fce7d39",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/Composer/MenuToggleButton.jsx": {
+    "mtime": 1789459005.6811154,
+    "ast_hash": "57add7603185f4689b8d431cada76ec7",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/Composer/PromptSuggestions.jsx": {
+    "mtime": 1789459139.9417982,
+    "ast_hash": "f2a91363c82920765841a07a202835c0",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/Composer/ThinkingStageIndicator.jsx": {
+    "mtime": 1789459096.3516614,
+    "ast_hash": "42bd465eb261671eb76959f6cd4a369a",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/Composer/index.js": {
+    "mtime": 1789459211.85157,
+    "ast_hash": "ae8981f9af8ac53d4c1f294f87a374ea",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/MarkingSchemeDrawer.jsx": {
+    "mtime": 1789460290.7940109,
+    "ast_hash": "eeda689debdf3c2a2d0fa0636c05fd9f",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/QuestionCard.jsx": {
+    "mtime": 1789460273.2269735,
+    "ast_hash": "affa43fb4d7ec7ee8bc1734f5ae85bbd",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/QuestionFilters.jsx": {
+    "mtime": 1789460255.9169366,
+    "ast_hash": "abe8fcc94b12c602045e3beb8f1dfdeb",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/index.js": {
+    "mtime": 1789530797.4406989,
+    "ast_hash": "e2665af25e4e5d16910ab9fc90952406",
+    "semantic_hash": ""
+  },
+  "src/components/Quiz/Runner/ExitConfirmModal.jsx": {
+    "mtime": 1789460473.1364474,
+    "ast_hash": "ca2a756326fc809a5cce0a575872c2b0",
+    "semantic_hash": ""
+  },
+  "src/components/Quiz/Runner/HintDrawer.jsx": {
+    "mtime": 1789460443.9258728,
+    "ast_hash": "0af899339ef8ec00fe917235c65ca671",
+    "semantic_hash": ""
+  },
+  "src/components/Quiz/Runner/OptionSelector.jsx": {
+    "mtime": 1789534697.4452088,
+    "ast_hash": "0e0eeec41ee92b9eb56255d97a8802ab",
+    "semantic_hash": ""
+  },
+  "src/components/Quiz/Runner/QuestionCard.jsx": {
+    "mtime": 1789536341.4105468,
+    "ast_hash": "74a5c1edce1a913038e51ec7ca20471b",
+    "semantic_hash": ""
+  },
+  "src/components/Quiz/Runner/RunnerControls.jsx": {
+    "mtime": 1789460459.1340694,
+    "ast_hash": "af497c4de5c0b45924045a7b4fbe829a",
+    "semantic_hash": ""
+  },
+  "src/components/Quiz/Runner/RunnerHeader.jsx": {
+    "mtime": 1789534666.4935758,
+    "ast_hash": "c465f1dd80e8b4e0ce771114dd314dbd",
+    "semantic_hash": ""
+  },
+  "src/components/Quiz/Runner/index.js": {
+    "mtime": 1789460482.9381006,
+    "ast_hash": "3fc0eb6a3413c57b98d4970ecfed5b18",
+    "semantic_hash": ""
+  },
+  "src/data/archiveData.js": {
+    "mtime": 1789488345.548844,
+    "ast_hash": "e507d0f8939fbc6632625dcd2873dcc7",
+    "semantic_hash": ""
+  },
+  "archive_page.md": {
+    "mtime": 1789487759.2274516,
+    "ast_hash": "f205b7432756320902c9dbf14ec5f98a",
+    "semantic_hash": ""
+  },
+  "kbstart.sh": {
+    "mtime": 1789493909.1262023,
+    "ast_hash": "3b368f630117444b5420b335e6f70046",
+    "semantic_hash": ""
+  },
+  "src/components/ExtractorWorkstation/EngineSelectorStep.jsx": {
+    "mtime": 1789493718.6777384,
+    "ast_hash": "3f9582f9ff67d0bbce857ff740ed1145",
+    "semantic_hash": ""
+  },
+  "src/components/ExtractorWorkstation/ExecutionResultsStep.jsx": {
+    "mtime": 1789493767.9098582,
+    "ast_hash": "bcb2b596bd02f0f2be20c4ce4f0cda64",
+    "semantic_hash": ""
+  },
+  "src/components/ExtractorWorkstation/ExtractorApp.jsx": {
+    "mtime": 1789493794.0059218,
+    "ast_hash": "b28aa2d6308670c52e65b4b53fadbc6e",
+    "semantic_hash": ""
+  },
+  "src/components/ExtractorWorkstation/PipelineReviewStep.jsx": {
+    "mtime": 1789493741.6207943,
+    "ast_hash": "8a5dea18b128054362c17af6274caac2",
+    "semantic_hash": ""
+  },
+  "src/components/ExtractorWorkstation/TextbookRangeStep.jsx": {
+    "mtime": 1789493687.8166633,
+    "ast_hash": "cb51cd73ac61a26ea1748711cd2826ce",
+    "semantic_hash": ""
+  },
+  "src/components/ExtractorWorkstation/WorkstationHeader.jsx": {
+    "mtime": 1789493651.8295755,
+    "ast_hash": "9a613b75fa2040def56ea046b284a7fd",
+    "semantic_hash": ""
+  },
+  "src/data/extractorMockData.js": {
+    "mtime": 1789493618.6944685,
+    "ast_hash": "b9ce3c02e8122e858fc4a24db56f9982",
+    "semantic_hash": ""
+  },
+  "src/extractorMain.jsx": {
+    "mtime": 1789493831.6550136,
+    "ast_hash": "da7caac05cc0674d23e7290ede6cb5bc",
+    "semantic_hash": ""
+  },
+  "extractor.html": {
+    "mtime": 1789493876.7551234,
+    "ast_hash": "1577ab5ddf383083069ccfaffd1770f5",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/ActiveFiltersBar.jsx": {
+    "mtime": 1789536425.1774786,
+    "ast_hash": "e73017e753e762bf4e2e351b7892d134",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/EmptyResultsState.jsx": {
+    "mtime": 1789536435.2174704,
+    "ast_hash": "fe29a85da6b85c79f84ec37741959130",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/FacetChip.jsx": {
+    "mtime": 1789530074.2381623,
+    "ast_hash": "2a20ab04dffa5d14bf5f755224103c83",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/FacetGroup.jsx": {
+    "mtime": 1789530086.6160228,
+    "ast_hash": "8fec2e20943e5c60c9352582b97e9ff4",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/FacetRail.jsx": {
+    "mtime": 1789536412.9864883,
+    "ast_hash": "2cdff7964cfea4398871c9c82b7c5476",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/PaperViewPage.jsx": {
+    "mtime": 1789530199.296724,
+    "ast_hash": "e1d16e8779f811bf507891da7cd2d43b",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/QuestionDetailDrawer.jsx": {
+    "mtime": 1789536444.115463,
+    "ast_hash": "41b15e0eeb013ec728549362e4152e16",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/ResultCard.jsx": {
+    "mtime": 1789530773.1106482,
+    "ast_hash": "6543a54996ab6280a04793803391bff3",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/ResultsHeader.jsx": {
+    "mtime": 1789530124.844946,
+    "ast_hash": "06b0a4c86dda1de5c9b58ce00702a483",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/ResultsList.jsx": {
+    "mtime": 1789530146.5421722,
+    "ast_hash": "5687a521ea27c671d04e87afac308edf",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/SearchBar.jsx": {
+    "mtime": 1789530103.88941,
+    "ast_hash": "2624b53b82ddc310605ea7f224aad8f3",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/SmartEntryPanel.jsx": {
+    "mtime": 1789530171.0488195,
+    "ast_hash": "c14ff539493253415007801a50727557",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/facetEngine.js": {
+    "mtime": 1789536358.304533,
+    "ast_hash": "01cabe94e3077075134a115d1f89440e",
+    "semantic_hash": ""
+  },
+  "src/data/questionBankDataset.js": {
+    "mtime": 1789536265.168601,
+    "ast_hash": "7bca7085685a1ae2a0f7fdb109d01454",
+    "semantic_hash": ""
+  },
+  "QB.md": {
+    "mtime": 1789529587.5968812,
+    "ast_hash": "1faf161cd118579fd7cc6d294ebbb085",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/FloatingFilterModal.jsx": {
+    "mtime": 1789557211.750967,
+    "ast_hash": "1cc1b2b8704c3a081b13fd981f4fc9dd",
+    "semantic_hash": ""
+  },
+  "src/components/QuestionBank/GuidedIntake.jsx": {
+    "mtime": 1789530747.564657,
+    "ast_hash": "a29ca18d1290ef3e3e23672317b27e89",
+    "semantic_hash": ""
+  },
+  "src/components/Quiz/QuizHistoryPage.jsx": {
+    "mtime": 1789535400.3112018,
+    "ast_hash": "23b1955979293dad746c35ed0ab1a35f",
+    "semantic_hash": ""
+  },
+  "src/components/Chat/Composer/StudyFilterModal.jsx": {
+    "mtime": 1789557187.7693386,
+    "ast_hash": "4fca62949668a830e156768350070b36",
     "semantic_hash": ""
   }
 }

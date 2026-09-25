@@ -1,203 +1,312 @@
-import React, { useState } from "react";
-import {
-  HelpCircle,
-  RotateCcw,
-  CheckCircle2,
-  XCircle,
-  Award
-} from "lucide-react";
-import { QUIZ_COLLECTION } from "../../data/mockData";
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import QuizSetup from "./QuizSetup";
+import QuizRunner from "./QuizRunner";
+import QuizReview from "./QuizReview";
+import QuizResults from "./QuizResults";
+import QuizAnswerReview from "./QuizAnswerReview";
+import QuizHistory from "./QuizHistory";
+import { QUIZ_DATASET } from "../../data/quizDataset";
+
+const STORAGE_KEY = "edurag_quiz_history";
 
 export default function QuizPage({
   courses = [],
   currentCourse,
   onNavigateToCourse
 }) {
-  const [selectedSubject, setSelectedSubject] = useState(currentCourse?.title || "Physics");
-  const [selectedAnswers, setSelectedAnswers] = useState({});
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const navigate = useNavigate();
+  // Screen router: "setup" | "runner" | "review" | "summary" | "answer-review" | "history"
+  const [currentScreen, setCurrentScreen] = useState("setup");
 
-  // Filter quiz questions by selected subject
-  const questions = QUIZ_COLLECTION.filter((q) => {
-    return selectedSubject === "All" || q.subject.toLowerCase() === selectedSubject.toLowerCase();
+  // Active quiz session state
+  const [quizConfig, setQuizConfig] = useState(null);
+  const [activeQuestions, setActiveQuestions] = useState([]);
+  const [answers, setAnswers] = useState({});
+  const [flagged, setFlagged] = useState({});
+  const [selfScores, setSelfScores] = useState({});
+  const [lastViewedIndex, setLastViewedIndex] = useState(0);
+  const [timeSpentSeconds, setTimeSpentSeconds] = useState(null);
+
+  // Filter for Answer Review screen (e.g., from weak-topic click)
+  const [topicFilter, setTopicFilter] = useState(null);
+
+  // History attempts state (persisted to localStorage)
+  const [attempts, setAttempts] = useState(() => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      return stored ? JSON.parse(stored) : [];
+    } catch {
+      return [];
+    }
   });
 
-  const handleSelectOption = (qId, optionLabel) => {
-    if (isSubmitted) return;
-    setSelectedAnswers((prev) => ({ ...prev, [qId]: optionLabel }));
+  // Selected past attempt for read-only answer review
+  const [viewingPastAttempt, setViewingPastAttempt] = useState(null);
+
+  // Sync attempts to localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(attempts));
+    } catch {
+      // ignore storage errors
+    }
+  }, [attempts]);
+
+  useEffect(() => {
+    document.title = "Assessment Quiz | EduRAG";
+  }, []);
+
+  // Combined available questions (dataset + course context)
+  const availableQuestions = QUIZ_DATASET;
+
+  // 1. Setup -> Start Quiz -> Runner (Q1)
+  const handleStartQuiz = ({ config, questions }) => {
+    setQuizConfig(config);
+    setActiveQuestions(questions);
+    setAnswers({});
+    setFlagged({});
+    setSelfScores({});
+    setLastViewedIndex(0);
+    setTimeSpentSeconds(null);
+    setCurrentScreen("runner");
   };
 
-  const calculateScore = () => {
-    let score = 0;
-    questions.forEach((q) => {
-      if (selectedAnswers[q.id] === q.correct) score++;
+  // 2. Runner -> Review Screen (Pre-submit)
+  const handleNavigateReview = ({ answers: currentAns, flagged: currentFlg, selfScores: currentSelf, timeSpentSeconds: timeSpent, lastViewedIndex: lIdx }) => {
+    setAnswers(currentAns);
+    setFlagged(currentFlg);
+    if (currentSelf !== undefined) setSelfScores(currentSelf);
+    if (timeSpent !== undefined) setTimeSpentSeconds(timeSpent);
+    if (lIdx !== undefined) setLastViewedIndex(lIdx);
+    setCurrentScreen("review");
+  };
+
+  // 3. Review Screen -> Jump to Runner (Qk)
+  const handleJumpToQuestion = (index) => {
+    setLastViewedIndex(index);
+    setCurrentScreen("runner");
+  };
+
+  // 4. Review Screen -> Back to Questions (resumes last viewed)
+  const handleBackToRunner = (index) => {
+    setLastViewedIndex(index || 0);
+    setCurrentScreen("runner");
+  };
+
+  // 5. Review Screen -> Submit Quiz -> Results Summary (Screen 4)
+  const handleSubmitQuiz = () => {
+    // Grade and calculate score based on marks tiers
+    let correct = 0;
+    let partial = 0;
+    let totalMarksPossible = 0;
+    let totalMarksScored = 0;
+
+    activeQuestions.forEach((q, idx) => {
+      const markVal = q.marks || 1;
+      totalMarksPossible += markVal;
+      const ans = answers[idx];
+
+      if (selfScores[idx] !== undefined) {
+        totalMarksScored += selfScores[idx];
+        if (selfScores[idx] === markVal) correct++;
+        else if (selfScores[idx] > 0) partial++;
+        return;
+      }
+
+      if (ans === undefined || ans === null) return;
+
+      if (q.type === "single" && ans === q.correct) {
+        correct++;
+        totalMarksScored += markVal;
+      } else if (q.type === "multiple") {
+        const sel = Array.isArray(ans) ? ans : [];
+        const corr = Array.isArray(q.correct) ? q.correct : [q.correct];
+        const exact = sel.length === corr.length && sel.every((v) => corr.includes(v));
+        const hasPartial = sel.some((v) => corr.includes(v));
+        const hasInvalid = sel.some((v) => !corr.includes(v));
+        if (exact) {
+          correct++;
+          totalMarksScored += markVal;
+        } else if (hasPartial && !hasInvalid) {
+          partial++;
+          totalMarksScored += markVal * 0.5;
+        }
+      } else if (q.type === "short") {
+        const userText = String(ans).trim().toLowerCase();
+        const validList = (q.acceptableAnswers || [q.correct]).map((a) => String(a).trim().toLowerCase());
+        if (validList.includes(userText)) {
+          correct++;
+          totalMarksScored += markVal;
+        }
+      }
     });
-    return score;
+
+    const total = activeQuestions.length;
+    const percentage = totalMarksPossible > 0 ? Math.round((totalMarksScored / totalMarksPossible) * 100) : 0;
+
+    // Record into history
+    const newAttempt = {
+      id: `attempt_${Date.now()}`,
+      timestamp: new Date().toISOString(),
+      config: quizConfig,
+      questions: activeQuestions,
+      answers,
+      flagged,
+      selfScores,
+      timeSpentSeconds,
+      total,
+      totalMarksScored,
+      totalMarksPossible,
+      percentage
+    };
+
+    setAttempts((prev) => [newAttempt, ...prev]);
+    setCurrentScreen("summary");
   };
 
-  const handleReset = () => {
-    setSelectedAnswers({});
-    setIsSubmitted(false);
+  // 6. Results Summary -> Review Answers (Screen 5)
+  const handleReviewAnswers = (options = {}) => {
+    setTopicFilter(options.topicFilter || null);
+    setViewingPastAttempt(null);
+    setCurrentScreen("answer-review");
   };
 
-  const totalQuestions = questions.length;
-  const score = calculateScore();
-  const percentage = totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0;
+  // 7. Retry Quiz (relaunches Runner with identical config)
+  const handleRetryQuiz = () => {
+    setAnswers({});
+    setFlagged({});
+    setSelfScores({});
+    setLastViewedIndex(0);
+    setTimeSpentSeconds(null);
+    setCurrentScreen("runner");
+  };
+
+  // 8. View Past Attempts (Navigates to real route /quiz/history)
+  const handleViewHistory = () => {
+    navigate("/quiz/history");
+  };
+
+  // 9. History -> Click attempt -> Read-only Answer Review
+  const handleSelectPastAttempt = (attempt) => {
+    setViewingPastAttempt(attempt);
+    setTopicFilter(null);
+    setCurrentScreen("answer-review");
+  };
+
+  // 10. History -> New Quiz -> Setup (Screen 1)
+  const handleNewQuiz = () => {
+    setQuizConfig(null);
+    setActiveQuestions([]);
+    setAnswers({});
+    setFlagged({});
+    setSelfScores({});
+    setViewingPastAttempt(null);
+    setCurrentScreen("setup");
+  };
+
+  // Clear past attempts
+  const handleClearHistory = () => {
+    if (window.confirm("Are you sure you want to clear your quiz history?")) {
+      setAttempts([]);
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch {
+        // ignore
+      }
+    }
+  };
+
+  // Exit Quiz (Cancel or Runner Exit)
+  const handleExitQuiz = () => {
+    if (onNavigateToCourse) {
+      onNavigateToCourse();
+    } else {
+      setCurrentScreen("setup");
+    }
+  };
 
   return (
-    <div className="flex-1 flex flex-col h-full bg-white dark:bg-slate-900 overflow-y-auto font-sans select-none">
-      <div className="max-w-3xl w-full mx-auto px-6 sm:px-10 py-8 space-y-8">
-        {/* Page Header */}
-        <div className="flex items-start justify-between flex-wrap gap-4 pb-2">
-          <div className="space-y-1.5">
-            <h1 className="font-heading font-semibold text-2xl text-slate-900 dark:text-white tracking-normal leading-snug">
-              Concept Mastery Quiz
-            </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              Active recall questions grounded in NCERT board textbooks.
-            </p>
-          </div>
+    <div className="flex-1 flex flex-col h-full w-full overflow-y-auto bg-surface text-primary select-none">
+      {currentScreen === "setup" && (
+        <QuizSetup
+          availableQuestions={availableQuestions}
+          initialSubject={currentCourse?.title || "Physics"}
+          onStartQuiz={handleStartQuiz}
+          onCancel={handleExitQuiz}
+          onViewHistory={handleViewHistory}
+          historyCount={attempts.length}
+        />
+      )}
 
-          <button
-            onClick={onNavigateToCourse}
-            className="btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
-          >
-            Study Room
-          </button>
-        </div>
+      {currentScreen === "runner" && (
+        <QuizRunner
+          questions={activeQuestions}
+          config={quizConfig || {}}
+          initialAnswers={answers}
+          initialFlagged={flagged}
+          initialSelfScores={selfScores}
+          initialQuestionIndex={lastViewedIndex}
+          onNavigateReview={handleNavigateReview}
+          onExitQuiz={handleExitQuiz}
+        />
+      )}
 
-        {/* Subject Filter & Progress Strip */}
-        <div className="flex items-center justify-between flex-wrap gap-4 py-2 border-y border-slate-100 dark:border-slate-800">
-          <div className="flex items-center gap-1.5">
-            {["All", "Physics", "Chemistry", "Mathematics"].map((sub) => (
-              <button
-                key={sub}
-                onClick={() => {
-                  setSelectedSubject(sub);
-                  handleReset();
-                }}
-                className={`tab-pill ${selectedSubject === sub ? "active" : ""}`}
-              >
-                {sub}
-              </button>
-            ))}
-          </div>
+      {currentScreen === "review" && (
+        <QuizReview
+          questions={activeQuestions}
+          answers={answers}
+          flagged={flagged}
+          lastViewedIndex={lastViewedIndex}
+          config={quizConfig || {}}
+          onJumpToQuestion={handleJumpToQuestion}
+          onBackToRunner={handleBackToRunner}
+          onSubmitQuiz={handleSubmitQuiz}
+        />
+      )}
 
-          <div className="text-xs text-slate-400">
-            {Object.keys(selectedAnswers).length} of {totalQuestions} answered
-          </div>
-        </div>
+      {currentScreen === "summary" && (
+        <QuizResults
+          questions={activeQuestions}
+          answers={answers}
+          selfScores={selfScores}
+          flagged={flagged}
+          config={quizConfig || {}}
+          timeSpentSeconds={timeSpentSeconds}
+          onReviewAnswers={handleReviewAnswers}
+          onRetryQuiz={handleRetryQuiz}
+          onNewQuiz={handleNewQuiz}
+          onBackToCourse={handleExitQuiz}
+          onViewHistory={handleViewHistory}
+        />
+      )}
 
-        {/* Score Summary Box when submitted */}
-        {isSubmitted && (
-          <div className="p-6 rounded-xl border border-emerald-200 dark:border-emerald-800/80 bg-emerald-50/50 dark:bg-emerald-950/20 flex items-center justify-between flex-wrap gap-4 animate-entrance">
-            <div className="space-y-1">
-              <div className="text-xs font-medium text-emerald-800 dark:text-emerald-300">
-                Score: {score} of {totalQuestions} correct ({percentage}%)
-              </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400">
-                {percentage >= 70
-                  ? "Great comprehension! Grounded in NCERT concepts."
-                  : "Review the textbook explanations below to reinforce your understanding."}
-              </p>
-            </div>
+      {currentScreen === "answer-review" && (
+        <QuizAnswerReview
+          questions={viewingPastAttempt ? viewingPastAttempt.questions : activeQuestions}
+          answers={viewingPastAttempt ? viewingPastAttempt.answers : answers}
+          flagged={viewingPastAttempt ? viewingPastAttempt.flagged : flagged}
+          initialTopicFilter={topicFilter}
+          isReadOnly={Boolean(viewingPastAttempt)}
+          onBackToResults={() => {
+            if (viewingPastAttempt) {
+              setCurrentScreen("history");
+            } else {
+              setCurrentScreen("summary");
+            }
+          }}
+          onRetryQuiz={handleRetryQuiz}
+        />
+      )}
 
-            <button
-              onClick={handleReset}
-              className="btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Retry Quiz</span>
-            </button>
-          </div>
-        )}
-
-        {/* Questions List */}
-        <div className="space-y-8">
-          {questions.map((q, idx) => {
-            const userAnswer = selectedAnswers[q.id];
-
-            return (
-              <div
-                key={q.id}
-                className="space-y-4 pb-8 border-b border-slate-100 dark:border-slate-800 last:border-0"
-              >
-                {/* Question Info */}
-                <div className="space-y-1.5">
-                  <div className="text-xs text-slate-400 font-mono">
-                    Question {idx + 1} • {q.subject} • {q.chapter}
-                  </div>
-                  <h2 className="font-heading font-medium text-base text-slate-900 dark:text-white leading-relaxed">
-                    {q.question}
-                  </h2>
-                </div>
-
-                {/* Options Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {q.options.map((opt) => {
-                    const isSelected = userAnswer === opt.label;
-                    const isCorrect = isSubmitted && opt.label === q.correct;
-                    const isWrong = isSubmitted && isSelected && opt.label !== q.correct;
-
-                    let btnClass = "p-3 rounded-lg border text-xs text-left flex items-center gap-3 transition-all cursor-pointer ";
-                    if (isCorrect) {
-                      btnClass += "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-medium";
-                    } else if (isWrong) {
-                      btnClass += "bg-rose-50 dark:bg-rose-950/40 border-rose-400 text-rose-900 dark:text-rose-200";
-                    } else if (isSelected) {
-                      btnClass += "bg-indigo-50/70 dark:bg-indigo-950/40 border-indigo-500 text-indigo-950 dark:text-indigo-200 font-medium";
-                    } else {
-                      btnClass += "bg-white dark:bg-slate-800/60 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600";
-                    }
-
-                    return (
-                      <button
-                        key={opt.label}
-                        onClick={() => handleSelectOption(q.id, opt.label)}
-                        className={btnClass}
-                      >
-                        <span
-                          className={`w-5 h-5 rounded text-[11px] font-mono flex items-center justify-center shrink-0 border ${
-                            isSelected
-                              ? "bg-indigo-600 text-white border-indigo-600"
-                              : "border-slate-300 dark:border-slate-600 text-slate-500 dark:text-slate-400"
-                          }`}
-                        >
-                          {opt.label}
-                        </span>
-                        <span className="leading-relaxed">{opt.text}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Grounded Explanation on Submission */}
-                {isSubmitted && (
-                  <div className="p-3.5 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 leading-relaxed space-y-1">
-                    <span className="font-medium text-slate-900 dark:text-white block">
-                      NCERT Explanation
-                    </span>
-                    <p>{q.explanation}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Primary Action Button */}
-        {!isSubmitted && (
-          <div className="pt-2 flex justify-end">
-            <button
-              onClick={() => setIsSubmitted(true)}
-              disabled={Object.keys(selectedAnswers).length === 0}
-              className="btn-primary px-6 py-2 rounded-lg text-xs font-medium cursor-pointer disabled:opacity-40"
-            >
-              Submit Quiz Answers
-            </button>
-          </div>
-        )}
-      </div>
+      {currentScreen === "history" && (
+        <QuizHistory
+          attempts={attempts}
+          onSelectAttempt={handleSelectPastAttempt}
+          onNewQuiz={handleNewQuiz}
+          onClearHistory={handleClearHistory}
+        />
+      )}
     </div>
   );
 }

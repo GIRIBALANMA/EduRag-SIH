@@ -14,3 +14,10 @@ When the user types `/graphify`, use the installed graphify skill or instruction
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+
+## 2. Mandatory Athena MCP Policy for Browser Actions
+
+For ANY browser-related action (inspecting UI, reading DOM, clicking elements, verifying layout, or checking runtime state):
+- **EXCLUSIVELY USE Athena MCP Tools**: (`list_tabs`, `capture_ui_map`, `resolve_intent`, `click_by_intent`, `execute_action`, `type_text`, `scroll_page`, `press_key`, `wait_for_idle`).
+- **STRICTLY FORBIDDEN**: NEVER write or run ad-hoc Node.js (`node -e "..."`), Python websockets, curl commands to CDP directly, or launch separate browser instances. If an action can be performed through Athena MCP, you MUST use Athena MCP tools directly.
+

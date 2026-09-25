@@ -47,8 +47,8 @@ export default function PyqModal({ isOpen, onClose, currentSubject }) {
               onClick={() => setSelectedSubject(sub)}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 selectedSubject === sub
-                  ? "bg-amber-600 text-white shadow-sm"
-                  : "bg-[var(--surface-soft)] text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                  ? "bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-500/70 dark:border-amber-400 shadow-xs ring-1 ring-amber-500/20"
+                  : "bg-[var(--surface-soft)] text-[var(--ink-soft)] hover:text-[var(--ink)] border border-transparent"
               }`}
             >
               {sub}

@@ -94,8 +94,8 @@ export default function FormulaModal({ isOpen, onClose, currentSubject }) {
                 onClick={() => setSelectedSubject(sub)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-heading font-bold transition-all cursor-pointer ${
                   selectedSubject === sub
-                    ? "bg-indigo-600 text-white shadow-sm"
-                    : "bg-[var(--surface-soft)] text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-[var(--border)]"
+                    ? "bg-indigo-50/80 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border border-indigo-500/70 dark:border-indigo-400 shadow-xs ring-1 ring-indigo-500/20"
+                    : "bg-[var(--surface-soft)] text-[var(--ink-soft)] hover:text-[var(--ink)] hover:bg-[var(--border)] border border-transparent"
                 }`}
               >
                 {sub}

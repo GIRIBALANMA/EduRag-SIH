@@ -1,188 +1,292 @@
-import React, { useState } from "react";
-import {
-  FileQuestion,
-  Search,
-  ChevronDown,
-  ChevronUp,
-  MessageSquare
-} from "lucide-react";
-import { QUESTION_BANK } from "../../data/mockData";
+import React, { useState, useMemo, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
+import { SlidersHorizontal, ArrowLeft, RotateCcw, Sparkles } from "lucide-react";
+import GuidedIntake from "./GuidedIntake";
+import FloatingFilterModal from "./FloatingFilterModal";
+import ResultsHeader from "./ResultsHeader";
+import ResultsList from "./ResultsList";
+import EmptyResultsState from "./EmptyResultsState";
+import QuestionDetailDrawer from "./QuestionDetailDrawer";
 
+import {
+  QUESTION_BANK_DATA,
+  PAPERS_DATA
+} from "../../data/questionBankDataset";
+
+import {
+  filterItems,
+  generateRelaxationSuggestions,
+  sortItems
+} from "./facetEngine";
+
+/**
+ * QuestionBankPage
+ * 3-step guided flow (Year -> Exam Type -> Subject) -> Matching Results View.
+ * No menu drawer, clean minimalist cards (no glimpses), and a top-right floating filter overlay.
+ */
 export default function QuestionBankPage({
   courses = [],
   currentCourse,
   onNavigateToCourse,
-  onAskQuestionInChat
+  onAskQuestionInChat,
+  onNavigateToQuiz,
+  onSaveToArchive
 }) {
-  const [selectedSubject, setSelectedSubject] = useState(currentCourse?.title || "Physics");
-  const [selectedMarks, setSelectedMarks] = useState("All");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [expandedQuestionId, setExpandedQuestionId] = useState(QUESTION_BANK[0]?.id || null);
+  // Whether user has finished the 3-step intake
+  const [isConfigured, setIsConfigured] = useState(false);
 
-  const subjects = ["All", "Physics", "Chemistry", "Mathematics"];
-  const marksCategories = ["All", "3 Marks", "5 Marks"];
-
-  const filteredQuestions = QUESTION_BANK.filter((q) => {
-    const matchesSubject = selectedSubject === "All" || q.subject.toLowerCase() === selectedSubject.toLowerCase();
-    const matchesMarks = selectedMarks === "All" || q.marksType === selectedMarks;
-    const matchesSearch =
-      q.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      q.chapter.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      q.solutionSummary.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesSubject && matchesMarks && matchesSearch;
+  // Filter state
+  const [filters, setFilters] = useState({
+    subject: [],
+    year: [],
+    examType: [],
+    chapter: [],
+    difficulty: [],
+    questionType: []
   });
 
-  const toggleExpand = (id) => {
-    setExpandedQuestionId(expandedQuestionId === id ? null : id);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sort, setSort] = useState("relevance");
+  const [viewMode, setViewMode] = useState("list");
+  const [resultMode, setResultMode] = useState("questions"); // "questions" | "papers"
+
+  // Modals & Drawer State
+  const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
+  const [activeQuestionDetail, setActiveQuestionDetail] = useState(null);
+
+  // ─── 1. COMPLETE GUIDED INTAKE ─────────────────────────────
+  const handleIntakeComplete = ({ year, examType, subject }) => {
+    setFilters({
+      year: year || [],
+      examType: examType || [],
+      subject: subject || [],
+      chapter: [],
+      difficulty: [],
+      questionType: []
+    });
+    setSearchQuery("");
+    setIsConfigured(true);
   };
 
-  return (
-    <div className="flex-1 flex flex-col h-full bg-white dark:bg-slate-900 overflow-y-auto font-sans select-none">
-      <div className="max-w-4xl w-full mx-auto px-6 sm:px-10 py-8 space-y-8">
-        {/* Page Header */}
-        <div className="flex items-start justify-between flex-wrap gap-4 pb-2">
-          <div className="space-y-1.5">
-            <h1 className="font-heading font-semibold text-2xl text-slate-900 dark:text-white tracking-normal leading-snug">
-              Question Bank
-            </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              Official 10-year board examination questions with step-by-step marking schemes.
-            </p>
-          </div>
+  const handleRestartIntake = () => {
+    setIsConfigured(false);
+  };
 
-          <button
-            onClick={onNavigateToCourse}
-            className="btn-secondary px-3.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
-          >
-            Study Room
-          </button>
-        </div>
+  // ─── 2. MATCHED RESULTS COMPUTATION ────────────────────────
+  const currentDataset = resultMode === "questions" ? QUESTION_BANK_DATA : PAPERS_DATA;
+  const isPaperMode = resultMode === "papers";
 
-        {/* Filter & Search Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-3 border-y border-slate-100 dark:border-slate-800">
-          {/* Search */}
-          <div className="relative max-w-xs w-full">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search questions or chapters..."
-              className="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-lg pl-9 pr-3 py-1.5 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-indigo-500"
-            />
-          </div>
+  const filteredItems = useMemo(() => {
+    return filterItems(currentDataset, filters, searchQuery, isPaperMode);
+  }, [currentDataset, filters, searchQuery, isPaperMode]);
 
-          {/* Subject & Marks Filter Tabs */}
-          <div className="flex items-center gap-3 flex-wrap">
-            <div className="flex items-center gap-1">
-              {subjects.map((sub) => (
-                <button
-                  key={sub}
-                  onClick={() => setSelectedSubject(sub)}
-                  className={`tab-pill ${selectedSubject === sub ? "active" : ""}`}
-                >
-                  {sub}
-                </button>
-              ))}
+  const sortedResults = useMemo(() => {
+    return sortItems(filteredItems, sort, searchQuery);
+  }, [filteredItems, sort, searchQuery]);
+
+  const totalCount = sortedResults.length;
+
+  const activeFilterCount = useMemo(() => {
+    return Object.values(filters).reduce((acc, v) => acc + (v ? v.length : 0), 0) + (searchQuery ? 1 : 0);
+  }, [filters, searchQuery]);
+
+  // Relaxation suggestions for empty state
+  const relaxationSuggestions = useMemo(() => {
+    if (totalCount > 0) return [];
+    return generateRelaxationSuggestions(currentDataset, filters, searchQuery, isPaperMode);
+  }, [totalCount, currentDataset, filters, searchQuery, isPaperMode]);
+
+  const navigate = useNavigate();
+
+  // ─── 3. HANDLERS ───────────────────────────────────────────
+  const handleItemClick = useCallback((item) => {
+    if (resultMode === "papers") {
+      navigate(`/question-bank/paper/${item.id}`);
+    } else {
+      setActiveQuestionDetail(item);
+    }
+  }, [resultMode, navigate]);
+
+  const handleApplyOverlayFilters = (newFilters) => {
+    setFilters(newFilters);
+  };
+
+  const handleResetFilters = () => {
+    setFilters({
+      subject: [],
+      year: [],
+      examType: [],
+      chapter: [],
+      difficulty: [],
+      questionType: []
+    });
+    setSearchQuery("");
+  };
+
+  const handleRemoveSingleFilter = (cat, val) => {
+    setFilters((prev) => ({
+      ...prev,
+      [cat]: (prev[cat] || []).filter((v) => v !== val)
+    }));
+  };
+
+  // ─── 4. SCREEN 1: 3-STEP GUIDED INTAKE ─────────────────────
+  if (!isConfigured) {
+    return (
+      <div className="flex-1 flex flex-col h-full bg-slate-50/50 dark:bg-slate-950 overflow-y-auto font-sans select-none">
+        <div className="max-w-4xl w-full mx-auto px-4 py-8">
+          <div className="flex items-center justify-between pb-6 border-b border-slate-200/80 dark:border-slate-800">
+            <div>
+              <h1 className="font-heading font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                Question Bank
+              </h1>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Official CBSE 10-year examination questions and marking schemes.
+              </p>
             </div>
 
-            <span className="text-slate-200 dark:text-slate-700 hidden sm:inline">|</span>
-
-            <div className="flex items-center gap-1">
-              {marksCategories.map((m) => (
-                <button
-                  key={m}
-                  onClick={() => setSelectedMarks(m)}
-                  className={`tab-pill ${selectedMarks === m ? "active" : ""}`}
-                >
-                  {m}
-                </button>
-              ))}
-            </div>
+            {onNavigateToCourse && (
+              <button
+                type="button"
+                onClick={onNavigateToCourse}
+                className="btn-secondary px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer"
+              >
+                Study Room
+              </button>
+            )}
           </div>
-        </div>
 
-        {/* Questions List */}
-        <div className="space-y-4">
-          {filteredQuestions.length === 0 ? (
-            <div className="text-center py-12 text-slate-400 text-xs">
-              No questions found matching your search.
-            </div>
-          ) : (
-            filteredQuestions.map((q) => {
-              const isExpanded = expandedQuestionId === q.id;
-
-              return (
-                <div
-                  key={q.id}
-                  className="card-flat rounded-xl overflow-hidden transition-all"
-                >
-                  {/* Question Header */}
-                  <div
-                    onClick={() => toggleExpand(q.id)}
-                    className="p-5 flex items-start justify-between gap-4 cursor-pointer hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors"
-                  >
-                    <div className="space-y-2 flex-1">
-                      <div className="flex items-center gap-2 text-xs text-slate-500">
-                        <span className="font-mono text-indigo-600 dark:text-indigo-400 font-medium">
-                          {q.year}
-                        </span>
-                        <span>•</span>
-                        <span className="font-medium text-slate-700 dark:text-slate-300">
-                          {q.marksType}
-                        </span>
-                        <span>•</span>
-                        <span>{q.subject}</span>
-                        <span>•</span>
-                        <span className="text-slate-400">{q.chapter}</span>
-                      </div>
-
-                      <h2 className="font-heading font-medium text-sm text-slate-900 dark:text-white leading-relaxed">
-                        {q.question}
-                      </h2>
-                    </div>
-
-                    <button
-                      className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white shrink-0 mt-1"
-                      aria-label="Toggle Solution"
-                    >
-                      {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                    </button>
-                  </div>
-
-                  {/* Marking Scheme Breakdown (Expandable) */}
-                  {isExpanded && (
-                    <div className="p-5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/40 space-y-3 animate-entrance">
-                      <div className="flex items-center justify-between text-xs text-slate-500">
-                        <span className="font-medium text-slate-700 dark:text-slate-300">
-                          Official CBSE Marking Scheme
-                        </span>
-                        <span className="font-mono text-[11px] text-slate-400">
-                          {q.ncertReference}
-                        </span>
-                      </div>
-
-                      <div className="p-4 rounded-lg bg-white dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">
-                        {q.solutionSummary}
-                      </div>
-
-                      <div className="flex justify-end pt-1">
-                        <button
-                          onClick={() => onAskQuestionInChat && onAskQuestionInChat(q.question, q.subject)}
-                          className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 flex items-center gap-1.5 cursor-pointer transition-colors"
-                        >
-                          <MessageSquare className="w-3.5 h-3.5" />
-                          <span>Explain in Study Room</span>
-                        </button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              );
-            })
-          )}
+          {/* Sequential 3-question flow */}
+          <GuidedIntake onComplete={handleIntakeComplete} />
         </div>
       </div>
+    );
+  }
+
+  // ─── 6. SCREEN 2: MATCHING RESULTS VIEW ────────────────────
+  return (
+    <div className="flex-1 flex flex-col h-full bg-slate-50/50 dark:bg-slate-950 overflow-y-auto font-sans select-none">
+      <div className="max-w-4xl w-full mx-auto px-4 sm:px-8 py-6 space-y-5">
+        
+        {/* Top Header Bar */}
+        <div className="flex items-start sm:items-center justify-between flex-wrap gap-4 pb-3 border-b border-slate-200/80 dark:border-slate-800">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h1 className="font-heading font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">
+                Question Bank
+              </h1>
+
+              {/* Active Criteria Chips */}
+              <div className="flex items-center gap-1.5 flex-wrap ml-1">
+                {filters.year?.map((y) => (
+                  <span key={y} className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                    {y}
+                  </span>
+                ))}
+                {filters.examType?.map((et) => (
+                  <span key={et} className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
+                    {et}
+                  </span>
+                ))}
+                {filters.subject?.map((s) => (
+                  <span key={s} className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300">
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleRestartIntake}
+              className="inline-flex items-center gap-1 text-xs text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+            >
+              <RotateCcw className="w-3 h-3" />
+              <span>Change selection (Start over)</span>
+            </button>
+          </div>
+
+          {/* Top-Right Action Controls */}
+          <div className="flex items-center gap-2">
+            {/* FLOATING FILTER BUTTON */}
+            <button
+              type="button"
+              onClick={() => setIsFilterModalOpen(true)}
+              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 text-xs font-semibold shadow-xs hover:border-indigo-400 transition-all cursor-pointer"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
+              <span>Filters</span>
+              {activeFilterCount > 0 && (
+                <span className="w-4 h-4 rounded-full bg-indigo-600 text-white text-[10px] flex items-center justify-center font-bold">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
+
+            {onNavigateToCourse && (
+              <button
+                type="button"
+                onClick={onNavigateToCourse}
+                className="btn-secondary px-3 py-2 rounded-xl text-xs font-medium cursor-pointer"
+              >
+                Study Room
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Results Controls: Mode Toggle, Count & Sort */}
+        <ResultsHeader
+          totalCount={totalCount}
+          resultMode={resultMode}
+          onResultModeChange={setResultMode}
+          viewMode={viewMode}
+          onViewModeChange={setViewMode}
+          sort={sort}
+          onSortChange={setSort}
+          onOpenMobileFilters={() => setIsFilterModalOpen(true)}
+          activeFilterCount={activeFilterCount}
+        />
+
+        {/* Results List or Empty State */}
+        {totalCount === 0 ? (
+          <EmptyResultsState
+            filters={filters}
+            searchQuery={searchQuery}
+            relaxationSuggestions={relaxationSuggestions}
+            onRemoveFilter={handleRemoveSingleFilter}
+            onClearSearch={() => setSearchQuery("")}
+            onClearAll={handleResetFilters}
+          />
+        ) : (
+          <ResultsList
+            items={sortedResults}
+            resultMode={resultMode}
+            viewMode={viewMode}
+            onItemClick={handleItemClick}
+          />
+        )}
+      </div>
+
+      {/* Floating Filter Overlay Modal */}
+      <FloatingFilterModal
+        isOpen={isFilterModalOpen}
+        onClose={() => setIsFilterModalOpen(false)}
+        currentFilters={filters}
+        totalMatches={totalCount}
+        onApplyFilters={handleApplyOverlayFilters}
+        onResetFilters={handleResetFilters}
+      />
+
+      {/* Slide-over Question Detail Drawer */}
+      <QuestionDetailDrawer
+        question={activeQuestionDetail}
+        isOpen={Boolean(activeQuestionDetail)}
+        onClose={() => setActiveQuestionDetail(null)}
+        onSaveToArchive={onSaveToArchive}
+        onPracticeSimilar={onNavigateToQuiz ? () => onNavigateToQuiz(activeQuestionDetail) : null}
+        onAskInChat={onAskQuestionInChat}
+      />
     </div>
   );
 }

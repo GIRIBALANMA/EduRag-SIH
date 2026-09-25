@@ -713,3 +713,68 @@ html.dark textarea,
 html.dark select {
   color-scheme: dark;
 }
+
+/* ═════════════════════════════════════════════════
+   BUTTER-SMOOTH HOVER INDICATOR (CAPSULE PILL)
+   Hardware-accelerated, single-line Material 3 pill
+   ═════════════════════════════════════════════════ */
+.m3-hover-indicator {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) scale(0.88) translateX(-6px);
+  transform-origin: left center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+  border-radius: 9999px;
+  height: 38px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  z-index: 60;
+  will-change: transform, opacity;
+  transition: opacity 0.18s cubic-bezier(0.2, 0, 0, 1),
+              transform 0.18s cubic-bezier(0.2, 0, 0, 1),
+              visibility 0.18s cubic-bezier(0.2, 0, 0, 1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22), 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* Light Theme: Dark capsule pill with light text */
+.m3-hover-indicator {
+  background-color: #1F1F1F;
+  color: #F8FAFD;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Dark Theme: Light capsule pill with dark text (matches design reference) */
+html.dark .m3-hover-indicator {
+  background-color: #E3E3E3;
+  color: #1F1F1F;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Active on group hover & keyboard focus-visible only (never stuck on mouse click) */
+.group:hover > .m3-hover-indicator,
+.group:focus-visible > .m3-hover-indicator {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) scale(1) translateX(0);
+  transition: opacity 0.22s cubic-bezier(0.2, 0, 0, 1),
+              transform 0.22s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Immediately dismiss on button click/press to prevent stuck state */
+.group:active > .m3-hover-indicator {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: none !important;
+}
+
+

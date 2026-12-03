@@ -46,6 +46,13 @@ const SUBJECTS = [
     color: "border-amber-300 dark:border-amber-700 hover:border-amber-500 bg-amber-50/40 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300",
     badge: "text-amber-600 dark:text-amber-400 bg-amber-100 dark:bg-amber-900/50",
     desc: "Python Programming, SQL & Computer Networks"
+  },
+  {
+    value: "Biology",
+    label: "Biology",
+    color: "border-rose-300 dark:border-rose-700 hover:border-rose-500 bg-rose-50/40 dark:bg-rose-950/20 text-rose-800 dark:text-rose-300",
+    badge: "text-rose-600 dark:text-rose-400 bg-rose-100 dark:bg-rose-900/50",
+    desc: "Genetics, Lac Operon, Evolution & Biotechnology"
   }
 ];
 

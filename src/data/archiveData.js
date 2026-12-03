@@ -118,6 +118,50 @@ export const INITIAL_ARCHIVED_ITEMS = [
         confidence: "Verified (99%)"
       }
     ]
+  },
+  {
+    id: "arch-6",
+    question: "How do Binary Search and Linear Search compare in worst-case time complexity?",
+    answer: "Linear Search sequentially scans elements from start to end, taking O(n) comparisons in the worst case on an array of n items.\nBinary Search repeatedly halves a sorted search interval by comparing the target with the middle element, achieving O(log n) worst-case time complexity.\nPrerequisite: Binary Search strictly requires the input array to be sorted.",
+    subject: "Computer Science",
+    unit: "Unit 1: Algorithmic Strategies",
+    lesson: "Searching & Complexity Analysis",
+    savedAt: "2026-02-26T15:40:00.000Z",
+    isStarred: true,
+    citations: [
+      {
+        id: "cite-6-1",
+        citeNum: 1,
+        source: "Class 12 Computer Science Textbook",
+        chapter: "Unit 1: Problem Solving Techniques",
+        page: 32,
+        section: "4.3 Big-O Notation and Time Complexity",
+        quote: "Big-O notation, denoted as O(n), is used to describe the upper bound of an algorithm's running time in the worst-case scenario.",
+        confidence: "Verified (97%)"
+      }
+    ]
+  },
+  {
+    id: "arch-7",
+    question: "If a metallic wire of resistance R is stretched to double its length, what happens to its resistance?",
+    answer: "Since the wire's volume (V = A · L) remains constant during stretching, doubling the length (L' = 2L) halves the cross-sectional area (A' = A / 2).\nResistivity ρ is an intrinsic material property and remains constant at fixed temperature.\nUsing R = ρ · (L / A), the new resistance is R' = ρ · (2L) / (A / 2) = 4 · ρ · (L / A) = 4R.",
+    subject: "Science 10th",
+    unit: "Chapter 12: Electricity",
+    lesson: "Ohm's Law & Resistivity",
+    savedAt: "2026-02-21T13:05:00.000Z",
+    isStarred: false,
+    citations: [
+      {
+        id: "cite-7-1",
+        citeNum: 1,
+        source: "NCERT Class 10 Science",
+        chapter: "Chapter 12: Electricity",
+        page: 205,
+        section: "12.5 Factors on which Resistance Depends",
+        quote: "The resistance of a uniform metallic conductor is directly proportional to its length (l) and inversely proportional to the area of cross-section (A).",
+        confidence: "Verified (98%)"
+      }
+    ]
   }
 ];
 

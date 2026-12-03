@@ -1,16 +1,16 @@
-# Graph Report - EduRag-SIH  (2026-09-16)
+# Graph Report - EduRag-SIH  (2026-12-03)
 
 ## Corpus Check
-- 111 files · ~85,831 words
+- 111 files · ~93,028 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 453 nodes · 636 edges · 37 communities (28 shown, 9 thin omitted)
+- 456 nodes · 646 edges · 37 communities (28 shown, 9 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.7)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3ca487ba`
+- Built from commit: `a501c72a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -143,8 +143,8 @@ Cohesion: 0.25
 Nodes (7): 1. Absolute Athena MCP Mandate (Zero Custom Script Bypasses), 2. The Two Directions of the Bidirectional Bridge, 3. Strict Loop Prevention & Anti-Inspection Bloat (Zero Redundant Inspections), Forward Direction: High-Speed Web Walkthrough & Structural Lens, Global Browser Action Policy: Mandatory Athena MCP Enforcement & Bidirectional Bridge, Reverse Direction: Direct Code Grounding (Zero Exploratory Reads), Verification Direction: Grounded State Check
 
 ### Community 23 - "QuizRunner.jsx"
-Cohesion: 0.23
-Nodes (7): QuizDotNavigator(), ExitConfirmModal(), HintDrawer(), OptionSelector(), QuestionCard(), RunnerControls(), RunnerHeader()
+Cohesion: 0.21
+Nodes (8): QuizDotNavigator(), QuizRunner(), ExitConfirmModal(), HintDrawer(), OptionSelector(), QuestionCard(), RunnerControls(), RunnerHeader()
 
 ### Community 25 - "EduRAG — Archive Page: Frontend Flow & UX"
 Cohesion: 0.17
@@ -155,8 +155,8 @@ Cohesion: 0.14
 Nodes (13): 0. Design decision (why this won't look like hell), 10. Performance checklist, 11. Build order (suggested), 1. Component tree, 2. State shape (owned by `QuestionBankPage`), 3. Screen states (single page, state-driven, not separate routes), 4. Event-driven filter logic, 5. `SmartEntryPanel` — zero-config entry (+5 more)
 
 ### Community 27 - "QuizPage.jsx"
-Cohesion: 0.13
-Nodes (15): QuizAnswerReview(), QuizHistory(), QuizHistoryPage(), QuizPage(), QuizResults(), QuizReview(), QuizRunner(), DIFFICULTIES (+7 more)
+Cohesion: 0.14
+Nodes (17): QuizAnswerReview(), QuizHistory(), QuizHistoryPage(), QuizPage(), QuizResults(), QuizReview(), DIFFICULTIES, QuizSetup() (+9 more)
 
 ### Community 29 - "FacetRail.jsx"
 Cohesion: 0.25
@@ -175,7 +175,7 @@ Cohesion: 0.50
 Nodes (3): ResultCard(), SUBJECT_THEME, ResultsList()
 
 ## Knowledge Gaps
-- **173 isolated node(s):** `kbstart.sh script`, `name`, `version`, `private`, `type` (+168 more)
+- **174 isolated node(s):** `kbstart.sh script`, `name`, `version`, `private`, `type` (+169 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -183,11 +183,11 @@ Nodes (3): ResultCard(), SUBJECT_THEME, ResultsList()
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `queryVectorStore()` connect `ragRetriever.js` to `App.jsx`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+  _High betweenness centrality (0.017) - this node is a cross-community bridge._
 - **Why does `SEED_CHUNKS` connect `seedDataset.js` to `mockData.js`, `ragRetriever.js`?**
   _High betweenness centrality (0.010) - this node is a cross-community bridge._
 - **What connects `kbstart.sh script`, `name`, `version` to the rest of the system?**
-  _173 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _174 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `mockData.js` be split into smaller, more focused modules?**
   _Cohesion score 0.07807807807807808 - nodes in this community are weakly interconnected._
 - **Should `ragRetriever.js` be split into smaller, more focused modules?**

@@ -42,6 +42,12 @@ const SUBJECT_DETAILS = {
     badge: "text-amber-600 dark:text-amber-400 bg-amber-100 dark:bg-amber-900/50",
     iconColor: "text-amber-500",
     desc: "Python Programming, Data Structures, Computer Networks & SQL Databases"
+  },
+  Biology: {
+    color: "border-rose-300 dark:border-rose-700 hover:border-rose-500 bg-rose-50/40 dark:bg-rose-950/20 text-rose-800 dark:text-rose-300",
+    badge: "text-rose-600 dark:text-rose-400 bg-rose-100 dark:bg-rose-900/50",
+    iconColor: "text-rose-500",
+    desc: "Molecular Inheritance, Lac Operon, Evolution & Biotechnology"
   }
 };
 

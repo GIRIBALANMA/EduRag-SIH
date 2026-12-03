@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import QuizHistory from "./QuizHistory";
 import QuizAnswerReview from "./QuizAnswerReview";
 import { ArrowLeft, History, AlertCircle } from "lucide-react";
+import { loadQuizHistory } from "../../data/quizDataset";
 
 const STORAGE_KEY = "edurag_quiz_history";
 
@@ -10,14 +11,7 @@ export default function QuizHistoryPage() {
   const { attemptId } = useParams();
   const navigate = useNavigate();
 
-  const [attempts, setAttempts] = useState(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      return stored ? JSON.parse(stored) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [attempts, setAttempts] = useState(() => loadQuizHistory());
 
   // Keep title up to date per Pager guidelines
   useEffect(() => {

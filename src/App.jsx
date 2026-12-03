@@ -237,26 +237,68 @@ export default function App() {
       clearInterval(stepInterval);
       setIsLoadingAi(false);
 
-      const retrievalResult = queryVectorStore(text, currentCourse);
+      const courseSources = currentCourse?.sources || [];
+      let matchedChunks = queryVectorStore(text, 3, courseSources, {
+        courseId: currentCourse?.courseId
+      });
+
+      // Fallback across all indexed curriculum chunks if course-scoped search yields no hit
+      if (!matchedChunks || matchedChunks.length === 0) {
+        matchedChunks = queryVectorStore(text, 3, courseSources, {});
+      }
+
+      const citations = matchedChunks.map((chunk, idx) => ({
+        id: idx + 1,
+        sourceId: chunk.id,
+        page: String(chunk.page_start || chunk.page || "1").replace(/^pg\.?\s*/i, "")
+      }));
+
+      const newSourcesToAttach = matchedChunks
+        .filter((chunk) => !courseSources.some((s) => s.id === chunk.id))
+        .map((chunk, idx) => ({
+          id: chunk.id,
+          citationNum: courseSources.length + idx + 1,
+          page: chunk.page || `Page ${chunk.page_start || 1}`,
+          book: chunk.textbook_source || chunk.subject || currentCourse?.textbook || "NCERT Textbook",
+          chapter: chunk.chapter || chunk.sectionTitle || "Curriculum Core",
+          author: "NCERT Editorial Board",
+          confidence: chunk.confidence || "high",
+          verified: Boolean(chunk.verified),
+          similarityScore: chunk.relevanceScore || 0.92,
+          excerpt: chunk.summary || chunk.answerText || chunk.text,
+          fullText: chunk.text || chunk.answerText || "",
+          contextHeader: chunk.context_header || chunk.fullPathDisplay || currentCourse?.title
+        }));
+
+      const groundedText = matchedChunks.length > 0
+        ? `### Grounded Textbook Synthesis (${currentCourse?.title || "Syllabus"})\n` +
+          matchedChunks
+            .map((chunk, idx) => {
+              const body = chunk.answerText || chunk.summary || chunk.text;
+              const heading = chunk.sectionTitle ? `**${chunk.sectionTitle}**: ` : "";
+              return `${idx + 1}. ${heading}${body} [${idx + 1}]`;
+            })
+            .join("\n\n") +
+          `\n\n💡 Board Exam Tip: Cite exact textbook terminology and include the governing equation or definition for full step marks.`
+        : `No directly verified passage matched your query in **${currentCourse?.title || "the selected textbook"}**. Try rephrasing with specific chapter terms (e.g., *Lenz's law*, *Aldol condensation*, *ILATE*, *Lac operon*, *Ohm's law*, or *Big-O*).`;
+
+      const topConfidence = matchedChunks[0]?.confidence || "not_found";
+      const isGrounded = matchedChunks.length > 0 && matchedChunks.some((c) => c.verified);
 
       const aiMsg = {
         id: `m-ai-${Date.now()}`,
-        sender: "ai",
+        sender: "assistant",
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        text: retrievalResult.groundedText,
-        groundedText: retrievalResult.groundedText,
-        confidence: retrievalResult.confidence,
-        citations: retrievalResult.citations,
-        sourceRef: retrievalResult.sourceRef,
-        isStrictlyGrounded: retrievalResult.isStrictlyGrounded,
-        groundingScore: retrievalResult.groundingScore,
-        verificationBadge: retrievalResult.verificationBadge,
-        retrievalMethod: retrievalResult.retrievalMethod,
-        matchedChunks: retrievalResult.matchedChunks,
-        chapter: retrievalResult.chapter,
-        isVerified: retrievalResult.confidence === "Verified",
-        hasDirectHit: retrievalResult.hasDirectHit,
-        unsupportedFlags: retrievalResult.unsupportedFlags || []
+        text: groundedText,
+        groundedText,
+        grounded: isGrounded,
+        confidence: topConfidence,
+        citations,
+        isStrictlyGrounded: isGrounded,
+        groundingScore: matchedChunks[0]?.relevanceScore || 0,
+        matchedChunks,
+        isVerified: isGrounded,
+        hasDirectHit: matchedChunks.length > 0
       };
 
       setCourses((prevCourses) =>
@@ -264,13 +306,14 @@ export default function App() {
           if (c.id === currentCourse.id) {
             return {
               ...c,
+              sources: [...(c.sources || []), ...newSourcesToAttach],
               messages: [...c.messages, aiMsg],
             };
           }
           return c;
         })
       );
-    }, 2400);
+    }, 1200);
   };
 
   return (
@@ -287,7 +330,9 @@ export default function App() {
           if (activeTab !== "active-course") {
             setActiveTab("active-course");
           }
-          setMessages([]);
+          setCourses((prev) =>
+            prev.map((c) => (c.id === currentCourse?.id ? { ...c, messages: [] } : c))
+          );
         }}
         onOpenAddSubject={() => setIsAddSubjectOpen(true)}
         onOpenSettings={() => setIsSettingsOpen(true)}

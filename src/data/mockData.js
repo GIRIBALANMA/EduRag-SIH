@@ -330,8 +330,138 @@ export const INITIAL_COURSES = [
       { id: "bio-ch7", title: "Chapter 7 — Evolution (Hardy-Weinberg Principle)", startPage: 156, endPage: 190, weightage: "6 Marks", formulasCount: 4, pyqsCount: 18, summary: "Origin of life, Darwinian selection, Hardy-Weinberg equilibrium, adaptive radiation." },
       { id: "bio-ch11", title: "Chapter 11 — Biotechnology Principles and Processes", startPage: 240, endPage: 275, weightage: "7 Marks", formulasCount: 3, pyqsCount: 17, summary: "Restriction enzymes, cloning vectors, pBR322 plasmid, PCR steps, bioreactors." }
     ],
-    messages: [],
-    sources: []
+    messages: [
+      {
+        id: "m-bio-1",
+        sender: "user",
+        timestamp: "11:20 AM",
+        text: "Explain the regulation of the Lac Operon in E. coli in the absence and presence of lactose."
+      },
+      {
+        id: "m-bio-2",
+        sender: "assistant",
+        timestamp: "11:20 AM",
+        grounded: true,
+        confidence: "high",
+        model: "qwen2.5:3b (Biology)",
+        text: "### Lac Operon Regulation (Jacob & Monod)\nThe **lac operon** in *E. coli* is an inducible polycistronic operon consisting of a regulatory *i* gene, promoter (*p*), operator (*o*), and three structural genes (*z*, *y*, *a*). [1]\n\n$$Repressor + Inducer (Lactose) ──> Inactive Repressor ──> Transcription ON$$\n\n### Switching Mechanism\n1. **In Absence of Inducer (Switched OFF)**: The *i* gene constitutively synthesizes active repressor protein, which binds to the operator region and blocks RNA polymerase from transcribing the structural genes. [1]\n2. **In Presence of Inducer (Switched ON)**: Lactose (allolactose) binds to the repressor and alters its conformation so it can no longer bind the operator. RNA polymerase transcribes *lacZ* (β-galactosidase), *lacY* (permease), and *lacA* (transacetylase). [2]\n\n💡 Board Exam Tip: Always label the *i* gene as the inhibitor/regulator gene (not 'inducer') and clearly state that regulation by the repressor is called negative regulation.",
+        citations: [
+          { id: 1, sourceId: "bio-src-1", page: "116" },
+          { id: 2, sourceId: "bio-src-2", page: "117" }
+        ]
+      }
+    ],
+    sources: [
+      {
+        id: "bio-src-1",
+        citationNum: 1,
+        page: "Page 116",
+        book: "NCERT Biology Class XII",
+        chapter: "Chapter 6 — Molecular Basis of Inheritance",
+        author: "NCERT Editorial Board",
+        confidence: "high",
+        verified: true,
+        similarityScore: 0.97,
+        excerpt: "In the absence of an inducer, the repressor binds to the operator region of the operon and prevents RNA polymerase from transcribing the operon.",
+        fullText: "Section 6.8.1 The Lac operon: Elucidation of the lac operon was a result of a close association between geneticist Francois Jacob and biochemist Jacque Monod. The i gene synthesises the repressor of the lac operon. In absence of lactose, the repressor binds to the operator and switches transcription off.",
+        contextHeader: "NCERT Class 12 Biology > Chapter 6 > §6.8.1 The Lac Operon"
+      },
+      {
+        id: "bio-src-2",
+        citationNum: 2,
+        page: "Page 117",
+        book: "NCERT Biology Class XII",
+        chapter: "Chapter 6 — Molecular Basis of Inheritance",
+        author: "NCERT Editorial Board",
+        confidence: "high",
+        verified: true,
+        similarityScore: 0.94,
+        excerpt: "In the presence of an inducer such as lactose or allolactose, the repressor is inactivated by interaction with the inducer, allowing RNA polymerase access to the promoter.",
+        fullText: "The z gene codes for beta-galactosidase, y gene codes for permease, and a gene encodes a transacetylase. Lactose acts as the substrate for beta-galactosidase and regulates switching on and off of the operon.",
+        contextHeader: "NCERT Class 12 Biology > Chapter 6 > §6.8.1 Inducible Transcription"
+      }
+    ]
+  },
+  {
+    id: "cs12",
+    grade: "12",
+    gradeLabel: "Class 12th",
+    courseId: "tnboard.class12.cs",
+    unitId: "tnboard.class12.cs.reema_ed2.u1",
+    title: "Computer Science",
+    code: "CS-12",
+    topic: "Python, Data Structures, SQL & Networks",
+    subjectColor: "cs",
+    icon: "Code2",
+    textbook: "NCERT & State Board Computer Science Class XII",
+    publisher: "NCERT / State Board",
+    pagesIndexed: 360,
+    chunkCount: 2940,
+    status: "Indexed",
+    lastIndexed: "45 mins ago",
+    materials: [
+      { id: "m19", title: "NCERT Computer Science Class XII PDF", type: "textbook", pages: "1-340", size: "15.6 MB" },
+      { id: "m20", title: "Python File Handling & Stack Programs", type: "guide", pages: "1-60", size: "5.2 MB" },
+      { id: "m21", title: "SQL Joins & Networking 10-Yr PYQs", type: "pyq", pages: "1-95", size: "8.7 MB" }
+    ],
+    chapters: [
+      { id: "cs-ch1", title: "Chapter 1 — Functions, Subroutines & Abstraction", startPage: 7, endPage: 36, weightage: "8 Marks", formulasCount: 4, pyqsCount: 14, summary: "Parameters vs arguments, interface vs implementation, pure/impure functions, Big-O time complexity." },
+      { id: "cs-ch3", title: "Chapter 3 — File Handling in Python", startPage: 55, endPage: 82, weightage: "7 Marks", formulasCount: 3, pyqsCount: 19, summary: "Text, binary (pickle), and CSV file operations using with open(), readlines(), seek(), and tell()." },
+      { id: "cs-ch4", title: "Chapter 4 — Data Structures: Stacks", startPage: 85, endPage: 112, weightage: "6 Marks", formulasCount: 3, pyqsCount: 16, summary: "LIFO stack operations (push, pop, peek), Python list implementation, overflow/underflow checks." },
+      { id: "cs-ch8", title: "Chapter 8 — Structured Query Language (SQL)", startPage: 195, endPage: 240, weightage: "12 Marks (High Yield)", formulasCount: 5, pyqsCount: 26, summary: "DDL/DML commands, aggregate functions, GROUP BY with HAVING, equi-joins and natural joins." },
+      { id: "cs-ch11", title: "Chapter 11 — Computer Networks & Security", startPage: 270, endPage: 325, weightage: "10 Marks", formulasCount: 4, pyqsCount: 21, summary: "Topologies, switching techniques, TCP/IP, HTTP/HTTPS, firewalls and network protocols." }
+    ],
+    messages: [
+      {
+        id: "m-cs-1",
+        sender: "user",
+        timestamp: "10:40 AM",
+        text: "What are the essential characteristics of an algorithm and how is worst-case complexity expressed?"
+      },
+      {
+        id: "m-cs-2",
+        sender: "assistant",
+        timestamp: "10:40 AM",
+        grounded: true,
+        confidence: "high",
+        model: "qwen2.5:3b (Computer Science)",
+        text: "### Essential Characteristics of an Algorithm\nAn algorithm is a finite sequence of unambiguous instructions that solves a problem. Every valid algorithm must satisfy five core properties: [1]\n\n1. **Input & Output**: Accepts zero or more external inputs and produces at least one output.\n2. **Finiteness**: Terminates after a finite number of steps.\n3. **Definiteness**: Every step is clear and unambiguous.\n4. **Correctness & Effectiveness**: Produces accurate results using basic executable operations.\n\n### Worst-Case Complexity (Big-O Notation)\nTime complexity quantifies execution duration as a function of input size $n$. **Big-O notation** ($O(n)$) represents the asymptotic upper bound on running time in the worst-case scenario. [2]\n\n$$T(n) = O(f(n)) \\iff T(n) \\le c \\cdot f(n) \\text{ for } n \\ge n_0$$\n\n💡 Board Exam Tip: When comparing search algorithms, contrast Linear Search $O(n)$ against Binary Search $O(\\log n)$ on sorted arrays.",
+        citations: [
+          { id: 1, sourceId: "cs-src-1", page: "31" },
+          { id: 2, sourceId: "cs-src-2", page: "32" }
+        ]
+      }
+    ],
+    sources: [
+      {
+        id: "cs-src-1",
+        citationNum: 1,
+        page: "Page 31",
+        book: "Computer Science 12th Std — State & NCERT",
+        chapter: "Unit 1 — Algorithmic Strategies",
+        author: "Curriculum Editorial Board",
+        confidence: "high",
+        verified: true,
+        similarityScore: 0.98,
+        excerpt: "An algorithm must possess Input, Output, Finiteness, Definiteness, and Correctness.",
+        fullText: "Section 4.2 Characteristics of an Algorithm: An algorithm is a finite set of instructions to accomplish a particular task. It must take zero or more inputs, produce at least one output, terminate after finite steps (finiteness), have unambiguous instructions (definiteness), and remain error-free (correctness).",
+        contextHeader: "Class 12 Computer Science > Unit 1 > §4.2 Characteristics of an Algorithm"
+      },
+      {
+        id: "cs-src-2",
+        citationNum: 2,
+        page: "Page 32",
+        book: "Computer Science 12th Std — State & NCERT",
+        chapter: "Unit 1 — Algorithmic Strategies",
+        author: "Curriculum Editorial Board",
+        confidence: "high",
+        verified: true,
+        similarityScore: 0.95,
+        excerpt: "Big-O notation, denoted as O(n), describes the upper bound of an algorithm's running time in the worst-case scenario.",
+        fullText: "Section 4.3 Asymptotic Notations: Time complexity measures execution growth as input size n increases. Big-O notation provides the upper bound (worst-case complexity), whereas Big-Omega gives the lower bound (best-case).",
+        contextHeader: "Class 12 Computer Science > Unit 1 > §4.3 Big-O Notation"
+      }
+    ]
   },
   {
     id: "sci10",
@@ -360,8 +490,57 @@ export const INITIAL_COURSES = [
       { id: "sci-ch10", title: "Chapter 10 — Light: Reflection and Refraction", startPage: 160, endPage: 195, weightage: "7 Marks", formulasCount: 6, pyqsCount: 20, summary: "Spherical mirrors, mirror formula, refractive index, lens formula, magnification, power of lens." },
       { id: "sci-ch12", title: "Chapter 12 — Electricity (Ohm's Law)", startPage: 196, endPage: 230, weightage: "8 Marks", formulasCount: 8, pyqsCount: 22, summary: "Electric current, potential difference, Ohm's law, factors affecting resistance, Joule's heating." }
     ],
-    messages: [],
-    sources: []
+    messages: [
+      {
+        id: "m-sci10-1",
+        sender: "user",
+        timestamp: "04:10 PM",
+        text: "State Ohm's Law and explain what happens to the resistance of a wire if its length is doubled without changing volume."
+      },
+      {
+        id: "m-sci10-2",
+        sender: "assistant",
+        timestamp: "04:10 PM",
+        grounded: true,
+        confidence: "high",
+        model: "qwen2.5:3b (Class 10 Science)",
+        text: "### Ohm's Law Statement\nAt constant temperature and physical conditions, the potential difference $V$ across the ends of a metallic conductor is directly proportional to the current $I$ flowing through it. [1]\n\n$$V = I \\cdot R \\quad \\text{and} \\quad R = \\rho \\cdot \\frac{L}{A}$$\n\n### Effect of Stretching a Wire to Double Length\n1. Since total volume ($V_{vol} = A \\cdot L$) remains constant, doubling length ($L' = 2L$) halves the cross-sectional area ($A' = A / 2$). [2]\n2. Resistivity $\\rho$ depends only on the material and temperature, so it remains unchanged.\n3. Substituting into the resistance relation gives $R' = \\rho (2L) / (A/2) = 4R$. Thus, the new resistance becomes **4 times** the original resistance. [2]\n\n💡 Board Exam Tip: Always explicitly state \"provided temperature remains constant\" to secure the full 1-Mark definition credit.",
+        citations: [
+          { id: 1, sourceId: "sci10-src-1", page: "200" },
+          { id: 2, sourceId: "sci10-src-2", page: "205" }
+        ]
+      }
+    ],
+    sources: [
+      {
+        id: "sci10-src-1",
+        citationNum: 1,
+        page: "Page 200",
+        book: "NCERT Science Class X",
+        chapter: "Chapter 12 — Electricity",
+        author: "NCERT Editorial Board",
+        confidence: "high",
+        verified: true,
+        similarityScore: 0.98,
+        excerpt: "The potential difference V across the ends of a given metallic wire in an electric circuit is directly proportional to the current flowing through it, provided its temperature remains the same.",
+        fullText: "Section 12.4 Ohm's Law: In 1827, Georg Simon Ohm found out the relationship between current I flowing in a metallic wire and the potential difference across its terminals. V / I = constant = R, where R is resistance measured in Ohms (Ω).",
+        contextHeader: "NCERT Class 10 Science > Chapter 12: Electricity > §12.4 Ohm's Law"
+      },
+      {
+        id: "sci10-src-2",
+        citationNum: 2,
+        page: "Page 205",
+        book: "NCERT Science Class X",
+        chapter: "Chapter 12 — Electricity",
+        author: "NCERT Editorial Board",
+        confidence: "high",
+        verified: true,
+        similarityScore: 0.95,
+        excerpt: "The resistance of a uniform metallic conductor is directly proportional to its length (l) and inversely proportional to the area of cross-section (A).",
+        fullText: "Section 12.5 Factors on which the Resistance of a Conductor Depends: R = ρ l / A, where ρ (rho) is a constant of proportionality called electrical resistivity of the material of the conductor. Its SI unit is Ω m.",
+        contextHeader: "NCERT Class 10 Science > Chapter 12: Electricity > §12.5 Resistance & Resistivity"
+      }
+    ]
   }
 ];
 
@@ -500,6 +679,24 @@ export const GLOSSARY_KEYWORDS = {
     explanation: "Resistance R depends on the material's resistivity ρ, length L, and cross-sectional area A: R = ρ · (L/A).",
     cbseKey: "Mention the condition 'at constant temperature' for 1-Mark definition.",
     formula: "V = I · R   and   R = ρ · (L / A)"
+  },
+  "lac operon": {
+    term: "Lac Operon",
+    subject: "Biology",
+    chapter: "Chapter 6: Molecular Basis of Inheritance",
+    definition: "An inducible polycistronic operon in E. coli consisting of regulatory gene (i), promoter (p), operator (o), and structural genes (z, y, a) that metabolize lactose.",
+    explanation: "Lactose acts as an inducer by binding and inactivating the repressor protein, enabling RNA polymerase to transcribe lacZ, lacY, and lacA.",
+    cbseKey: "Specify that repressor-mediated control of the lac operon is an example of negative regulation.",
+    formula: "i gene → Repressor + Lactose (Inducer) → Transcription ON"
+  },
+  "Big-O notation": {
+    term: "Big-O Notation",
+    subject: "Computer Science",
+    chapter: "Unit 1: Algorithmic Strategies",
+    definition: "Asymptotic notation O(f(n)) representing the worst-case upper bound on an algorithm's running time or space growth as input size n grows.",
+    explanation: "Helps compare algorithm scalability independent of hardware, e.g., Binary Search runs in O(log n) while Linear Search runs in O(n).",
+    cbseKey: "Always distinguish O(n) worst-case upper bound from Ω(n) best-case lower bound.",
+    formula: "T(n) = O(f(n))  ⟺  T(n) ≤ c · f(n)"
   }
 };
 
@@ -652,6 +849,38 @@ export const HIGH_SCHOOL_FORMULAS = [
       { symbol: "ρ", name: "Resistivity", unit: "Ohm-meter (Ω·m)" }
     ],
     examTip: "If wire is stretched to double length, its area halves, so new resistance becomes 4R."
+  },
+  {
+    id: "f10",
+    subject: "Biology",
+    grade: "12",
+    title: "Hardy-Weinberg Equilibrium",
+    formula: "p² + 2pq + q² = 1   and   p + q = 1",
+    description: "Relates allele frequencies (p, q) to genotype frequencies in a large, randomly mating population without evolutionary forces.",
+    chapter: "Chapter 7: Evolution",
+    ncertPage: "Page 136",
+    variables: [
+      { symbol: "p", name: "Frequency of dominant allele (A)", unit: "proportion (0–1)" },
+      { symbol: "q", name: "Frequency of recessive allele (a)", unit: "proportion (0–1)" },
+      { symbol: "2pq", name: "Heterozygous carrier frequency (Aa)", unit: "proportion (0–1)" }
+    ],
+    examTip: "Always solve for q = √(q²) from the homozygous recessive phenotype first, then find p = 1 - q."
+  },
+  {
+    id: "f11",
+    subject: "Physics",
+    grade: "10",
+    title: "Mirror & Lens Formula",
+    formula: "1/f = 1/v + 1/u (Mirror)   |   1/f = 1/v - 1/u (Lens)",
+    description: "Connects object distance u, image distance v, and focal length f using the New Cartesian Sign Convention.",
+    chapter: "Chapter 10: Light — Reflection & Refraction",
+    ncertPage: "Page 169",
+    variables: [
+      { symbol: "f", name: "Focal length", unit: "Meters (m) or cm" },
+      { symbol: "u", name: "Object distance (always negative)", unit: "Meters (m) or cm" },
+      { symbol: "v", name: "Image distance", unit: "Meters (m) or cm" }
+    ],
+    examTip: "Power of a lens P = 1/f(m) is measured in Dioptres (D); always convert f from cm to meters first."
   }
 ];
 

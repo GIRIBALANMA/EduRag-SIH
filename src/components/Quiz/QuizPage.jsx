@@ -6,7 +6,7 @@ import QuizReview from "./QuizReview";
 import QuizResults from "./QuizResults";
 import QuizAnswerReview from "./QuizAnswerReview";
 import QuizHistory from "./QuizHistory";
-import { QUIZ_DATASET } from "../../data/quizDataset";
+import { QUIZ_DATASET, loadQuizHistory, saveQuizHistory } from "../../data/quizDataset";
 
 const STORAGE_KEY = "edurag_quiz_history";
 
@@ -31,26 +31,15 @@ export default function QuizPage({
   // Filter for Answer Review screen (e.g., from weak-topic click)
   const [topicFilter, setTopicFilter] = useState(null);
 
-  // History attempts state (persisted to localStorage)
-  const [attempts, setAttempts] = useState(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      return stored ? JSON.parse(stored) : [];
-    } catch {
-      return [];
-    }
-  });
+  // History attempts state (persisted to localStorage with prototype seed fallback)
+  const [attempts, setAttempts] = useState(() => loadQuizHistory());
 
   // Selected past attempt for read-only answer review
   const [viewingPastAttempt, setViewingPastAttempt] = useState(null);
 
   // Sync attempts to localStorage
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(attempts));
-    } catch {
-      // ignore storage errors
-    }
+    saveQuizHistory(attempts);
   }, [attempts]);
 
   useEffect(() => {

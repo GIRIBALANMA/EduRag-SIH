@@ -30,6 +30,12 @@ export const SUBJECT_CHAPTER_MAP = {
     "Chapter 8: Structured Query Language (SQL)",
     "Chapter 11: Computer Networks",
     "Chapter 12: Network Security"
+  ],
+  Biology: [
+    "Chapter 5: Principles of Inheritance & Variation",
+    "Chapter 6: Molecular Basis of Inheritance",
+    "Chapter 7: Evolution",
+    "Chapter 11: Biotechnology Principles and Processes"
   ]
 };
 
@@ -501,6 +507,115 @@ export const QUESTION_BANK_DATA = [
       { step: "Application gateway: Deep packet inspection of protocol payloads (HTTP, FTP) with proxying", marks: 1 }
     ],
     ncertReference: "NCERT Class 12 Computer Science §12.2 (Pages 310–314)"
+  },
+
+  // ─── BIOLOGY ───────────────────────────────────────────────
+  {
+    id: "qb-b-01",
+    subject: "Biology",
+    unit: "Unit 1: Genetics & Molecular Inheritance",
+    chapter: "Chapter 6: Molecular Basis of Inheritance",
+    year: "2024",
+    examType: "Board Exam",
+    difficulty: "Medium",
+    questionType: "Short Answer",
+    marksNumber: 3,
+    marksType: "3 Marks",
+    attemptsCount: 3680,
+    isTrending: true,
+    question: "Explain the regulation of the Lac Operon in E. coli in the absence and presence of lactose as an inducer.",
+    solutionSummary: "Without lactose, the active repressor encoded by the i gene binds the operator and blocks transcription. Lactose (allolactose) binds and inactivates the repressor, allowing RNA polymerase to transcribe lacZ, lacY, and lacA.",
+    markingScheme: [
+      { step: "Structure: Regulatory i gene, promoter, operator, and z, y, a structural genes", marks: 1 },
+      { step: "Switched OFF state in absence of lactose (repressor binds operator)", marks: 1 },
+      { step: "Switched ON state in presence of lactose (inducer inactivates repressor)", marks: 1 }
+    ],
+    ncertReference: "NCERT Class 12 Biology §6.8.1 (Pages 116–117)"
+  },
+  {
+    id: "qb-b-02",
+    subject: "Biology",
+    unit: "Unit 2: Evolution & Biotechnology",
+    chapter: "Chapter 7: Evolution",
+    year: "2023",
+    examType: "Board Exam",
+    difficulty: "Medium",
+    questionType: "Short Answer",
+    marksNumber: 3,
+    marksType: "3 Marks",
+    attemptsCount: 2540,
+    isTrending: false,
+    question: "State the Hardy-Weinberg principle. Write its algebraic equation and list any four factors known to affect genetic equilibrium.",
+    solutionSummary: "Allele frequencies remain constant across generations (p² + 2pq + q² = 1). Disturbing factors: gene migration, genetic drift, mutation, genetic recombination, and natural selection.",
+    markingScheme: [
+      { step: "Statement of Hardy-Weinberg genetic equilibrium", marks: 1 },
+      { step: "Algebraic equation p² + 2pq + q² = 1 with p + q = 1", marks: 1 },
+      { step: "Listing any four evolutionary disturbing factors", marks: 1 }
+    ],
+    ncertReference: "NCERT Class 12 Biology §7.6 (Pages 136–138)"
+  },
+  {
+    id: "qb-b-03",
+    subject: "Biology",
+    unit: "Unit 2: Evolution & Biotechnology",
+    chapter: "Chapter 11: Biotechnology Principles and Processes",
+    year: "2024",
+    examType: "Sample Paper",
+    difficulty: "Hard",
+    questionType: "Long Answer",
+    marksNumber: 5,
+    marksType: "5 Marks",
+    attemptsCount: 2890,
+    isTrending: true,
+    question: "Describe the three thermal steps involved in each cycle of Polymerase Chain Reaction (PCR). Explain the source and significance of Taq polymerase.",
+    solutionSummary: "Cycles consist of Denaturation (94°C), Primer Annealing (55°C), and Extension (72°C) catalyzed by thermostable Taq polymerase isolated from Thermus aquaticus.",
+    markingScheme: [
+      { step: "Denaturation at ~94°C separating dsDNA template strands", marks: 1 },
+      { step: "Annealing of forward and reverse primers at ~55°C", marks: 1.5 },
+      { step: "Extension at ~72°C synthesizing complementary DNA strands", marks: 1.5 },
+      { step: "Thermostable Taq polymerase origin (Thermus aquaticus) surviving high denaturation temperature", marks: 1 }
+    ],
+    ncertReference: "NCERT Class 12 Biology §11.3.3 (Page 202)"
+  },
+  {
+    id: "qb-b-04",
+    subject: "Biology",
+    unit: "Unit 1: Genetics & Molecular Inheritance",
+    chapter: "Chapter 5: Principles of Inheritance & Variation",
+    year: "2020",
+    examType: "Competitive Prep",
+    difficulty: "Easy",
+    questionType: "MCQ",
+    marksNumber: 1,
+    marksType: "1 Mark",
+    attemptsCount: 4410,
+    isTrending: false,
+    question: "In Antirrhinum majus (snapdragon), a cross between true-breeding red (RR) and white (rr) plants yields pink F₁ progeny. What will be the phenotypic ratio in the F₂ generation?",
+    solutionSummary: "Incomplete dominance gives 1 Red (RR) : 2 Pink (Rr) : 1 White (rr) in F₂.",
+    markingScheme: [
+      { step: "Correct phenotypic ratio: 1 : 2 : 1 (Red : Pink : White)", marks: 1 }
+    ],
+    ncertReference: "NCERT Class 12 Biology §5.2.2 (Page 76)"
+  },
+  {
+    id: "qb-p-07",
+    subject: "Physics",
+    unit: "Unit 1: Electrostatics & Potential",
+    chapter: "Chapter 1: Electric Charges & Fields",
+    year: "2020",
+    examType: "Board Exam",
+    difficulty: "Easy",
+    questionType: "MCQ",
+    marksNumber: 1,
+    marksType: "1 Mark",
+    attemptsCount: 3910,
+    isTrending: false,
+    question: "Two point charges +2 μC and -2 μC are separated by 4 cm in vacuum. What is the electric field at the midpoint of the line joining them?",
+    solutionSummary: "Both charges create fields in the same direction (towards -2 μC); E_net = 2 × kq / r² = 9 × 10⁷ N/C.",
+    markingScheme: [
+      { step: "Correct direction and magnitude: 9 × 10⁷ N/C towards the negative charge", marks: 1 }
+    ],
+    ncertReference: "NCERT Class 12 Physics §1.8 (Page 20)"
   }
 ];
 
@@ -582,6 +697,19 @@ export const PAPERS_DATA = [
     attemptsCount: 7100,
     questionIds: ["qb-c-01", "qb-c-03", "qb-c-05"],
     description: "Curated sample paper focusing on crystal field theory, reaction kinetics, and haloalkane mechanisms."
+  },
+  {
+    id: "paper-bio-2024",
+    title: "CBSE Class 12 Biology Board Examination 2024",
+    subject: "Biology",
+    year: "2024",
+    examType: "Board Exam",
+    duration: "3 Hours",
+    totalMarks: 70,
+    questionCount: 4,
+    attemptsCount: 11300,
+    questionIds: ["qb-b-01", "qb-b-02", "qb-b-03", "qb-b-04"],
+    description: "Official CBSE Class 12 Biology Board Paper covering Molecular Genetics, Lac Operon, Hardy-Weinberg equilibrium, and PCR biotechnology."
   }
 ];
 
@@ -718,6 +846,15 @@ export const SMART_ENTRY_PRESETS = {
       filters: {
         subject: ["Mathematics"],
         difficulty: ["Hard"]
+      },
+      resultMode: "questions"
+    },
+    {
+      label: "Biology · Genetics & Biotech",
+      badge: "NEET & Boards",
+      description: "Lac operon, PCR amplification & Hardy-Weinberg",
+      filters: {
+        subject: ["Biology"]
       },
       resultMode: "questions"
     }

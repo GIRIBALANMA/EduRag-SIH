@@ -1,7 +1,7 @@
 // src/data/quizDataset.js
 // Structured questions across 4 Marks Tiers: MCQs (1M), Short Answer (2M), Conceptual (3M), Long/Numerical (5M)
 
-export const QUIZ_SUBJECTS = ["Physics", "Chemistry", "Mathematics", "Computer Science"];
+export const QUIZ_SUBJECTS = ["Physics", "Chemistry", "Mathematics", "Computer Science", "Biology"];
 
 export const QUIZ_SCOPE_TREE = {
   Physics: {
@@ -71,6 +71,16 @@ export const QUIZ_SCOPE_TREE = {
       "Lesson 3.2: SQL Queries, Joins & Grouping",
       "Lesson 3.3: Python Database Connectivity (PyMySQL)"
     ]
+  },
+  Biology: {
+    "Unit 1: Genetics & Molecular Inheritance": [
+      "Lesson 1.1: Mendelian Inheritance & Variations",
+      "Lesson 1.2: DNA Replication & Lac Operon"
+    ],
+    "Unit 2: Evolution & Biotechnology": [
+      "Lesson 2.1: Hardy-Weinberg Principle & Natural Selection",
+      "Lesson 2.2: Recombinant DNA, PCR & Cloning Vectors"
+    ]
   }
 };
 
@@ -118,6 +128,12 @@ export const QUIZ_LESSONS = {
     "Lesson 3.1: Relational Data Model & Keys",
     "Lesson 3.2: SQL Queries, Joins & Grouping",
     "Lesson 3.3: Python Database Connectivity (PyMySQL)"
+  ],
+  Biology: [
+    "Lesson 1.1: Mendelian Inheritance & Variations",
+    "Lesson 1.2: DNA Replication & Lac Operon",
+    "Lesson 2.1: Hardy-Weinberg Principle & Natural Selection",
+    "Lesson 2.2: Recombinant DNA, PCR & Cloning Vectors"
   ]
 };
 
@@ -526,5 +542,334 @@ export const QUIZ_DATASET = [
       { step: "SELECT DISTINCT Stream query", marks: 1 }
     ],
     ncertReference: "NCERT Class 12 Computer Science §8.4 (Pages 210–225)"
+  },
+  // Additional cross-subject questions for rich mock quizzes
+  {
+    id: "phy_07",
+    subject: "Physics",
+    unit: "Unit 2: Electrodynamics & Magnetism",
+    lesson: "Lesson 2.4: Alternating Currents & Resonance",
+    topic: "LCR Series Resonance",
+    difficulty: "Medium",
+    format: "mcq",
+    type: "single",
+    marks: 1,
+    question: "At resonance in a series LCR circuit, the phase difference between applied voltage and circuit current is:",
+    options: [
+      { label: "A", text: "π / 2 rad" },
+      { label: "B", text: "π rad" },
+      { label: "C", text: "Zero" },
+      { label: "D", text: "π / 4 rad" }
+    ],
+    correct: "C",
+    hint: "At resonance X_L = X_C, so the circuit behaves purely resistively.",
+    explanation: "At resonance X_L = X_C, making impedance Z = R and tan φ = (X_L - X_C)/R = 0, so voltage and current are in phase (φ = 0).",
+    ncertReference: "NCERT Class 12 Physics §7.6 (Page 247)"
+  },
+  {
+    id: "chem_06",
+    subject: "Chemistry",
+    unit: "Unit 1: Physical Chemistry",
+    lesson: "Lesson 1.1: Solutions & Colligative Properties",
+    topic: "Raoult's Law & Azeotropes",
+    difficulty: "Easy",
+    format: "mcq",
+    type: "single",
+    marks: 1,
+    question: "Which of the following mixtures forms a minimum-boiling azeotrope showing positive deviation from Raoult's law?",
+    options: [
+      { label: "A", text: "Nitric acid + Water" },
+      { label: "B", text: "Ethanol + Water" },
+      { label: "C", text: "Chloroform + Acetone" },
+      { label: "D", text: "Hydrochloric acid + Water" }
+    ],
+    correct: "B",
+    hint: "Positive deviation breaks hydrogen bonds between ethanol molecules when mixed with water.",
+    explanation: "Ethanol (95%) + Water (5%) shows positive deviation from Raoult's law and forms a minimum-boiling azeotrope.",
+    ncertReference: "NCERT Class 12 Chemistry §1.5 (Page 46)"
+  },
+  {
+    id: "math_05",
+    subject: "Mathematics",
+    unit: "Unit 3: Probability",
+    lesson: "Lesson 3.1: Conditional Probability & Bayes' Theorem",
+    topic: "Independent Events",
+    difficulty: "Easy",
+    format: "mcq",
+    type: "single",
+    marks: 1,
+    question: "If A and B are two independent events with P(A) = 0.3 and P(B) = 0.4, what is P(A ∩ B)?",
+    options: [
+      { label: "A", text: "0.70" },
+      { label: "B", text: "0.12" },
+      { label: "C", text: "0.10" },
+      { label: "D", text: "0.58" }
+    ],
+    correct: "B",
+    hint: "For independent events, P(A ∩ B) = P(A) · P(B).",
+    explanation: "Since A and B are independent, P(A ∩ B) = 0.3 × 0.4 = 0.12.",
+    ncertReference: "NCERT Class 12 Maths §13.4 (Page 548)"
+  },
+  {
+    id: "cs_05",
+    subject: "Computer Science",
+    unit: "Unit 2: Computer Networks",
+    lesson: "Lesson 2.2: Transmission Media & Protocols",
+    topic: "Web Protocols",
+    difficulty: "Easy",
+    format: "mcq",
+    type: "single",
+    marks: 1,
+    question: "Which protocol provides encrypted, secure communication over the World Wide Web using TLS/SSL?",
+    options: [
+      { label: "A", text: "HTTP" },
+      { label: "B", text: "FTP" },
+      { label: "C", text: "HTTPS" },
+      { label: "D", text: "Telnet" }
+    ],
+    correct: "C",
+    hint: "It adds an 'S' for Secure over HyperText Transfer Protocol.",
+    explanation: "HTTPS uses TLS/SSL encryption to protect web traffic confidentiality and integrity.",
+    ncertReference: "NCERT Class 12 Computer Science §11.5 (Page 294)"
+  },
+  // ═════════════════════════════════════════════════════════════
+  // BIOLOGY
+  // ═════════════════════════════════════════════════════════════
+  {
+    id: "bio_01",
+    subject: "Biology",
+    unit: "Unit 1: Genetics & Molecular Inheritance",
+    lesson: "Lesson 1.2: DNA Replication & Lac Operon",
+    topic: "Lac Operon",
+    difficulty: "Easy",
+    format: "mcq",
+    type: "single",
+    marks: 1,
+    question: "In the lac operon of E. coli, which molecule acts as the inducer to switch ON transcription of structural genes?",
+    options: [
+      { label: "A", text: "Glucose" },
+      { label: "B", text: "Lactose (Allolactose)" },
+      { label: "C", text: "Galactose" },
+      { label: "D", text: "RNA Polymerase" }
+    ],
+    correct: "B",
+    hint: "The operon is named after the disaccharide substrate that inactivates the repressor.",
+    explanation: "Lactose (converted to allolactose) binds the lac repressor, causing a conformational change that frees the operator so RNA polymerase can transcribe lacZ, lacY, and lacA.",
+    ncertReference: "NCERT Class 12 Biology §6.8.1 (Page 117)"
+  },
+  {
+    id: "bio_02",
+    subject: "Biology",
+    unit: "Unit 2: Evolution & Biotechnology",
+    lesson: "Lesson 2.1: Hardy-Weinberg Principle & Natural Selection",
+    topic: "Hardy-Weinberg Equilibrium",
+    difficulty: "Medium",
+    format: "2m",
+    type: "short",
+    marks: 2,
+    question: "Write the Hardy-Weinberg algebraic equation for genotype frequencies and name any two factors that disturb this equilibrium.",
+    acceptableAnswers: ["p^2 + 2pq + q^2 = 1", "mutation and genetic drift", "natural selection and gene flow"],
+    solutionSummary: "Equation: p² + 2pq + q² = 1 (where p + q = 1). Factors disturbing equilibrium: Gene flow (migration), Genetic drift, Mutation, Genetic recombination, Natural selection.",
+    markingScheme: [
+      { step: "Correct equation p² + 2pq + q² = 1 with meaning of p, q (1 Mark)", marks: 1 },
+      { step: "Any two evolutionary disturbing factors (1 Mark)", marks: 1 }
+    ],
+    explanation: "Hardy-Weinberg equilibrium serves as a null model showing when a population is evolving.",
+    ncertReference: "NCERT Class 12 Biology §7.6 (Pages 136–137)"
+  },
+  {
+    id: "bio_03",
+    subject: "Biology",
+    unit: "Unit 2: Evolution & Biotechnology",
+    lesson: "Lesson 2.2: Recombinant DNA, PCR & Cloning Vectors",
+    topic: "Polymerase Chain Reaction (PCR)",
+    difficulty: "Medium",
+    format: "3m",
+    type: "short",
+    marks: 3,
+    question: "Name the three sequential steps of Polymerase Chain Reaction (PCR) and state the role of Taq polymerase.",
+    solutionSummary: "1. Denaturation (~94°C): Separates dsDNA strands.\n2. Annealing (~55°C): Primers bind complementary target sequences.\n3. Extension (~72°C): Thermostable Taq polymerase (from Thermus aquaticus) synthesizes new DNA strands.",
+    markingScheme: [
+      { step: "Denaturation, Annealing, and Extension in sequence (1.5 Marks)", marks: 1.5 },
+      { step: "Role and thermostable origin of Taq polymerase (1.5 Marks)", marks: 1.5 }
+    ],
+    ncertReference: "NCERT Class 12 Biology §11.3.3 (Page 202)"
+  },
+  {
+    id: "bio_04",
+    subject: "Biology",
+    unit: "Unit 1: Genetics & Molecular Inheritance",
+    lesson: "Lesson 1.1: Mendelian Inheritance & Variations",
+    topic: "Incomplete Dominance",
+    difficulty: "Hard",
+    format: "5m",
+    type: "short",
+    marks: 5,
+    question: "Explain incomplete dominance with a cross in Antirrhinum majus (snapdragon). Show the F₁ and F₂ phenotypic and genotypic ratios.",
+    solutionSummary: "Crossing true-breeding red (RR) and white (rr) snapdragons produces all pink (Rr) F₁ plants. Selfing F₁ yields F₂ ratio 1 Red (RR) : 2 Pink (Rr) : 1 White (rr), so both phenotypic and genotypic ratios are 1:2:1.",
+    markingScheme: [
+      { step: "Definition of incomplete dominance where F₁ phenotype is intermediate (1 Mark)", marks: 1 },
+      { step: "Parental cross RR × rr giving F₁ Rr (Pink) (1.5 Marks)", marks: 1.5 },
+      { step: "Punnett square for F₂ generation (1.5 Marks)", marks: 1.5 },
+      { step: "Phenotypic and genotypic ratio 1:2:1 (1 Mark)", marks: 1 }
+    ],
+    ncertReference: "NCERT Class 12 Biology §5.2.2 (Page 76)"
   }
 ];
+
+export const INITIAL_QUIZ_HISTORY = [
+  {
+    id: "attempt_seed_phy_1",
+    timestamp: "2026-12-01T16:40:00.000Z",
+    config: {
+      subject: "Physics",
+      lessons: [
+        "Lesson 1.2: Gauss's Law & Applications",
+        "Lesson 2.3: Faraday's & Lenz's Law of Induction",
+        "Lesson 3.1: Wave Optics & Interference"
+      ],
+      difficulty: "Mixed",
+      targetMarks: 10,
+      calculatedTotalMarks: 10
+    },
+    questions: [
+      QUIZ_DATASET[0], // phy_01 (1M)
+      QUIZ_DATASET[5], // phy_06 (1M)
+      QUIZ_DATASET[2], // phy_03 (2M)
+      QUIZ_DATASET[3], // phy_04 (3M)
+    ],
+    answers: {
+      0: "C",
+      1: "C",
+      2: "coulomb metre",
+      3: "Induced emf opposes the change in magnetic flux producing it, converting mechanical work into electrical energy."
+    },
+    flagged: { 3: true },
+    selfScores: { 2: 2, 3: 3 },
+    timeSpentSeconds: 342,
+    total: 4,
+    totalMarksScored: 7,
+    totalMarksPossible: 7,
+    percentage: 100
+  },
+  {
+    id: "attempt_seed_chem_1",
+    timestamp: "2026-11-29T18:15:00.000Z",
+    config: {
+      subject: "Chemistry",
+      lessons: [
+        "Lesson 1.3: Chemical Kinetics & Rate Laws",
+        "Lesson 2.3: Aldehydes, Ketones & Aldol Reactions",
+        "Lesson 3.1: Coordination Compounds & Crystal Field Theory"
+      ],
+      difficulty: "Medium",
+      targetMarks: 7,
+      calculatedTotalMarks: 7
+    },
+    questions: [
+      QUIZ_DATASET[6], // chem_01 (1M)
+      QUIZ_DATASET[10], // chem_05 (1M)
+      QUIZ_DATASET[7], // chem_02 (2M)
+      QUIZ_DATASET[8], // chem_03 (3M)
+    ],
+    answers: {
+      0: "C",
+      1: "A",
+      2: "alpha hydrogen",
+      3: "Dilute NaOH generates enolate carbanion, yielding 3-hydroxybutanal which dehydrates on heating to But-2-en-1-al."
+    },
+    flagged: { 1: true },
+    selfScores: { 2: 2, 3: 2.5 },
+    timeSpentSeconds: 418,
+    total: 4,
+    totalMarksScored: 5.5,
+    totalMarksPossible: 7,
+    percentage: 79
+  },
+  {
+    id: "attempt_seed_cs_1",
+    timestamp: "2026-11-26T11:05:00.000Z",
+    config: {
+      subject: "Computer Science",
+      lessons: [
+        "Lesson 1.2: File Handling (Text, Binary & CSV)",
+        "Lesson 1.3: Data Structures (Stacks & Queues)",
+        "Lesson 2.1: Network Devices & Topologies"
+      ],
+      difficulty: "Mixed",
+      targetMarks: 6,
+      calculatedTotalMarks: 6
+    },
+    questions: [
+      QUIZ_DATASET[15], // cs_01 (1M)
+      QUIZ_DATASET[16], // cs_02 (2M)
+      QUIZ_DATASET[17], // cs_03 (3M)
+    ],
+    answers: {
+      0: "C",
+      1: "broadcast vs unicast",
+      2: "with open('STORY.TXT','r') as f: count = sum(1 for w in f.read().split() if w[0].lower() in 'aeiou')"
+    },
+    flagged: {},
+    selfScores: { 1: 2, 2: 3 },
+    timeSpentSeconds: 265,
+    total: 3,
+    totalMarksScored: 6,
+    totalMarksPossible: 6,
+    percentage: 100
+  },
+  {
+    id: "attempt_seed_math_1",
+    timestamp: "2026-11-22T20:10:00.000Z",
+    config: {
+      subject: "Mathematics",
+      lessons: [
+        "Lesson 1.3: Indefinite & Definite Integrals",
+        "Lesson 2.1: Matrices & Determinants"
+      ],
+      difficulty: "Medium",
+      targetMarks: 6,
+      calculatedTotalMarks: 6
+    },
+    questions: [
+      QUIZ_DATASET[11], // math_01 (1M)
+      QUIZ_DATASET[12], // math_02 (2M)
+      QUIZ_DATASET[13], // math_03 (3M)
+    ],
+    answers: {
+      0: "C",
+      1: "e^x sin x + c",
+      2: "x tan x - ln|sec x| + C using u = x and dv = sec²(x) dx."
+    },
+    flagged: {},
+    selfScores: { 1: 2, 2: 2.5 },
+    timeSpentSeconds: 310,
+    total: 3,
+    totalMarksScored: 5.5,
+    totalMarksPossible: 6,
+    percentage: 92
+  }
+];
+
+const QUIZ_HISTORY_KEY = "edurag_quiz_history";
+
+export function loadQuizHistory() {
+  try {
+    const stored = localStorage.getItem(QUIZ_HISTORY_KEY);
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {
+    console.warn("Failed to read quiz history from localStorage:", e);
+  }
+  return INITIAL_QUIZ_HISTORY;
+}
+
+export function saveQuizHistory(attempts) {
+  try {
+    localStorage.setItem(QUIZ_HISTORY_KEY, JSON.stringify(attempts));
+  } catch (e) {
+    console.warn("Failed to save quiz history to localStorage:", e);
+  }
+}
